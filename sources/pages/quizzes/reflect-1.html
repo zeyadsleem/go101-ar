@@ -1,0 +1,79 @@
+<div class="tmd-doc">
+<p></p>
+<h1 class="tmd-header-1">
+reflect 1
+</h1>
+<p></p>
+<div id="question" class="tmd-base">
+<p></p>
+<div class="tmd-usual">
+What does the following program print?
+</div>
+<p></p>
+<pre class="tmd-code line-numbers">
+<code class="language-go">package main
+
+import "reflect"
+
+type I interface {
+	foo()
+	Bar()
+}
+
+type T struct {}
+
+func (T) foo() {}
+func (T) Bar() {}
+
+func main() {
+	var t T
+	var i I = t
+	var x = reflect.ValueOf(t)
+	var y = reflect.ValueOf(&amp;i).Elem()
+	println(x.NumMethod(), y.NumMethod())
+}
+</code></pre>
+</div>
+<p></p>
+<div class="tmd-usual">
+Choices:
+</div>
+<p></p>
+<input type="radio" id="choiceA" name="choice" class="choice"/>
+<input type="radio" id="choiceB" name="choice" class="choice"/>
+<input type="radio" id="choiceC" name="choice" class="choice"/>
+<input type="radio" id="choiceD" name="choice" class="choice"/>
+
+<div id="choices">
+
+<ul style="list-style-type:none;">
+<li><label for="choiceA">1 1</label></li>
+<li><label for="choiceB">1 2</label></li>
+<li><label for="choiceC">2 1</label></li>
+<li><label for="choiceD">2 2</label></li>
+</ul>
+
+</div><p></p>
+<div id="answer" class="tmd-base">
+<div class="tmd-usual">
+Answer: 1 2
+</div>
+<p></p>
+<div class="tmd-usual">
+Run it on <a href="https://go.dev/play/p/f8V9JXl4Das">Go play</a>.
+</div>
+<p></p>
+<div class="tmd-usual">
+Key point:
+</div>
+<ul class="tmd-list">
+<li class="tmd-list-item">
+<div class="tmd-usual">
+the <code class="tmd-code-span">reflect.Value.NumMethod</code> method counts unexported methods for interface types/values, but only counts exported methods for non-interface types/values.
+</div>
+</li>
+</ul>
+<p></p>
+</div>
+<p></p>
+</div>

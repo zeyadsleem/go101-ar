@@ -1,0 +1,56 @@
+{
+  "title": "Go 101",
+  "titleAr": "Go 101",
+  "subtitle": "قاعدة معرفية شاملة لتعلّم لغة Go",
+  "author": "Tapir Liu",
+  "sourceUrl": "https://go101.org/",
+  "repoUrl": "https://github.com/go101/go101",
+  "licenseNote": "الترجمة العربية مسموح بها وفق ترخيص المؤلف مع الإسناد والروابط الإلزامية.",
+  "groups": [
+    {
+      "key": "fundamentals",
+      "title": "الكتاب الأساسي",
+      "description": "فصول كتاب Go 101 بالترتيب من المقدمة حتى المواضيع المتقدمة."
+    },
+    {
+      "key": "details-and-tips",
+      "title": "تفاصيل ونصائح",
+      "description": "تفاصيل دقيقة عن لغة Go ونصائح عملية."
+    },
+    {
+      "key": "optimizations",
+      "title": "التحسينات",
+      "description": "تحسين أداء برامج Go: الذاكرة والتخصيص والخرائط وغيرها."
+    },
+    {
+      "key": "q-and-a",
+      "title": "أسئلة وأجوبة",
+      "description": "إجابات عن أسئلة شائعة في لغة Go."
+    },
+    {
+      "key": "generics",
+      "title": "الأجناس العامة",
+      "description": "دليل الأجناس العامة (Generics) في Go."
+    },
+    {
+      "key": "quizzes",
+      "title": "اختبارات",
+      "description": "اختبارات قصيرة مع الإجابات وشرح النقاط الأساسية."
+    },
+    {
+      "key": "bugs",
+      "title": "علل ومشكلات",
+      "description": "علل معروفة في مترجم Go وكيفية التعامل معها."
+    },
+    {
+      "key": "blog",
+      "title": "مدونة",
+      "description": "مقالات متنوعة عن Go وتقنياته."
+    },
+    {
+      "key": "apps-and-libs",
+      "title": "تطبيقات ومكتبات",
+      "description": "أدوات ومكتبات وتطبيقات مفيدة في عالم Go."
+    }
+  ]
+}
