@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="عن Go 101 — الكتاب الأساسي"/><!----><title>عن Go 101 | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#مرحبا-tapir-متى-ولماذا-خططت-لكتابة-هذا-الكتاب">مرحباً Tapir، متى ولماذا خططت لكتابة هذا الكتاب؟</a></li><li><a href="#تخليت-أليس-هذا-الكتاب-قد-اكتمل-الآن-بالفعل">تخليت؟ أليس هذا الكتاب قد اكتمل الآن بالفعل؟</a></li><li><a href="#ما-كانت-ارتباساتك-السابقة">ما كانت ارتباساتك السابقة؟</a></li><li><a href="#ما-أسباب-ارتباساتك-السابقة-في-رأيك">ما أسباب ارتباساتك السابقة في رأيك؟</a></li><li><a href="#إذن-هل-تعتقد-أن-البساطة-ليست-نقطة-بيع-لـ-go">إذن هل تعتقد أن البساطة ليست نقطة بيع لـ Go؟</a></li><li><a href="#إذن-ما-نقاط-بيع-go-في-رأيك">إذن ما نقاط بيع Go في رأيك؟</a></li><li><a href="#ماذا-يفعل-go-101-لإزالة-هذه-الارتباسات">ماذا يفعل Go 101 لإزالة هذه الارتباسات؟</a></li><li><a href="#هل-هناك-أي-شيء-آخر-يستحق-الذكر">هل هناك أي شيء آخر يستحق الذكر؟</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/fundamentals">الكتاب الأساسي</a></p> <h1>عن Go 101</h1></div> <div class="article-content"><!----><p>أجد صعوبة في وصف محتويات هذا المقال بأسلوب الوصف العام. لذلك سيستخدم هذا المقال أسلوب المقابلة في الوصف بدلاً من ذلك.</p>
+<h2 id="مرحبا-tapir-متى-ولماذا-خططت-لكتابة-هذا-الكتاب">مرحباً Tapir، متى ولماذا خططت لكتابة هذا الكتاب؟</h2>
+<p>في حوالي يوليو 2016، بعد استخدامي Go لمدة عامين (ليس بكثافة كبيرة)، شعرت أن Go لغة بسيطة وأنني أتقنت برمجة Go. في ذلك الوقت، كنت قد جمعت تفاصيل كثيرة في برمجة Go. اعتقدت أنني أستطيع أرشفة هذه التفاصيل في كتاب، واعتقدت أنه ينبغي أن يكون عملاً سهلاً.</p>
+<p>كنت مخطئاً. كنت مفرطاً في الثقة. أثناء محاولتي تقديم تفسيرات لبعض التفاصيل، وجدت أنني لا أستطيع شرحها بوضوح. ومع تجمّع المزيد والمزيد من الارتباسات، شعرت أن معرفتي بـ Go محدودة جداً لدرجة أنني ما زلت مبرمج Go مبتدئاً.</p>
+<p>تخليت عن كتابة ذلك الكتاب.</p>
+<h2 id="تخليت-أليس-هذا-الكتاب-قد-اكتمل-الآن-بالفعل">تخليت؟ أليس هذا الكتاب قد اكتمل الآن بالفعل؟</h2>
+<p>كان ذلك الكتاب هو الذي أُلغي، لا كتاب Go 101. في النهاية أزلت تقريباً كل الارتباسات بقراءة الكثير من وثائق Go الرسمية وجميع أنواع مقالات Go على الإنترنت، وبإيجاد إجابات من بعض منتديات Go ومن متتبع قضايا مشروع Go.</p>
+<p>أمضيت حوالي عام في إزالة تلك الارتباسات. خلال تلك الفترة، ومن وقت لآخر، حالما كنت أزيل معظم الارتباسات حول موضوع ما وأستعيد الثقة في شرح ذلك الموضوع، كنت أكتب مقالة مدونة واحدة لذلك الموضوع. في النهاية، كنت قد كتبت حوالي عشرين مقالة عن Go، وجمعت تفاصيل عن Go أكثر من قبل. وكان الوقت قد حان لإعادة إطلاق خطة كتابة كتاب عن Go.</p>
+<p>كتبت عشر مقالات تعليمية أساسية أخرى وعشرين مقالة إضافية حول جميع أنواع مواضيع Go الأخرى. لذا يضم Go 101 الآن حوالي 50 مقالة.</p>
+<h2 id="ما-كانت-ارتباساتك-السابقة">ما كانت ارتباساتك السابقة؟</h2>
+<p>بعض الارتباسات كانت تفاصيل قليلة في تصميم الصياغة والدلالات، وبعضها تضمّن قيم أنواع معينة — الشرائح (slices) والواجهات (interfaces) والقنوات (channels) بشكل رئيسي — وقليل منها كان مرتبطاً بواجهات برمجة الحزم القياسية.</p>
+<h2 id="ما-أسباب-ارتباساتك-السابقة-في-رأيك">ما أسباب ارتباساتك السابقة في رأيك؟</h2>
+<p>اعتبار أن Go سهلة الإتقان يُعدّ ضاراً. إن تبنّي مثل هذا الرأي (اعتبار أن Go سهلة الإتقان) سيجعلك تفهم Go فهماً سطحياً ويمنعك من إتقانها.</p>
+<p>Go لغة غنية بالمزايا. مجموعة قواعدها النحوية ليست كبيرة بالتأكيد، لكن لا يمكننا القول أيضاً إنها صغيرة. بعض تصاميم الصياغة والدلالات في Go مباشرة، وبعضها مضاد للحدس قليلاً أو غير متسق مع غيره. وهناك عدة مقايضات في تصاميم صياغة Go ودلالاتها. يحتاج المبرمج إلى خبرات معينة في برمجة Go لاستيعاب هذه المقايضات.</p>
+<p>توفر Go عدة أنواع من الأنواع غير الجوهرية بصفة مواطن من الدرجة الأولى (first-class citizen). تُجرى بعض عمليات التغليف عند تنفيذ هذه الأنواع لإخفاء بنيتها الداخلية. فمن ناحية، تجلب هذه التغليفات راحة كبيرة لبرمجة Go، ومن ناحية أخرى، تضع بعض العقبات أمام فهم سلوكيات قيم هذه الأنواع بعمق أكبر.</p>
+<p>العديد من دروس Go الرسمية وغير الرسمية بسيطة جداً ولا تغطي سوى حالات الاستخدام العامة متجاهلةً تفاصيل كثيرة. قد يكون هذا جيداً لتشجيع مبرمجي Go الجدد على تعلم Go واستخدامها. لكنه من ناحية أخرى يجعل أيضاً العديد من مبرمجي Go مفرطين في الثقة بمدى معرفتهم بـ Go.</p>
+<p>عدة دوال وأنواع معلنة في بعض الحزم القياسية ليس لديها تفسيرات مفصلة. وهذا أمر مفهوم، لأن كثيراً من التفاصيل دقيقة جداً لدرجة يصعب معها إيجاد صياغة مناسبة لشرحها بوضوح؛ فقول بضع كلمات دقيقة أفضل من قول الكثير من الكلمات مع عدم الدقة. لكن هذا يترك حقاً بعض الارتباسات لمستخدمي الحزمة.</p>
+<h2 id="إذن-هل-تعتقد-أن-البساطة-ليست-نقطة-بيع-لـ-go">إذن هل تعتقد أن البساطة ليست نقطة بيع لـ Go؟</h2>
+<p>أعتقد، على الأقل، أن البساطة ليست نقطة البيع الرئيسية لـ Go؛ ففي النهاية هناك عدة لغات أخرى أبسط من Go. ومن ناحية أخرى، فإن Go، بصفتها لغة غنية بالمزايا، ليست لغة معقدة أيضاً. ويمكن لمبرمج Go جديد يتحلى بالمواقف الصحيحة أن يتقن برمجة Go خلال عام واحد.</p>
+<h2 id="إذن-ما-نقاط-بيع-go-في-رأيك">إذن ما نقاط بيع Go في رأيك؟</h2>
+<p>شخصياً، أعتقد أن كون Go، كلغة ساكنة (static language)، مرنة كالعديد من لغات البرمجة النصية الديناميكية هو نقطة البيع الرئيسية للغة Go.</p>
+<p>توفير الذاكرة، والبدء السريع للبرنامج، وسرعة تنفيذ الشيفرة، والتصريف السريع، مجتمعةً، نقطة بيع رئيسية أخرى لـ Go. رغم أن هذه نقطة بيع شائعة لدى العديد من لغات عائلة C، لكن في مجال تطوير الويب، نادراً ما تمتلك اللغات الخصائص الأربع في الوقت نفسه. في الواقع، هذا هو السبب الرئيسي لتحوّلي إلى Go من Java لتطوير الويب.</p>
+<p>الدعم المدمج للبرمجة المتزامنة هو أيضاً نقطة بيع لـ Go، رغم أنني شخصياً لا أعتقد أنها نقطة البيع الرئيسية لـ Go.</p>
+<p>قابلية قراءة الشيفرة الممتازة نقطة بيع مهمة أخرى لـ Go. وأشعر أن قابلية القراءة هي العامل الأهم الذي يوضع في الاعتبار عند تصميم Go.</p>
+<p>الدعم الممتاز عبر الأنظمة الأساسية نقطة بيع لـ Go أيضاً، رغم أن نقطة البيع هذه لم تعد فريدة كثيراً في الوقت الحاضر.</p>
+<p>كما يمكن اعتبار فريق التصميم والتطوير الأساسي المستقر والمجتمع النشط معاً نقطة بيع لـ Go.</p>
+<h2 id="ماذا-يفعل-go-101-لإزالة-هذه-الارتباسات">ماذا يفعل Go 101 لإزالة هذه الارتباسات؟</h2>
+<p>يحاول Go 101 إزالة العديد من الارتباسات من خلال القيام بما يلي.</p>
+<ol>
+<li>التشديد على المفاهيم والمصطلحات الأساسية. فبدون فهم هذه المفاهيم والمصطلحات الأساسية، يصعب الفهم الكامل للعديد من القواعد والمفاهيم عالية المستوى.</li>
+<li>إضافة مصطلح جزء القيمة (value part) وتخصيص مقال خاص لشرح أجزاء القيم. يكشف هذا المقال البنى الأساسية لبعض أنواع الأنواع، حتى يستطيع مبرمجو Go فهم قيم Go من تلك الأنواع بعمق أكبر. أعتقد أن معرفة القليل من التنفيذات الأساسية المحتملة مفيدة جداً لإزالة بعض الارتباسات حول جميع أنواع قيم Go.</li>
+<li>شرح كتل الذاكرة (memory blocks) بالتفصيل. فمعرفة العلاقات بين قيم Go وكتل الذاكرة مفيدة جداً لفهم كيفية عمل جامع النفايات (garbage collector) وكيفية تجنب تسرب الذاكرة.</li>
+<li>النظر إلى قيم الواجهات كصناديق لتغليف القيم غير الواجهية. وقد وجدت أن التفكير في قيم الواجهات كصناديق قيم مفيد جداً لإزالة العديد من الارتباسات المتعلقة بالواجهات.</li>
+<li>توضيح عدة غموض موجود في مواصفات Go، مثل قواعد التضمين، وتقييم قيم الطرق المروَّجة (promoted method value)، وآلية panic/recover.</li>
+<li>إعداد عدة مقالات ملخِّصة ومقالات لمواضيع خاصة من خلال تجميع العديد من نقاط المعرفة والتفاصيل، مما يوفّر على مبرمجي Go الكثير من وقت التعلم.</li>
+</ol>
+<h2 id="هل-هناك-أي-شيء-آخر-يستحق-الذكر">هل هناك أي شيء آخر يستحق الذكر؟</h2>
+<p>لا يتناول هذا الكتاب الأجناس العامة المخصصة (custom generics) بعمق. يرجى قراءة كتاب <a href="../../../category/generics">Go Generics 101</a> لتعلم الأجناس العامة المخصصة.</p>
+<p>بالإضافة إلى ذلك، تُتجاهل أنواع وسائط الأنواع (type parameter types) — المستخدمة بشكل متكرر في الأجناس العامة المخصصة — عمداً في أوصاف قواعد التحويل وقابلية الإسناد والمقارنة. وبعبارة أخرى، لا يأخذ هذا الكتاب في الاعتبار الحالات التي تدخل فيها الأجناس العامة المخصصة.</p>
+<!----></div> <div class="prev-next"><!--[-1--><a class="prev" href="../../../category/fundamentals"><span class="prev-next__label">العودة</span> <span class="prev-next__title">فهرس الكتاب الأساسي</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/acknowledgements"><span class="prev-next__label">التالي</span> <span class="prev-next__title">شكر وتقدير</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

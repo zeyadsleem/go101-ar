@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="كتل الذاكرة — الكتاب الأساسي"/><!----><title>كتل الذاكرة | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#كتل-الذاكرة">كتل الذاكرة</a></li><li><a href="#القيمة-تشير-إلى-كتل-الذاكرة-التي-تستضيف-أجزاء-قيمتها">القيمة تشير إلى كتل الذاكرة التي تستضيف أجزاء قيمتها</a></li><li><a href="#متى-تخصص-كتل-الذاكرة">متى تُخصَّص كتل الذاكرة؟</a></li><li><a href="#أين-تخصص-كتل-الذاكرة">أين تُخصَّص كتل الذاكرة؟</a></li><li><a href="#متى-يمكن-جمع-كتلة-الذاكرة">متى يمكن جمع كتلة الذاكرة؟</a></li><li><a href="#كيف-تكتشف-كتل-الذاكرة-غير-المستخدمة">كيف تُكتشف كتل الذاكرة غير المستخدمة؟</a></li><li><a href="#متى-تبدأ-عملية-جمع-نفايات-جديدة">متى تبدأ عملية جمع نفايات جديدة؟</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/fundamentals">الكتاب الأساسي</a></p> <h1>كتل الذاكرة</h1></div> <div class="article-content"><!----><p>Go لغة تدعم الإدارة التلقائية للذاكرة، مثل التخصيص التلقائي للذاكرة وجمع النفايات التلقائي. لذا يستطيع مبرمجو Go البرمجة دون التعامل مع إدارة الذاكرة المطوَّلة الكامنة. وهذا لا يجلب راحة كبيرة ويوفّر على مبرمجي Go وقتاً كثيراً فحسب، بل يساعدهم أيضاً على تجنّب كثير من الأخطاء الناتجة عن الإهمال.</p>
+<p>رغم أن معرفة تفاصيل تطبيق إدارة الذاكرة الكامنة ليست ضرورية لمبرمجي Go لكتابة شيفرة Go، فإن فهم بعض المفاهيم والوعي ببعض الحقائق في تطبيق إدارة الذاكرة في المصرِّف ووقت التشغيل القياسيين لـ Go مفيد جداً لمبرمجي Go لكتابة شيفرة Go عالية الجودة.</p>
+<p>سيشرح هذا المقال بعض المفاهيم ويسرد بعض الحقائق حول تطبيق تخصيص كتل الذاكرة وجمع النفايات بواسطة المصرِّف ووقت التشغيل القياسيين لـ Go. أما الجوانب الأخرى، مثل طلب الذاكرة وتحرير الذاكرة في إدارة الذاكرة، فلن يتناولها هذا المقال.</p>
+<h2 id="كتل-الذاكرة">كتل الذاكرة</h2>
+<p>كتلة الذاكرة مقطع ذاكرة متصل تُستضاف فيه <a href="../../../article/fundamentals/value-part">أجزاء القيمة</a> في وقت التشغيل. وقد تختلف أحجام كتل الذاكرة المختلفة لتستضيف أجزاء قيمة مختلفة. وقد تستضيف كتلة ذاكرة واحدة عدة أجزاء قيمة في الوقت نفسه، لكن كل جزء قيمة لا يمكن أن يُستضاف إلا داخل كتلة ذاكرة واحدة، مهما كان حجم ذلك الجزء كبيراً. بعبارة أخرى، لا يتجاوز أي جزء قيمة حدود كتل الذاكرة أبداً.</p>
+<p>هناك أسباب كثيرة لاستضافة كتلة ذاكرة واحدة عدة أجزاء قيمة. ومنها:</p>
+<ul>
+<li>غالباً ما تحتوي قيمة البنية على عدة حقول. لذا عند تخصيص كتلة ذاكرة لقيمة بنية، ستستضيف كتلة الذاكرة أيضاً (الأجزاء المباشرة من) قيم هذه الحقول.</li>
+<li>غالباً ما تحتوي قيمة المصفوفة على العديد من العناصر. لذا عند تخصيص كتلة ذاكرة لقيمة مصفوفة، ستستضيف كتلة الذاكرة أيضاً (الأجزاء المباشرة من) قيم عناصر المصفوفة.</li>
+<li>قد تُستضاف متتاليتا العناصر الكامنتان لشريحتين على كتلة الذاكرة نفسها، بل يمكن أن تتداخل متتاليتا العناصر معاً.</li>
+</ul>
+<h2 id="القيمة-تشير-إلى-كتل-الذاكرة-التي-تستضيف-أجزاء-قيمتها">القيمة تشير إلى كتل الذاكرة التي تستضيف أجزاء قيمتها</h2>
+<p>علمنا أن جزء قيمة يمكن أن يشير إلى جزء قيمة آخر. وهنا نوسّع تعريف الإشارة بأن نقول إن كتلة الذاكرة يُشار إليها من جميع أجزاء القيمة التي تستضيفها. لذا إذا أشار جزء قيمة آخر إلى جزء القيمة <code>v</code>، فإن ذلك الجزء الآخر سيشير أيضاً وبشكل غير مباشر إلى كتلة الذاكرة التي تستضيف <code>v</code>.</p>
+<h2 id="متى-تخصص-كتل-الذاكرة">متى تُخصَّص كتل الذاكرة؟</h2>
+<p>في Go، قد تُخصَّص كتل الذاكرة في الحالات التالية، على سبيل المثال لا الحصر:</p>
+<ul>
+<li>استدعاء الدالتين المدمجتين <code>new</code> و<code>make</code> صراحةً. يخصّص نداء <code>new</code> دائماً كتلة ذاكرة واحدة بالضبط. أما نداء <code>make</code> فيخصّص أكثر من كتلة ذاكرة لاستضافة الجزء المباشر والأجزاء الكامنة للشريحة أو الخريطة أو القناة المُنشأة.</li>
+<li>إنشاء الخرائط والشرائح والدوال المجهولة بقيمها الحرفية المقابلة. وقد تُخصَّص أكثر من كتلة ذاكرة في كل عملية من هذه العمليات.</li>
+<li>تعريف المتغيرات.</li>
+<li>إسناد قيم غير واجهية إلى قيم واجهية (عندما لا تكون القيمة غير الواجهية قيمة مؤشر).</li>
+<li>دمج النصوص غير الثابتة.</li>
+<li>تحويل النصوص إلى شرائح byte أو rune، والعكس، باستثناء <a href="../../../article/fundamentals/string#conversion-optimizations">بعض حالات تحسين المصرِّف الخاصة</a>.</li>
+<li>تحويل الأعداد الصحيحة إلى نصوص.</li>
+<li>استدعاء الدالة المدمجة <code>append</code> (عندما لا تكون سعة الشريحة الأساسية كبيرة بما يكفي).</li>
+<li>إضافة زوج مفتاح-عنصر جديد إلى خريطة (عندما يحتاج جدول التجزئة الكامن إلى تغيير حجمه).</li>
+</ul>
+<h2 id="أين-تخصص-كتل-الذاكرة">أين تُخصَّص كتل الذاكرة؟</h2>
+<p>لكل برنامج Go يصرِّفه المصرِّف القياسي الرسمي لـ Go، يحافظ كل goroutine في وقت التشغيل على مكدس، وهو مقطع ذاكرة. ويعمل هذا المكدس كحوض ذاكرة تُخصَّص منه أو عليه بعض كتل الذاكرة. قبل Go Toolchain 1.19، كان الحجم الابتدائي للمكدس دائماً 8KiB على منصة Windows و2KiB على المنصات الأخرى. ومنذ Go Toolchain 1.19، أصبح الحجم الابتدائي <a href="https://docs.google.com/document/d/1YDlGIdVTPnmUiTAavlZxBI1d9pwGQgZT7IKFKlIXohQ">تكيّفياً</a>. وسينمو مكدس goroutine ويتقلّص حسب الحاجة أثناء تشغيل goroutine. والحد الأدنى لحجم المكدس هو 8KiB على منصة Windows و2KiB على المنصات الأخرى.</p>
+<p>(لاحظ أنه يوجد حدّ أقصى شامل لحجم المكدس يمكن أن يبلغه كل goroutine. وإذا تجاوز goroutine هذا الحد أثناء نمو مكدسه، ينهار البرنامج. واعتباراً من Go Toolchain 1.25.n، الحد الأقصى الافتراضي لحجم المكدس هو 1 GB على الأنظمة 64-بت، و250 MB على الأنظمة 32-بت. ويمكننا استدعاء الدالة <code>SetMaxStack</code> في الحزمة القياسية <code>runtime/debug</code> لتغيير الحجم. ولاحظ أيضاً أنه، حسب تطبيق المصرِّف القياسي الرسمي الحالي لـ Go، فإن الحد الأقصى الفعلي المسموح به لحجم المكدس هو أكبر قوة للعدد 2 لا تتجاوز إعداد MaxStack. لذا في الإعداد الافتراضي، يكون الحد الأقصى الفعلي المسموح به لحجم المكدس 512 MiB على الأنظمة 64-بت، و128 MiB على الأنظمة 32-بت.)</p>
+<p>يمكن تخصيص كتل الذاكرة على المكدسات. وكتل الذاكرة المخصَّصة على مكدس goroutine لا يمكن استخدامها (الإشارة إليها) إلا داخل ذلك goroutine. فهي موارد محلية خاصة بـ goroutine. وليس من الآمن الإشارة إليها عبر goroutines. ويستطيع goroutine الوصول إلى أجزاء القيمة المستضافة على كتلة ذاكرة مخصَّصة على مكدسه أو تعديلها دون استخدام أي تقنيات لمزامنة البيانات.</p>
+<p>(لمعرفة كتل الذاكرة التي ستُخصَّص على المكدس، اقرأ فصل «المكدس وتحليل الهروب» (Stack and Escape Analysis) في كتاب <a href="../../../category/optimizations">Go Optimizations 101</a>.)</p>
+<p>الكومة كيان وحيد في كل برنامج. وهي مفهوم افتراضي. وإذا لم تُخصَّص كتلة ذاكرة على أي مكدس goroutine، نقول إن كتلة الذاكرة مخصَّصة على الكومة. ويمكن لعدة goroutines استخدام أجزاء القيمة المستضافة على كتل ذاكرة مخصَّصة على الكومة. بعبارة أخرى، يمكن استخدامها تزامنياً. وينبغي مزامنة استخدامها عند الحاجة.</p>
+<p>الكومة مكان متحفّظ لتخصيص كتل الذاكرة عليه. فإذا اكتشف المصرِّف أن كتلة ذاكرة سيُشار إليها عبر goroutines، أو لم يستطع بسهولة تأكيد ما إذا كانت كتلة الذاكرة آمنة لوضعها على مكدس goroutine، فستُخصَّص كتلة الذاكرة على الكومة في وقت التشغيل. وهذا يعني أن بعض القيم التي يمكن تخصيصها بأمان على المكدسات قد تُخصَّص أيضاً على الكومة.</p>
+<p>في الواقع، المكدسات ليست جوهرية لبرامج Go. فبإمكان مصرِّف ووقت تشغيل Go تخصيص جميع كتل الذاكرة على الكومة. ودعم المكدسات ليس إلا لجعل برامج Go تعمل بكفاءة أكبر:</p>
+<ul>
+<li>تخصيص كتل الذاكرة على المكدسات أسرع بكثير من تخصيصها على الكومة.</li>
+<li>كتل الذاكرة المخصَّصة على المكدس لا تحتاج إلى جمع النفايات.</li>
+<li>كتل ذاكرة المكدس أكثر ملاءمة لذاكرة CPU المؤقتة من كتل ذاكرة الكومة.</li>
+</ul>
+<p>إذا خُصِّصت كتلة ذاكرة في مكان ما، يمكننا أيضاً القول إن أجزاء القيمة المستضافة على كتلة الذاكرة مخصَّصة في المكان نفسه.</p>
+<p>إذا خُصِّصت بعض أجزاء قيمة متغير محلي معرَّف في دالة على الكومة، يمكننا القول إن أجزاء القيمة (والمتغير) تهرب إلى الكومة. وباستخدام Go Toolchain، يمكننا تشغيل <code>go build -gcflags -m</code> للتحقق من القيم المحلية (أجزاء القيمة) التي ستهرب إلى الكومة في وقت التشغيل. وكما ذُكر أعلاه، لا يزال محلّل الهروب الحالي في المصرِّف القياسي لـ Go غير مثالي، فكثير من أجزاء القيمة المحلية التي يمكن تخصيصها على المكدسات بأمان ستهرب مع ذلك إلى الكومة.</p>
+<p>يجب أن يُشار إلى أي جزء قيمة نشط مخصَّص على الكومة ولا يزال قيد الاستخدام من جزء قيمة واحد على الأقل مخصَّص على مكدس. وإذا كانت القيمة الهاربة إلى الكومة متغيراً محلياً معرَّفاً، ولنفترض أن نوعه <code>T</code>، فسينشئ وقت تشغيل Go (كتلة ذاكرة لـ) مؤشراً ضمنياً من النوع <code>*T</code> على مكدس goroutine الحالي. وتخزّن قيمة المؤشر عنوان كتلة الذاكرة المخصَّصة للمتغير على الكومة (أي عنوان المتغير المحلي من النوع <code>T</code>). وسيستبدل مصرِّف Go أيضاً جميع استخدامات المتغير بإلغاء مراجع قيمة المؤشر في وقت التصريف. وقد تُعلَّم قيمة المؤشر <code>*T</code> على المكدس بأنها ميتة منذ وقت لاحق، فتختفي علاقة الإشارة منها إلى قيمة <code>T</code> على الكومة. وتؤدي علاقة الإشارة من قيمة <code>*T</code> على المكدس إلى قيمة <code>T</code> على الكومة دوراً مهماً في عملية جمع النفايات التي ستُوصف أدناه.</p>
+<p>وبالمثل، يمكننا اعتبار أن كل متغير على مستوى الحزمة مخصَّص على الكومة، وأن المتغير يُشار إليه بمؤشر ضمني مخصَّص في منطقة ذاكرة عامة. في الواقع، يشير المؤشر الضمني إلى الجزء المباشر من المتغير على مستوى الحزمة، ويشير الجزء المباشر من المتغير إلى بعض أجزاء القيمة الأخرى.</p>
+<p>قد يُشار إلى كتلة ذاكرة مخصَّصة على الكومة من عدة أجزاء قيمة مخصَّصة على مكدسات مختلفة في الوقت نفسه.</p>
+<p>بعض الحقائق:</p>
+<ul>
+<li>إذا هرب حقل من قيمة بنية إلى الكومة، فستهرب قيمة البنية كاملة أيضاً إلى الكومة.</li>
+<li>إذا هرب عنصر من قيمة مصفوفة إلى الكومة، فستهرب قيمة المصفوفة كاملة أيضاً إلى الكومة.</li>
+<li>إذا هرب عنصر من قيمة شريحة إلى الكومة، فستهرب جميع عناصر الشريحة أيضاً إلى الكومة.</li>
+<li>إذا أشارت قيمة (جزء قيمة) هاربة إلى الكومة إلى قيمة (جزء قيمة) <code>v</code>، فستهرب القيمة (جزء القيمة) <code>v</code> أيضاً إلى الكومة.</li>
+</ul>
+<p>قد تُخصَّص كتلة الذاكرة الناتجة عن استدعاء الدالة <code>new</code> على الكومة أو على المكدسات. وهذا يختلف عن C++.</p>
+<p>عندما يتغير حجم مكدس goroutine (بسبب نمو المكدس أو تقلّصه)، سيُخصَّص مقطع ذاكرة جديد للمكدس. لذا من المرجح جداً أن تُنقل كتل الذاكرة المخصَّصة على المكدس، أو أن تتغير عناوينها. ونتيجة لذلك، يجب تعديل المؤشرات التي تشير إلى كتل الذاكرة هذه، والتي يجب أن تكون مخصَّصة على المكدس أيضاً، وفقاً لذلك. وفي ما يلي مثال على ذلك.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-comment">// التوجيه التالي لمنع تضمين</span>
+<span class="hljs-comment">// نداءات الدالة f.</span>
+<span class="hljs-comment">//go:noinline</span>
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">f</span><span class="hljs-params">(i <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">byte</span> {
+	<span class="hljs-keyword">var</span> a [<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">20</span>]<span class="hljs-type">byte</span> <span class="hljs-comment">// اجعل المكدس ينمو</span>
+	<span class="hljs-keyword">return</span> a[i]
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+	<span class="hljs-keyword">var</span> x <span class="hljs-type">int</span>
+	<span class="hljs-built_in">println</span>(&amp;x)
+	f(<span class="hljs-number">100</span>)
+	<span class="hljs-built_in">println</span>(&amp;x)
+}
+</code></pre>
+<p>سنجد أن العنوانين المطبوعين مختلفان (اعتباراً من المصرِّف القياسي لـ Go v1.25.n).</p>
+<h2 id="متى-يمكن-جمع-كتلة-الذاكرة">متى يمكن جمع كتلة الذاكرة؟</h2>
+<p>كتل الذاكرة المخصَّصة للأجزاء المباشرة من المتغيرات على مستوى الحزمة لن تُجمع أبداً.</p>
+<p>يُجمَع مكدس goroutine ككل عند خروج goroutine. لذا لا حاجة إلى جمع كتل الذاكرة المخصَّصة على المكدسات فرادى، واحدة تلو الأخرى. فالمكدسات لا يجمعها جامع النفايات.</p>
+<p>بالنسبة إلى كتلة ذاكرة مخصَّصة على الكومة، لا يمكن جمعها بأمان إلا إذا لم تعد جميع أجزاء القيمة المخصَّصة على مكدسات goroutines ومنطقة الذاكرة العامة تشير إليها (سواء مباشرة أو غير مباشرة). ونسمّي كتل الذاكرة هذه كتل ذاكرة غير مستخدمة. وستجمع جامع النفايات كتل الذاكرة غير المستخدمة على الكومة.</p>
+<p>وفي ما يلي مثال يوضّح متى يمكن جمع بعض كتل الذاكرة:</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">var</span> p *<span class="hljs-type">int</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	done := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">bool</span>)
+	<span class="hljs-comment">// &quot;done&quot; سيُستخدم في main وفي</span>
+	<span class="hljs-comment">// goroutine الجديد التالي، لذا سيُخصَّص على الكومة.</span>
+
+	<span class="hljs-keyword">go</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+		x, y, z := <span class="hljs-number">123</span>, <span class="hljs-number">456</span>, <span class="hljs-number">789</span>
+		_ = z  <span class="hljs-comment">// يمكن تخصيص z على المكدس بأمان.</span>
+		p = &amp;x <span class="hljs-comment">// لأن x وy يُشار إليهما في مرحلة ما</span>
+		p = &amp;y <span class="hljs-comment">// بواسطة المتغير العام p، فسيُخصَّصان</span>
+		       <span class="hljs-comment">// معاً على الكومة.</span>
+
+		<span class="hljs-comment">// الآن، لا يشير أي شيء إلى x، لذا</span>
+		<span class="hljs-comment">// يمكن جمع كتلة ذاكرته الآن.</span>
+
+		p = <span class="hljs-literal">nil</span>
+		<span class="hljs-comment">// الآن، لا يشير أي شيء إلى y أيضاً،</span>
+		<span class="hljs-comment">// لذا يمكن جمع كتلة ذاكرته الآن.</span>
+
+		done &lt;- <span class="hljs-literal">true</span>
+	}()
+
+	&lt;-done
+	<span class="hljs-comment">// الآن يخرج goroutine أعلاه، ولم تعد القناة</span>
+	<span class="hljs-comment">// done تُستخدم، وقد يعتبر مصرِّف ذكي أنها</span>
+	<span class="hljs-comment">// يمكن جمعها الآن.</span>
+
+	<span class="hljs-comment">// ...</span>
+}
+</code></pre>
+<p>أحياناً، قد يجري المصرِّف الذكي، مثل المصرِّف القياسي لـ Go، بعض التحسينات بحيث تُزال بعض الإشارات أبكر مما نتوقع. وفي ما يلي مثال على ذلك.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-comment">// افترض أن طول الشريحة كبير جداً</span>
+	<span class="hljs-comment">// بحيث يجب تخصيص عناصرها على الكومة.</span>
+	bs := <span class="hljs-built_in">make</span>([]<span class="hljs-type">byte</span>, <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">31</span>)
+
+	<span class="hljs-comment">// يستطيع مصرِّف ذكي اكتشاف أن</span>
+	<span class="hljs-comment">// الجزء الكامن للشريحة bs لن يُستخدم</span>
+	<span class="hljs-comment">// لاحقاً أبداً، لذا يمكن جمع الجزء الكامن</span>
+	<span class="hljs-comment">// للشريحة bs كنفايات بأمان الآن.</span>
+
+	fmt.Println(<span class="hljs-built_in">len</span>(bs))
+}
+</code></pre>
+<p>اقرأ <a href="../../../article/fundamentals/value-part">أجزاء القيمة</a> لتتعرّف على البنى الداخلية لقيم الشرائح.</p>
+<p>بالمناسبة، أحياناً قد نأمل أن نضمن عدم جمع الشريحة <code>bs</code> كنفايات حتى يُستدعى <code>fmt.Println</code>، وعندئذ يمكننا استخدام نداء الدالة <code>runtime.KeepAlive</code> لنخبر جامعي النفايات بأن الشريحة <code>bs</code> وأجزاء القيمة التي تشير إليها لا تزال قيد الاستخدام.</p>
+<p>على سبيل المثال،</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;runtime&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	bs := <span class="hljs-built_in">make</span>([]<span class="hljs-type">int</span>, <span class="hljs-number">1000000</span>)
+
+	fmt.Println(<span class="hljs-built_in">len</span>(bs))
+
+	<span class="hljs-comment">// نداء runtime.KeepAlive(bs) صالح أيضاً</span>
+	<span class="hljs-comment">// لهذا المثال المحدد.</span>
+	runtime.KeepAlive(&amp;bs)
+}
+</code></pre>
+<h2 id="كيف-تكتشف-كتل-الذاكرة-غير-المستخدمة">كيف تُكتشف كتل الذاكرة غير المستخدمة؟</h2>
+<p>يستخدم المصرِّف القياسي الحالي لـ Go (v1.25.n) جامع نفايات متزامناً ثلاثي الألوان يعمل بخوارزمية التعليم والكنس. وهنا سيقتصر هذا المقال على شرح مبسّط للخوارزمية.</p>
+<p>تُقسَّم عملية جمع النفايات (GC) إلى مرحلتين: مرحلة التعليم ومرحلة الكنس. في مرحلة التعليم، يستخدم الجامع (وهو مجموعة من goroutines في الواقع) الخوارزمية ثلاثية الألوان لتحليل كتل الذاكرة غير المستخدمة.</p>
+<p>الاقتباس التالي مأخوذ من <a href="https://blog.golang.org/go15gc">مقال في مدونة Go</a> ومُعدَّل قليلاً ليكون أوضح.</p>
+<blockquote>
+<p>في بداية دورة GC تكون جميع كتل ذاكرة الكومة بيضاء. يزور GC جميع الجذور، وهي كائنات يمكن للتطبيق الوصول إليها مباشرة مثل المتغيرات العامة والأشياء الموجودة على المكدس، ويلوّنها بالرمادي. ثم يختار GC كائناً رمادياً، فيسوّده، ثم يمسحه بحثاً عن مؤشرات إلى كائنات أخرى. وعندما يجد هذا المسح مؤشراً إلى كتلة ذاكرة بيضاء، يحوّل ذلك الكائن إلى رمادي. وتتكرر هذه العملية حتى لا تبقى كائنات رمادية. عند هذه النقطة، تُعرف كتل ذاكرة (الكومة) البيضاء بأنها غير قابلة للوصول ويمكن إعادة استخدامها.</p>
+</blockquote>
+<p>(لمعرفة سبب استخدام الخوارزمية ثلاثة ألوان بدلاً من لونين، ابحث عن «write barrier golang» للتفاصيل. وهنا نقدّم مرجعين فقط: <a href="https://github.com/golang/proposal/blob/master/design/17503-eliminate-rescan.md">إلغاء إعادة مسح المكدس في STW</a> و<a href="https://golang.org/src/runtime/mbarrier.go">mbarrier.go</a>.)</p>
+<p>في مرحلة الكنس، تُجمع كتل الذاكرة غير المستخدمة المعلَّمة.</p>
+<p>قد لا تُعاد كتلة ذاكرة غير مستخدمة إلى نظام التشغيل فور جمعها، كي يمكن إعادة استخدامها لأجزاء قيمة جديدة. لا تقلق، فوقت تشغيل Go الرسمي أقل جشعاً في استهلاك الذاكرة بكثير من معظم أوقات تشغيل Java.</p>
+<p>خوارزمية GC غير مُدمِجة (non-compacting)، لذا لن تنقل كتل الذاكرة لإعادة ترتيبها.</p>
+<h2 id="متى-تبدأ-عملية-جمع-نفايات-جديدة">متى تبدأ عملية جمع نفايات جديدة؟</h2>
+<p>تستهلك عمليات جمع النفايات الكثير من موارد CPU وبعض موارد الذاكرة. لذا لا توجد دائماً عملية جمع نفايات قيد التشغيل. ولن تُطلق عملية جمع نفايات جديدة إلا عندما تبلغ بعض مقاييس وقت التشغيل شروطاً معينة. وكيفية تعريف هذه الشروط هي مسألة منظّم إيقاع جمع النفايات (GC pacer).</p>
+<p>لا يزال تطبيق منظّم إيقاع جمع النفايات في وقت التشغيل القياسي الرسمي لـ Go يُحسَّن من إصدار إلى آخر. لذا يصعب وصف التطبيق بدقة والحفاظ على حداثة الأوصاف في الوقت نفسه. وهنا أسرد فقط بعض المقالات المرجعية حول هذا الموضوع:</p>
+<ul>
+<li>عن <a href="https://golang.org/pkg/runtime/#hdr-Environment_Variables">متغيري البيئة <code>GOGC</code> و<code>GOMEMLIMIT</code></a> (لاحظ أن متغير البيئة <code>GOMEMLIMIT</code> مدعوم فقط منذ Go 1.19).</li>
+<li><a href="https://go.dev/doc/gc-guide">دليل جامع النفايات في Go</a>.</li>
+<li><a href="https://github.com/golang/proposal/blob/master/design/44167-gc-pacer-redesign.md">إعادة تصميم منظّم إيقاع GC</a>.</li>
+<li>فصل «جمع النفايات» في كتابي <a href="../../../category/optimizations">Go Optimizations 101</a> (وهو كتاب مدفوع).</li>
+</ul>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/fundamentals/concurrent-common-mistakes"><span class="prev-next__label">السابق</span> <span class="prev-next__title">أخطاء شائعة في البرمجة المتزامنة</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/memory-layout"><span class="prev-next__label">التالي</span> <span class="prev-next__title">تخطيط الذاكرة</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

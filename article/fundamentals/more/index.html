@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="مواضيع أخرى متعلقة بـ Go — الكتاب الأساسي"/><!----><title>مواضيع أخرى متعلقة بـ Go | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#التنميط-profiling-وقياسات-الأداء-benchmarks-واختبارات-الوحدةالضبابية-fuzzing">التنميط (Profiling) وقياسات الأداء (Benchmarks) واختبارات الوحدة/الضبابية (Fuzzing)</a></li><li><a href="#gccgo">gccgo</a></li><li><a href="#حزم-go-القياسية">حزم go/* القياسية</a></li><li><a href="#استدعاءات-النظام">استدعاءات النظام</a></li><li><a href="#لغة-تجميع-go">لغة تجميع Go</a></li><li><a href="#cgo">cgo</a></li><li><a href="#التصريف-عبر-المنصات">التصريف عبر المنصّات</a></li><li><a href="#توجيهات-المصرف">توجيهات المصرِّف</a></li><li><a href="#قيود-البناء-الوسوم">قيود البناء (الوسوم)</a></li><li><a href="#أنماط-بناء-إضافية">أنماط بناء إضافية</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/fundamentals">الكتاب الأساسي</a></p> <h1>مواضيع أخرى متعلقة بـ Go</h1></div> <div class="article-content"><!----><p>تركّز مقالات Go 101 بشكل أساسي على الصياغة (syntax) والدلالات (semantics) في Go. وهناك بعض المواضيع الأخرى المتعلقة بـ Go التي لا تغطيها Go 101. سيقدّم باقي هذا المقال تعريفات بسيطة بهذه المواضيع ويوفّر بعض روابط الويب للقرّاء للتعمّق فيها أكثر.</p>
+<h2 id="التنميط-profiling-وقياسات-الأداء-benchmarks-واختبارات-الوحدةالضبابية-fuzzing">التنميط (Profiling) وقياسات الأداء (Benchmarks) واختبارات الوحدة/الضبابية (Fuzzing)</h2>
+<p>يمكننا استخدام الأمر <code>go test</code> في سلسلة أدوات Go لتشغيل الاختبارات وقياسات الأداء. يجب أن تنتهي أسماء ملفات شيفرة الاختبار بـ <code>_test.go</code>. تدعم سلسلة أدوات Go أيضًا تنميط برامج Go. يُرجى قراءة المقالات التالية لمزيد من التفاصيل.</p>
+<ul>
+<li><a href="https://go.dev/wiki/Performance">تنميط برامج Go</a>.</li>
+<li><a href="https://golang.org/pkg/testing/">حزمة testing القياسية</a>.</li>
+<li><a href="https://blog.golang.org/examples">كتابة أمثلة قابلة للاختبار</a>.</li>
+<li><a href="https://blog.golang.org/subtests">استخدام الاختبارات الفرعية وقياسات الأداء الفرعية</a>.</li>
+<li><a href="https://golang.org/cmd/go/#hdr-Test_packages">خيارات الأمر <code>go test</code></a>.</li>
+<li><a href="https://go.dev/doc/fuzz/">الاختبار الضبابي في Go</a>.</li>
+</ul>
+<h2 id="gccgo">gccgo</h2>
+<p><a href="https://github.com/golang/gofrontend">gccgo</a> هو مصرِّف Go آخر يتولّاه الفريق الأساسي لـ Go. يُستخدم بشكل أساسي للتحقّق من صحة مصرِّف Go القياسي (gc). يمكننا استخدام خيار البناء <code>-compiler=gccgo</code> في عدة أوامر من سلسلة أدوات Go لاستخدام مصرِّف gccgo بدلًا من المصرِّف gc. على سبيل المثال، <code>go run -compiler=gccgo main.go</code>. يتطلّب هذا الخيار أن يكون برنامج gccgo مثبَّتًا. وبمجرد تثبيت برنامج gccgo، يمكننا أيضًا <a href="https://golang.org/doc/install/gccgo#Using_gccgo">استخدام الأمر <code>gccgo</code> مباشرةً لتصريف شيفرة Go</a>.</p>
+<h2 id="حزم-go-القياسية">حزم <code>go/*</code> القياسية</h2>
+<p>توفّر حزم <code>go/*</code> القياسية وظائف تحليل ملفات Go المصدرية، وهي مفيدة جدًا لكتابة أدوات Go مخصّصة. يُرجى قراءة <a href="https://github.com/golang/example/tree/master/gotypes"><code>go/types</code>: مدقّق أنواع Go</a> و<a href="https://golang.org/pkg/go/">توثيق الحزمة</a> لمعرفة كيفية استخدام هذه الحزم.</p>
+<h2 id="استدعاءات-النظام">استدعاءات النظام</h2>
+<p>يمكننا إجراء استدعاءات النظام عبر استدعاء الدوال المصدَّرة من الحزمة القياسية <code>syscall</code>. يُرجى الانتباه إلى أنه، بخلاف الحزم القياسية الأخرى، تعتمد الدوال في الحزمة القياسية <code>syscall</code> على نظام التشغيل.</p>
+<h2 id="لغة-تجميع-go">لغة تجميع Go</h2>
+<p>يمكن تنفيذ دوال Go بلغة تجميع Go. لغة تجميع Go هي لغة تجميع متعددة المعماريات (وإن لم تكن بنسبة 100%). غالبًا ما تُستخدم لغة تجميع Go لتنفيذ بعض الدوال الحاسمة لأداء تنفيذ برامج Go.</p>
+<p>لمزيد من التفاصيل، يُرجى متابعة الروابط التالية.</p>
+<ul>
+<li><a href="https://golang.org/doc/asm">دليل سريع لمُجمِّع Go</a></li>
+<li><a href="https://talks.golang.org/2016/asm.slide">تصميم مُجمِّع Go</a></li>
+</ul>
+<h2 id="cgo">cgo</h2>
+<p>يمكننا استدعاء شيفرة C من شيفرة Go، والعكس صحيح، عبر آلية cgo. يُرجى متابعة الروابط التالية للتفاصيل.</p>
+<ul>
+<li><a href="https://golang.org/cmd/cgo/">توثيق cgo الرسمي</a></li>
+<li><a href="https://blog.golang.org/c-go-cgo">C? Go? Cgo!</a></li>
+<li><a href="https://go.dev/wiki/cgo">cgo على ويكي Go</a></li>
+</ul>
+<p>من الممكن استخدام مكتبات C++ عبر cgo بتغليف مكتبات C++ كدوال C.</p>
+<p>يُرجى ملاحظة أن استخدام cgo في الشيفرة قد يجعل الحفاظ على التوافقية عبر المنصّات لبرامج Go أمرًا صعبًا، وأن الاستدعاءات بين شيفرة Go وشيفرة C أقل كفاءة إلى حد ما من الاستدعاءات بين Go-Go وبين C-C.</p>
+<h2 id="التصريف-عبر-المنصات">التصريف عبر المنصّات</h2>
+<p>يدعم مصرِّف Go القياسي التصريف عبر المنصّات. فبضبط متغيّري البيئة <code>GOOS</code> و<code>GOARCH</code> قبل تشغيل الأمر <code>go build</code>، يمكننا بناء ملف تنفيذي لـ Windows على جهاز Linux، والعكس صحيح. يُرجى قراءة المقالات التالية للتفاصيل.</p>
+<ul>
+<li><a href="https://go.dev/wiki/WindowsCrossCompiling">بناء برامج Go الخاصة بـ Windows على Linux</a>.</li>
+<li><a href="https://golang.org/doc/install/source#environment">أنظمة التشغيل الهدف ومعماريات التصريف المدعومة حاليًا</a>.</li>
+</ul>
+<p>على وجه الخصوص، بدأت سلسلة أدوات Go منذ Go 1.11 في دعم WebAssembly كنوع جديد من GOARCH. يُرجى قراءة <a href="https://go.dev/wiki/WebAssembly">مقال الويكي هذا</a> للتفاصيل.</p>
+<h2 id="توجيهات-المصرف">توجيهات المصرِّف</h2>
+<p>يدعم مصرِّف Go القياسي عدة <a href="https://golang.org/cmd/compile/#hdr-Compiler_Directives">توجيهات للمصرِّف</a>. يظهر التوجيه كسطر تعليق مثل <code>//go:DirectiveName args</code>. على سبيل المثال، يمكننا استخدام توجيه <a href="https://blog.golang.org/generate">go:generate</a> لتوليد الشيفرة، واستخدام توجيه <a href="https://golang.org/pkg/embed/">go:embed</a> (المُقدَّم في Go 1.16) لتضمين بعض ملفات البيانات في الشيفرة.</p>
+<h2 id="قيود-البناء-الوسوم">قيود البناء (الوسوم)</h2>
+<p>يمكننا استخدام <a href="https://golang.org/pkg/go/build/">قيود البناء</a> لجعل المصرِّفات تبني ملفات مصدرية بشكل انتقائي (أي تتجاهل بعض الملفات المصدرية). يُسمّى قيد البناء أيضًا وسم بناء. يمكن أن يظهر قيد البناء كسطر تعليق مثل <code>// +build constraints</code> أو أن يظهر كلاحقة في الاسم الأساسي لملف مصدري. يُرجى ملاحظة: التوجيه الجديد <a href="https://go.googlesource.com/proposal/+/master/design/draft-gobuild.md"><code>//go:build</code></a> <a href="https://github.com/golang/go/issues/41184">المُقدَّم في Go 1.17</a> سيتخلّص في النهاية من أسطر القيود القديمة <code>// +build</code>.</p>
+<h2 id="أنماط-بناء-إضافية">أنماط بناء إضافية</h2>
+<p>يدعم الأمر <code>go build</code> في سلسلة أدوات Go عدة أنماط بناء. يُرجى تشغيل <code>go help buildmode</code> لعرض أنماط البناء المتاحة أو قراءة الشروح الخاصة بـ <a href="https://golang.org/cmd/go/#hdr-Build_modes">خيار -buildmode</a> بدلًا من ذلك. باستثناء نمط البناء الافتراضي، قد يكون نمط بناء الإضافة (plugin) هو الأكثر استخدامًا. يمكننا استخدام الدوال في <a href="https://golang.org/pkg/plugin/">الحزمة القياسية <code>plugin</code></a> لتحميل ملفات إضافات Go الناتجة عن استخدام نمط بناء الإضافة واستخدامها.</p>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/fundamentals/unofficial-faq"><span class="prev-next__label">السابق</span> <span class="prev-next__title">الأسئلة الشائعة حول Go 101</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/100-updates"><span class="prev-next__label">التالي</span> <span class="prev-next__title">سجل تحديثات Go (الأساسيات) 101</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

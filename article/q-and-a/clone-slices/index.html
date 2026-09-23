@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="كيف تنسخ الشرائح؟ — أسئلة وأجوبة"/><!----><title>كيف تنسخ الشرائح؟ | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#الطرق">الطرق</a></li><li><a href="#الطريقة-1-استخدام-make-و-copy">الطريقة 1: استخدام make و copy</a></li><li><a href="#الطريقة-2-الصيغة-الأكثر-تطويلا-للطريقة-1">الطريقة 2: الصيغة الأكثر تطويلاً للطريقة 1</a></li><li><a href="#الطريقة-3-استخدام-make-و-append">الطريقة 3: استخدام make و append</a></li><li><a href="#الطريقة-4-استخدام-append">الطريقة 4: استخدام append</a></li><li><a href="#الطريقة-5-استخدام-append-ببراعة">الطريقة 5: استخدام append ببراعة</a></li><li><a href="#الطريقة-6-استخدام-slicesclone-منذ-go-121">الطريقة 6: استخدام slices.Clone (منذ Go 1.21)</a></li><li><a href="#إذن">إذن؟</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/q-and-a">أسئلة وأجوبة</a></p> <h1>كيف تنسخ الشرائح؟</h1></div> <div class="article-content"><!----><h2 id="الطرق">الطرق</h2>
+<p>هناك عدة طرق لإنجاز المهمة.</p>
+<h2 id="الطريقة-1-استخدام-make-و-copy">الطريقة 1: استخدام <code>make</code> و <code>copy</code></h2>
+<pre><code class="language-go">
+	cloned := <span class="hljs-built_in">make</span>(SliceType, <span class="hljs-built_in">len</span>(aSlice))
+	<span class="hljs-built_in">copy</span>(cloned, aSlice)
+</code></pre>
+<p>ملاحظة:</p>
+<ul>
+<li>بدءاً من سلسلة أدوات Go v1.15، حُسّنت هذه الطريقة تحديداً بحيث لا تُصفَّر عناصر الشريحة المنسوخة في استدعاء <code>make</code>.</li>
+<li>سعة الشريحة المنسوخة غير محاذية لحجم صنف ذاكرة (memory class size). (أحجام أصناف الذاكرة مذكورة في <a href="../../../article/optimizations/0.3-memory-allocations">Go Optimizations 101</a>.)</li>
+</ul>
+<p>لهذين السببين، هذه الطريقة هي الأسرع.</p>
+<p>عيوب هذه الطريقة:</p>
+<ol>
+<li>إذا كانت الشريحة المصدر <code>aSlice</code> تساوي nil، فإن الشريحة المنسوخة لا تساوي nil. أحياناً، يكون هذا مهماً.</li>
+<li>إنها مطوّلة قليلاً (تحتاج إلى سطرين).</li>
+<li>لا يمكن استخدامها كتعبير فرعي في الجمل.</li>
+<li>تحتاج إلى استيراد الحزمة الحاوية للنوع <code>SliceType</code> إذا كان <code>SliceType</code> معرّفاً في حزمة أخرى.</li>
+</ol>
+<h2 id="الطريقة-2-الصيغة-الأكثر-تطويلا-للطريقة-1">الطريقة 2: الصيغة الأكثر تطويلاً للطريقة 1</h2>
+<pre><code class="language-go">
+	<span class="hljs-keyword">var</span> cloned SliceType
+	<span class="hljs-keyword">if</span> aSlice != <span class="hljs-literal">nil</span> {
+		cloned = <span class="hljs-built_in">make</span>(SliceType, <span class="hljs-built_in">len</span>(aSlice))
+		<span class="hljs-built_in">copy</span>(cloned, aSlice)
+	}
+</code></pre>
+<p>باستثناء العيب الأول للطريقة 1، تقدّم الصيغة المطوّلة فوائد وعيوباً مشابهة للطريقة 1.</p>
+<h2 id="الطريقة-3-استخدام-make-و-append">الطريقة 3: استخدام <code>make</code> و <code>append</code></h2>
+<pre><code class="language-go">
+	<span class="hljs-built_in">append</span>(<span class="hljs-built_in">make</span>(SliceType, <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(aSlice)), aSlice...)
+</code></pre>
+<p>يمكن استخدام هذه الطريقة كتعبير فرعي في الجمل.</p>
+<p>ملاحظة:</p>
+<ul>
+<li>سيصفّر استدعاء <code>make</code> <a href="https://github.com/golang/go/issues/46079">عناصر الشريحة المنسوخة بلا داعٍ</a>،</li>
+<li>مع سلسلة الأدوات الرسمية، تكون سعة الشريحة المنسوخة محاذية لحجم صنف ذاكرة. قد يجعلها هذا حتى أبطأ. (أحجام أصناف الذاكرة مذكورة في <a href="../../../article/optimizations/0.3-memory-allocations">Go Optimizations 101</a>.)</li>
+</ul>
+<p>عيوب هذه الطريقة:</p>
+<ol>
+<li>لهذين السببين، هذه الطريقة هي الأبطأ حالياً.</li>
+<li>إذا كانت الشريحة المصدر <code>aSlice</code> تساوي nil، فإن الشريحة المنسوخة لا تساوي nil. أحياناً، يكون هذا مهماً.</li>
+<li>تحتاج إلى استيراد الحزمة الحاوية للنوع <code>SliceType</code> إذا كان <code>SliceType</code> معرّفاً في حزمة أخرى.</li>
+</ol>
+<h2 id="الطريقة-4-استخدام-append">الطريقة 4: استخدام <code>append</code></h2>
+<pre><code class="language-go">
+	<span class="hljs-built_in">append</span>(SliceType(<span class="hljs-literal">nil</span>), aSlice...) <span class="hljs-comment">// الصيغة 1</span>
+	<span class="hljs-comment">// أو</span>
+	<span class="hljs-built_in">append</span>(SliceType{}, aSlice...) <span class="hljs-comment">// الصيغة 2</span>
+</code></pre>
+<p>على غرار الطريقة السابقة، يمكن استخدام هذه الطريقة كتعبير فرعي في الجمل.</p>
+<p>ملاحظة:</p>
+<ul>
+<li>هذه الطريقة لا تصفّر العناصر بلا داعٍ، لذا فهي ذات أداء جيد.</li>
+<li>مع سلسلة الأدوات الرسمية، تكون سعة الشريحة المنسوخة محاذية لحجم صنف ذاكرة. هذا يجعلها ليست دائماً بسرعة الطريقة 1. (أحجام أصناف الذاكرة مذكورة في <a href="../../../article/optimizations/0.3-memory-allocations">Go Optimizations 101</a>.)</li>
+</ul>
+<p>عيوب هذه الطريقة:</p>
+<ol>
+<li>لهذين السببين، هذه الطريقة أبطأ من غيرها. - في الصيغة 1، إذا كانت الشريحة المصدر <code>aSlice</code> شريحة فارغة غير nil، فإن الشريحة المنسوخة تكون nil.</li>
+</ol>
+<ul>
+<li>في الصيغة 2، إذا كانت الشريحة المصدر <code>aSlice</code> شريحة nil، فإن الشريحة المنسوخة لا تكون nil.</li>
+</ul>
+<ol start="2">
+<li>تحتاج إلى استيراد الحزمة الحاوية للنوع <code>SliceType</code> إذا كان <code>SliceType</code> معرّفاً في حزمة أخرى.</li>
+</ol>
+<h2 id="الطريقة-5-استخدام-append-ببراعة">الطريقة 5: استخدام <code>append</code> ببراعة</h2>
+<pre><code class="language-go">
+	<span class="hljs-built_in">append</span>(aSlice[:<span class="hljs-number">0</span>:<span class="hljs-number">0</span>], aSlice...)
+</code></pre>
+<p>تحسّن هذه الطريقة على السابقة بتجنّب العيبين المذكورين أعلاه، وهذا يعني:</p>
+<ul>
+<li>إذا كانت الشريحة المصدر <code>aSlice</code> شريحة فارغة غير nil، فإن الشريحة المنسوخة أيضاً شريحة فارغة غير nil.</li>
+<li>إذا كانت الشريحة المصدر <code>aSlice</code> شريحة nil، فإن الشريحة المنسوخة أيضاً nil.</li>
+<li>لا تحتاج أبداً إلى استيراد الحزمة الحاوية للنوع <code>SliceType</code>.</li>
+</ul>
+<p>قد يكون هذا أنظف تنفيذ مع الحفاظ على أداء ممتاز. إنه شبه مثالي. لكن له عيب واحد (صغير محتمل): إذا كانت الشريحة المصدر <code>aSlice</code> شريحة فارغة غير nil، فإن الشريحة المنسوخة (وهي أيضاً شريحة فارغة غير nil) تشير إلى كتلة ذاكرة العناصر الأساسية نفسها التي تشير إليها الشريحة المصدر. قد يمنع هذا (أو يؤخر) جمع كتلة ذاكرة العناصر عندما تصبح الشريحة المصدر غير مستخدمة.</p>
+<p>يمكن إزالة هذا العيب الصغير عبر <a href="https://github.com/golang/go/issues/68488#issuecomment-2267179883">تحسين تنفيذ وقت التشغيل الرسمي لـ Go</a>. لكن حتى الآن، لم يُجرَ التحسين.</p>
+<h2 id="الطريقة-6-استخدام-slicesclone-منذ-go-121">الطريقة 6: استخدام <code>slices.Clone</code> (منذ Go 1.21)</h2>
+<pre><code class="language-go">
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;slices&quot;</span>
+
+	slices.Clone(aSlice)
+</code></pre>
+<p>التنفيذ الحالي لـ <code>slices.Clone</code> يستخدم ببساطة أسلوب الطريقة 5. لذا فهو يقدّم فوائد وعيوباً مشابهة للطريقة 5. وله عيب إضافي واحد: يحتاج إلى استيراد الحزمة القياسية &quot;slices&quot;.</p>
+<h2 id="إذن">إذن؟</h2>
+<p>لا توجد طريقة واحدة مثالية لنسخ الشرائح في Go. اختر فقط الطريقة التي تناسب حالتك أفضل.</p>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/q-and-a/canonicalize-strings"><span class="prev-next__label">السابق</span> <span class="prev-next__title">كيف توحّد النصوص لتوفير الذاكرة؟</span></a><!--]--> <!--[0--><a class="next" href="../../../article/q-and-a/create-slices"><span class="prev-next__label">التالي</span> <span class="prev-next__title">كيف تنشئ الشرائح؟</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

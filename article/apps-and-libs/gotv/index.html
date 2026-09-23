@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="GoTV — تطبيقات ومكتبات"/><!----><title>GoTV | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#التثبيت">التثبيت</a></li><li><a href="#الاستخدام">الاستخدام</a></li><li><a href="#تثبيت-إصدار-من-سلسلة-الأدوات">تثبيت إصدار من سلسلة الأدوات</a></li><li><a href="#تعيين-إصدار-سلسلة-أدوات-للإقلاع-الذاتي">تعيين إصدار سلسلة أدوات للإقلاع الذاتي</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/apps-and-libs">تطبيقات ومكتبات</a></p> <h1>GoTV</h1></div> <div class="article-content"><!----><p>GoTV أداة تُستخدم لإدارة واستخدام تثبيتات متعددة متعايشة لإصدارات سلسلة أدوات Go الرسمية بتناغم ويُسر. والاسم اختصار لعبارة Go Toolchain Version.</p>
+<p>صفحة المشروع: <a href="https://github.com/go101/gotv">https://github.com/go101/gotv</a></p>
+<p>تابع <a href="https://x.com/zigo_101">@zigo_101</a> للحصول على آخر أخبار GoTV (وكل أنواع تفاصيل/حقائق/نصائح Go...).</p>
+<h2 id="التثبيت">التثبيت</h2>
+<p>نفّذ</p>
+<pre><code>
+go install go101.org/gotv@latest
+</code></pre>
+<p>لتثبيت GoTV.</p>
+<p>تلزم نسخة سلسلة أدوات 1.17+ لإتمام التثبيت. ويمكن إلغاء تثبيت نسخة سلسلة الأدوات بعد تثبيت (pin) نسخة مناسبة من سلسلة الأدوات (انظر أدناه).</p>
+<h2 id="الاستخدام">الاستخدام</h2>
+<p>نفّذ <code>gotv</code> دون أي معطيات لعرض رسائل المساعدة.</p>
+<p>معظم أوامر <code>gotv</code> بالصيغة التالية:</p>
+<pre><code>
+gotv ToolchainVersion [go-arguments...]
+</code></pre>
+<p>عند تنفيذ أول أمر من هذا القبيل، سيُستنسخ مستودع git الخاص بـ Go (ويستغرق إتمام ذلك عدة دقائق).</p>
+<p>قد يكون <code>ToolchainVersion</code></p>
+<ul>
+<li>إصداراً رسمياً من Go، مثل <code>1.17.13</code> و<code>1.18</code> و<code>1.19rc1</code>، والتي تعني وسوم الإصدار <code>go1.17.13</code> و<code>go1.18</code> و<code>go1.19rc1</code> على التوالي في مستودع git الخاص بـ Go. ملاحظة: - <code>1.N.</code> تعني أحدث إصدار من <code>1.N</code> (منذ سلسلة أدوات Go 1.21، تعني <code>1.N</code> أيضاً أحدث إصدار من <code>1.N</code>).</li>
+<li><code>1.</code> تعني أحدث إصدار رسمي من Go 1.</li>
+<li><code>.</code> تعني أحدث إصدار رسمي من Go.</li>
+<li><code>:1.N</code>، وتعني أحدث فرع محلي <code>release-branch.go1.N</code> في مستودع git الخاص بـ Go.</li>
+<li><code>:tip</code>، وتعني أحدث فرع محلي <code>master</code> في مستودع git الخاص بـ Go.</li>
+<li>إصدار تلحقه <code>!</code> يعني جلب الإصدارات البعيدة أولاً (بتنفيذ <code>gotv fetch-versions</code>).</li>
+</ul>
+<p>أمثلة:</p>
+<pre><code>
+$ gotv 1.17. version
+[Run]: $HOME/.cache/gotv/tag_go1.17.13/bin/go version
+go version go1.17.13 linux/amd64
+
+$ gotv 1.18.3 version
+[Run]: $HOME/.cache/gotv/tag_go1.18.3/bin/go version
+go version go1.18.3 linux/amd64
+
+$ cat search.go
+package main
+
+import &quot;fmt&quot;
+
+func demoFilter(n int) bool {
+	return n &amp; 1 == 0;
+}
+
+// ابحث عن القيم وأعدها دون إفساد الترتيب.
+func search(start, end int)(r []int) {
+	var count = 0
+	for i, index := start, 0; i &lt;= end; i++ {
+		if demoFilter(i) {
+			count++
+			defer func(value int) {
+				r[index] = value
+				index++
+			}(i)
+		}
+	}
+
+	r = make([]int, count) // خصّص مرة واحدة فقط
+	return
+}
+
+func main() {
+	fmt.Println(search(0, 9))
+}
+
+$ gotv 1.21 run search.go
+[Run]: $HOME/.cache/gotv/tag_go1.21.7/bin/go run search.go
+[8 6 4 2 0]
+$ gotv 1.22 run search.go
+[Run]: $HOME/.cache/gotv/tag_go1.22.1/bin/go run search.go
+[0 0 0 0 0]
+</code></pre>
+<p>(شيفرة المثال مأخوذة من <a href="../../../article/blog/2024-03-01-for-loop-semantic-changes-in-go-1.22">مقالة المدونة هذه</a>. وتُعرض استخدامات أخرى لـ GoTV <a href="../../../article/blog/2022-08-22-some-undocumented-changes-in-go-1.18-and-1.19">هنا</a>.)</p>
+<p>جميع أوامر <code>gotv</code> الخاصة:</p>
+<pre><code>
+# زامن مستودع git المحلي لـ Go مع المستودع البعيد
+gotv fetch-versions
+
+# اسرد جميع الإصدارات الظاهرة محلياً
+gotv list-versions
+
+# ابنِ بعض إصدارات سلسلة الأدوات وخزّنها مؤقتاً
+gotv cache-version ToolchainVersion [ToolchainVersion ...]
+
+# أزل بعض إصدارات سلسلة الأدوات من الذاكرة المؤقتة لتوفير مساحة القرص
+gotv uncache-version ToolchainVersion [ToolchainVersion ...]
+
+# ثبّت (pin) إصداراً محدَّداً من سلسلة الأدوات عند مسار ثابت
+gotv pin-version ToolchainVersion
+
+# ألغِ تثبيت إصدار سلسلة الأدوات المثبَّت حالياً
+gotv unpin-version
+
+# عيّن إصدار سلسلة الأدوات الافتراضي (منذ v0.2.1)
+gotv default-version ToolchainVersion
+
+# افحص إصدار سلسلة الأدوات الافتراضي (منذ v0.2.1)
+gotv default-version
+</code></pre>
+<h2 id="تثبيت-إصدار-من-سلسلة-الأدوات">تثبيت إصدار من سلسلة الأدوات</h2>
+<p>يمكننا استخدام الأمر <code>gotv pin-version</code> لتثبيت (pin) إصدار محدَّد من سلسلة الأدوات عند مسار ثابت. وبعد إضافة المسار الثابت إلى متغير البيئة <code>PATH</code>، يمكننا استخدام أمر <code>go</code> الرسمي مباشرة. وبعد فعل ذلك، يمكن إلغاء تثبيت إصدارات سلسلة الأدوات المثبَّتة بطرق غير GoTV بأمان.</p>
+<p>يُنصح الآن بتثبيت (pin) إصدار 1.17+ لأغراض <a href="https://github.com/golang/go/issues/44505">الإقلاع الذاتي (bootstrap)</a>. يوضّح المثال التالي كيفية تثبيت إصدار سلسلة أدوات Go 1.17.13:</p>
+<pre><code>
+$ gotv pin-version 1.17.
+[Run]: cp -r $HOME/.cache/gotv/tag_go1.17.13 $HOME/.cache/gotv/pinned-toolchain
+
+Please put the following shown pinned toolchain path in
+your PATH environment variable to use go commands directly:
+
+	/home/username/.cache/gotv/pinned-toolchain/bin
+</code></pre>
+<p>بعد إضافة المسار المطلوب إلى متغير البيئة PATH، افتح نافذة طرفية جديدة:</p>
+<pre><code>
+$ go version
+go version go1.17.13 linux/amd64
+</code></pre>
+<p>سيقوم الأمر <code>gotv pin-version .!</code> بترقية سلسلة الأدوات المثبَّتة إلى أحدث إصدار رسمي (قد يكون إصدار beta أو rc).</p>
+<h2 id="تعيين-إصدار-سلسلة-أدوات-للإقلاع-الذاتي">تعيين إصدار سلسلة أدوات للإقلاع الذاتي</h2>
+<p>لبناء إصدار من سلسلة الأدوات، يلزم استخدام إصدار آخر مبني مسبقاً من سلسلة الأدوات في عملية البناء. ويُسمى إصدار سلسلة الأدوات الآخر إصدار الإقلاع الذاتي (bootstrap).</p>
+<p>بعض الحقائق:</p>
+<ul>
+<li>إصدارات سلسلة الأدوات &lt;= 1.12.17 لا يمكن بناؤها بإصدارات سلسلة أدوات &gt;= 1.16؛</li>
+<li>إصدارات سلسلة الأدوات &lt;= 1.5.4 لا يمكن بناؤها بإصدارات سلسلة أدوات &gt;= 1.6؛</li>
+<li><a href="https://github.com/golang/go/issues/44505">يلزم إصدار سلسلة أدوات 1.17.13+ لبناء إصدارات سلسلة أدوات 1.20+</a>؛</li>
+<li><a href="https://github.com/golang/go/issues/54265">يلزم إصدار سلسلة أدوات 1.20.14+ لبناء إصدارات سلسلة أدوات 1.22+</a>.</li>
+<li><a href="https://github.com/golang/go/issues/64751">يلزم إصدار سلسلة أدوات 1.22.6+ لبناء إصدارات سلسلة أدوات 1.24+</a>.</li>
+<li><a href="https://github.com/golang/go/issues/69315">يلزم إصدار سلسلة أدوات 1.24.0+ لبناء إصدارات سلسلة أدوات 1.26+</a>.</li>
+</ul>
+<p>حالياً، يستخدم GoTV افتراضياً سلسلة الأدوات المحدَّدة في متغير البيئة <code>PATH</code> كإصدار إقلاع ذاتي. وإذا كان متغير البيئة <code>GOROOT_BOOTSTRAP</code> معيَّناً، فستُستخدم قيمته.</p>
+<p>في المستقبل، قد يزيل GoTV الحاجة إلى إصدار آخر مبني مسبقاً من سلسلة الأدوات.</p>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/apps-and-libs/golds"><span class="prev-next__label">السابق</span> <span class="prev-next__title">Golds</span></a><!--]--> <!--[0--><a class="next" href="../../../article/apps-and-libs/nstd"><span class="prev-next__label">التالي</span> <span class="prev-next__title">nstd (مكتبة Go غير القياسية)</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

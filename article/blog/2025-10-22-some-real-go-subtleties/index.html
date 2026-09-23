@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="بعض التفاصيل الدقيقة (الحقيقية) في Go — مدونة"/><!----><title>بعض التفاصيل الدقيقة (الحقيقية) في Go | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#مقارنة-مؤشرين-إلى-قيم-صفرية-الحجم-قد-تكون-نتيجتها-صحيحة-أو-خاطئة-حتى-أثناء-تنفيذ-البرنامج-نفسه">مقارنة مؤشرين إلى قيم صفرية الحجم قد تكون نتيجتها صحيحة أو خاطئة، حتى أثناء تنفيذ البرنامج نفسه</a></li><li><a href="#for-true-وfor-ليستا-متكافئتين">for true {...} وfor {...} ليستا متكافئتين</a></li><li><a href="#عند-استخدام-دالة-make-المدمجة-لإنشاء-خريطة-يمكن-أن-يكون-المعطى-الثاني-cap-سالبا">عند استخدام دالة make المدمجة لإنشاء خريطة، يمكن أن يكون المعطى الثاني (cap) سالباً</a></li><li><a href="#aconstantstring-ليست-ثابتا">aConstantString[:] ليست ثابتاً</a></li><li><a href="#إذا-كان-المعامل-به-الأيسر-في-تعبير-إزاحة-بتات-غير-ثابت-غير-منمط-فيحدد-نوعه-بالنوع-المفترض-للتعبير">إذا كان المعامَل به الأيسر في تعبير إزاحة بتات غير ثابت غير مُنمَّط، فيُحدَّد نوعه بالنوع المفترض للتعبير</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/blog">مدونة</a></p> <h1>بعض التفاصيل الدقيقة (الحقيقية) في Go</h1></div> <div class="article-content"><!----><p>قرأت للتو مقالاً: <a href="https://harrisoncramer.me/15-go-sublteties-you-may-not-already-know/">15 تفصيلاً دقيقاً في Go قد لا تعرفها بالفعل</a>. بعد قراءة ذلك المقال، أشعر أن العنوان غريب/غير مناسب بعض الشيء. لأن كل ما يسمى تفاصيل دقيقة ورد في ذلك المقال هو مما ينبغي لمبرمج Go مؤهل أن يعرفه.</p>
+<p>لدى Go بالفعل تفاصيل دقيقة كثيرة. وحتى كثير من مبرمجي Go المحترفين لا يدركون بعضها. وهنا يعرض هذا المقال عدة منها (وكلها من كتاب <a href="../../../category/details-and-tips">Go Details &amp; Tips 101</a>).</p>
+<p>المحتويات:</p>
+<ul>
+<li>مقارنة مؤشرين إلى قيم صفرية الحجم قد تكون نتيجتها صحيحة أو خاطئة، حتى أثناء تنفيذ البرنامج نفسه</li>
+<li>for true {...}
+و
+for {...}
+ليستا متكافئتين</li>
+<li>عند استخدام دالة
+make
+المدمجة لإنشاء خريطة، يمكن أن يكون المعطى الثاني (
+cap
+) سالباً</li>
+<li>aConstantString[:]
+ليست ثابتاً</li>
+<li>إذا كان المعامَل به الأيسر في تعبير إزاحة بتات غير ثابت غير مُنمَّط، فيُحدَّد نوعه بالنوع المفترض للتعبير</li>
+</ul>
+<h2 id="مقارنة-مؤشرين-إلى-قيم-صفرية-الحجم-قد-تكون-نتيجتها-صحيحة-أو-خاطئة-حتى-أثناء-تنفيذ-البرنامج-نفسه">مقارنة مؤشرين إلى قيم صفرية الحجم قد تكون نتيجتها صحيحة أو خاطئة، حتى أثناء تنفيذ البرنامج نفسه</h2>
+<p>على سبيل المثال. ماذا يطبع البرنامج التالي؟ لا شيء أم true؟</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">var</span> a, b [<span class="hljs-number">0</span>]<span class="hljs-type">int</span>
+<span class="hljs-keyword">var</span> p, q = &amp;a, &amp;b
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">if</span> (p == q) {
+		p, q = &amp;a, &amp;b
+		<span class="hljs-built_in">println</span>(p == q)
+	}
+}
+</code></pre>
+<p>يطبع false (مع سلسلة أدوات Go الرسمية). مفاجأة؟ لكن يبدو أن السلوك لا يخالف مواصفات Go.</p>
+<p>مثال مشابه:</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">var</span> a, b <span class="hljs-keyword">struct</span>{}
+<span class="hljs-keyword">var</span> p, q = &amp;a, &amp;b
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> p2, q2 = &amp;a, &amp;b
+	<span class="hljs-built_in">println</span>(p == q)   <span class="hljs-comment">// true</span>
+	<span class="hljs-built_in">println</span>(p == p2)  <span class="hljs-comment">// true</span>
+	<span class="hljs-built_in">println</span>(q == q2)  <span class="hljs-comment">// true</span>
+	<span class="hljs-built_in">println</span>(p == q2)  <span class="hljs-comment">// true</span>
+	<span class="hljs-built_in">println</span>(q == p2)  <span class="hljs-comment">// true</span>
+	<span class="hljs-built_in">println</span>(p2 == q2) <span class="hljs-comment">// false</span>
+}
+</code></pre>
+<h2 id="for-true-وfor-ليستا-متكافئتين"><code>for true {...}</code> و<code>for {...}</code> ليستا متكافئتين</h2>
+<p>على سبيل المثال، تُصرَّف الدالة <code>foo</code> الموضحة أدناه، لكن <code>bar</code> لا تُصرَّف.</p>
+<pre><code class="language-go">
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">foo</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
+  <span class="hljs-keyword">for</span> {}
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">bar</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
+  <span class="hljs-keyword">for</span> <span class="hljs-literal">true</span> {}
+}
+</code></pre>
+<h2 id="عند-استخدام-دالة-make-المدمجة-لإنشاء-خريطة-يمكن-أن-يكون-المعطى-الثاني-cap-سالبا">عند استخدام دالة <code>make</code> المدمجة لإنشاء خريطة، يمكن أن يكون المعطى الثاني (<code>cap</code>) سالباً</h2>
+<p>على سبيل المثال، تُصرَّف الشيفرة التالية.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">var</span> n = <span class="hljs-number">-100</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+    <span class="hljs-keyword">var</span> m = <span class="hljs-built_in">make</span>(<span class="hljs-keyword">map</span>[<span class="hljs-type">int</span>]<span class="hljs-type">bool</span>, n)
+    m[<span class="hljs-number">123</span>] = <span class="hljs-literal">true</span>;
+}
+</code></pre>
+<p>المعطى <code>cap</code> السالب مكافئ لحذفه.</p>
+<h2 id="aconstantstring-ليست-ثابتا"><code>aConstantString[:]</code> ليست ثابتاً</h2>
+<p>إليك مثالاً يثبت ذلك.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">const</span> s = <span class="hljs-string">&quot;zigo 101&quot;</span> <span class="hljs-comment">// len(s) == 8</span>
+<span class="hljs-keyword">var</span> a <span class="hljs-type">byte</span> = <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-built_in">len</span>(s) / <span class="hljs-number">128</span>
+<span class="hljs-keyword">var</span> b <span class="hljs-type">byte</span> = <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-built_in">len</span>(s[:]) / <span class="hljs-number">128</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-built_in">println</span>(a, b) <span class="hljs-comment">// 2 0</span>
+}
+</code></pre>
+<p>قد يفاجأ بعض مبرمجي Go بهذه النتيجة. ولمعرفة سبب هذه النتيجة جيداً، نحتاج إلى معرفة التفصيل الدقيق التالي.</p>
+<h2 id="إذا-كان-المعامل-به-الأيسر-في-تعبير-إزاحة-بتات-غير-ثابت-غير-منمط-فيحدد-نوعه-بالنوع-المفترض-للتعبير">إذا كان المعامَل به الأيسر في تعبير إزاحة بتات غير ثابت غير مُنمَّط، فيُحدَّد نوعه بالنوع المفترض للتعبير</h2>
+<p>على سبيل المثال، يطبع البرنامج التالي <code>0 0 2</code>.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">const</span> N = <span class="hljs-number">8</span>
+<span class="hljs-keyword">var</span> n = N
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> x <span class="hljs-type">byte</span> = <span class="hljs-number">1</span> &lt;&lt; n / <span class="hljs-number">128</span>
+	<span class="hljs-keyword">var</span> y = <span class="hljs-type">byte</span>(<span class="hljs-number">1</span> &lt;&lt; n / <span class="hljs-number">128</span>)
+	<span class="hljs-keyword">var</span> z <span class="hljs-type">byte</span> = <span class="hljs-number">1</span> &lt;&lt; N / <span class="hljs-number">128</span>
+
+	<span class="hljs-built_in">println</span>(x, y, z) <span class="hljs-comment">// 0 0 2</span>
+}
+</code></pre>
+<p>في التعريفين الأولين، يُفترض أن نوع <code>1</code> هو <code>byte</code> في كلٍّ منهما. لذا فكلا التعريفين مكافئ للسطر التالي، حيث يتجاوز تعبير وقت التشغيل <code>byte(1) &lt;&lt; n</code> حدوده (ويُقتطع إلى 0).</p>
+<pre><code class="language-go">
+    ... = <span class="hljs-type">byte</span>(<span class="hljs-number">1</span>) &lt;&lt; n <span class="hljs-comment">// 128</span>
+</code></pre>
+<p>التعريف الأخير مكافئ للسطر التالي. يُقيَّم التعبير <code>1 &lt;&lt; N / 128</code> في وقت التصريف. وفي هذا التعبير، يُعامَل <code>1</code> كقيمة <code>int</code> غير مُنمَّطة.</p>
+<pre><code class="language-go">
+   <span class="hljs-keyword">var</span> z = <span class="hljs-number">2</span>
+</code></pre>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/blog/2025-03-15-some-facts-about-iterators"><span class="prev-next__label">السابق</span> <span class="prev-next__title">بعض الحقائق عن مكرِّرات Go</span></a><!--]--> <!--[-1--><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

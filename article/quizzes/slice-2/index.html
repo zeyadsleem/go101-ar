@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="الشريحة 2 — اختبارات"/><!----><title>الشريحة 2 | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/quizzes">اختبارات</a></p> <h1>الشريحة 2</h1></div> <div class="article-content"><!----><p>ماذا يطبع البرنامج التالي؟</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> x = []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;C&quot;</span>}
+
+	<span class="hljs-keyword">for</span> i, s := <span class="hljs-keyword">range</span> x {
+		<span class="hljs-built_in">print</span>(i, s, <span class="hljs-string">&quot;,&quot;</span>)
+		x[i+<span class="hljs-number">1</span>] = <span class="hljs-string">&quot;M&quot;</span>
+		x = <span class="hljs-built_in">append</span>(x, <span class="hljs-string">&quot;Z&quot;</span>)
+		x[i+<span class="hljs-number">1</span>] = <span class="hljs-string">&quot;Z&quot;</span>
+	}
+}
+</code></pre>
+<p>الخيارات:</p>
+<ul>
+<li>0A,1B,2C,</li>
+<li>0A,1Z,2Z,</li>
+<li>0A,1M,2M,</li>
+<li>0A,1M,2C,</li>
+<li>0A,1Z,2M,</li>
+<li>0A,1M,2Z,</li>
+<li>(حلقة لا نهائية)</li>
+</ul>
+<div class="note answer">
+<p>الإجابة: 0A,1M,2C,</p>
+<p>شغّله على <a href="https://go.dev/play/p/NHHstfnADmP">Go play</a>.</p>
+<p>النقاط الأساسية:</p>
+<ul>
+<li>التكرار بـ range على حاوية يمرّ على عناصر نسخة من الحاوية. ويحدث تقييم النسخة قبل تنفيذ الحلقة، لذا لا يتغير طول النسخة ولا سعتها أبداً.</li>
+<li>تشير الشريحة إلى عناصرها على مصفوفة أساسية. لذا فإن نسخة الشريحة تتشارك العناصر نفسها (والمصفوفة الأساسية نفسها) مع الشريحة.</li>
+<li>الإسناد <code>x[i+1] = &quot;M&quot;</code> في خطوة الحلقة الأولى يعدّل العنصر الثاني في الشريحة الأولية <code>x</code> وفي نسخة الشريحة الأولية <code>x</code>.</li>
+<li>إذا لم تكن خانات العناصر الزائدة في الشريحة المعطاة الأولى لاستدعاء <code>append</code> كافية لاستيعاب جميع العناصر الملحَقة، فسيُنشئ استدعاء <code>append</code> مصفوفة أساسية جديدة لاستيعاب جميع عناصر الشريحة المعطاة الأولى والعناصر الملحَقة. لذا، في نهاية خطوة الحلقة الأولى، تتغير المصفوفة الأساسية للشريحة <code>x</code>. غير أن هذا التغيير لا يؤثر على نسخة الشريحة المستخدمة في تكرار العناصر. وتُطبَّق جميع تعديلات العناصر اللاحقة على المصفوفة الأساسية الجديدة، لذا ليس لها أي تأثير على النسخة المستخدمة في تكرار العناصر.</li>
+</ul>
+<p>هذا الاختبار أعلاه مستمد من <a href="https://x.com/val_deleplace/status/1476907441459798055">أحد اختبارات Valentin Deleplace</a>. وفي ما يلي الاختبار الأصلي.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> x = []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;C&quot;</span>}
+
+	<span class="hljs-keyword">for</span> i, s := <span class="hljs-keyword">range</span> x {
+		<span class="hljs-built_in">print</span>(i, s, <span class="hljs-string">&quot;,&quot;</span>)
+		x = <span class="hljs-built_in">append</span>(x, <span class="hljs-string">&quot;Z&quot;</span>)
+		x[i+<span class="hljs-number">1</span>] = <span class="hljs-string">&quot;Z&quot;</span>
+	}
+}
+</code></pre>
+<p>يطبع الاختبار الأصلي <code>0A,1B,2C,</code>، لأن الحاوية المكرَّر عليها هي نسخة من <code>x</code> الأولية، ولا تُعدَّل عناصر النسخة أبداً.</p>
+<p>وفي ما يلي <a href="https://x.com/val_deleplace/status/1476239147601997828">اختبار آخر</a> وضعه Valentin Deleplace (مع تعديل طفيف).</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> y = []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;C&quot;</span>, <span class="hljs-string">&quot;D&quot;</span>}
+	<span class="hljs-keyword">var</span> x = y[:<span class="hljs-number">3</span>]
+
+	<span class="hljs-keyword">for</span> i, s := <span class="hljs-keyword">range</span> x {
+		<span class="hljs-built_in">print</span>(i, s, <span class="hljs-string">&quot;,&quot;</span>)
+		x = <span class="hljs-built_in">append</span>(x, <span class="hljs-string">&quot;Z&quot;</span>)
+		x[i+<span class="hljs-number">1</span>] = <span class="hljs-string">&quot;Z&quot;</span>
+	}
+}
+</code></pre>
+<p>يطبع الاختبار الآخر <code>0A,1Z,2C,</code>. وهو مشابه للاختبار الموسَّع أعلاه. النقاط الأساسية:</p>
+<ul>
+<li>استدعاء <code>append</code> الأول لا ينشئ مصفوفة أساسية جديدة، لذا فإن الإسناد <code>x[i+1] = &quot;Z&quot;</code> في الحلقة الأولى له تأثير على الشريحة الأولية <code>x</code> (وعلى نسختها المستخدمة في تكرار العناصر).</li>
+<li>استدعاء <code>append</code> الثاني ينشئ مصفوفة أساسية جديدة، لذا فإن إسنادات <code>x[i+1] = &quot;Z&quot;</code> اللاحقة ليس لها أي تأثير على الشريحة الأولية <code>x</code> (وعلى نسختها المستخدمة في تكرار العناصر).</li>
+</ul>
+</div>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/quizzes/slice-1"><span class="prev-next__label">السابق</span> <span class="prev-next__title">الشريحة 1</span></a><!--]--> <!--[0--><a class="next" href="../../../article/quizzes/slice-3"><span class="prev-next__label">التالي</span> <span class="prev-next__title">الشريحة 3</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

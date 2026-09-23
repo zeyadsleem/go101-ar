@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="الوضع الراهن للأجناس العامة المخصّصة في Go — الأجناس العامة"/><!----><title>الوضع الراهن للأجناس العامة المخصّصة في Go | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#تضمين-وسائط-النوع-غير-مسموح-به-حاليا">تضمين وسائط النوع غير مسموح به حالياً</a></li><li><a href="#لا-تحسب-مجموعة-طرق-القيد-بالكامل-في-بعض-الحالات">لا تُحسب مجموعة طرق القيد بالكامل في بعض الحالات</a></li><li><a href="#لا-توجد-طرق-لتحديد-مجموعة-حقول-لقيد">لا توجد طرق لتحديد مجموعة حقول لقيد</a></li><li><a href="#لا-يمكن-الوصول-إلى-حقول-قيم-وسائط-النوع">لا يمكن الوصول إلى حقول قيم وسائط النوع</a></li><li><a href="#لا-تدعم-كتل-الشيفرة-type-switch-على-قيم-وسائط-النوع-حاليا">لا تُدعم كتل الشيفرة type-switch على قيم وسائط النوع حالياً</a></li><li><a href="#لا-تدعم-الطرق-العامة">لا تُدعم الطرق العامة</a></li><li><a href="#لا-توجد-طرق-لإنشاء-قيد-يسمح-بإسنادات-تتضمن-أنواعا-ذات-أنواع-كامنة-غير-محددة">لا توجد طرق لإنشاء قيد يسمح بإسنادات تتضمّن أنواعاً ذات أنواع كامنة غير محدّدة</a></li><li><a href="#لا-توجد-طرق-لإنشاء-قيد-يسمح-بتحويلات-تتضمن-أنواعا-ذات-أنواع-كامنة-غير-محددة">لا توجد طرق لإنشاء قيد يسمح بتحويلات تتضمّن أنواعاً ذات أنواع كامنة غير محدّدة</a></li><li><a href="#لا-توجد-طرق-لإنشاء-قيد-لا-تحققه-إلا-أنواع-الواجهات-أو-الأنواع-غير-الواجهية">لا توجد طرق لإنشاء قيد لا تحققه إلا أنواع الواجهات أو الأنواع غير الواجهية</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/generics">الأجناس العامة</a></p> <h1>الوضع الراهن للأجناس العامة المخصّصة في Go</h1></div> <div class="article-content"><!----><p>شرحت الفصول السابقة المعرفة الأساسية عن الأجناس العامة المخصّصة في Go. وسيسرد هذا الفصل بعض الميزات الناقصة في التصميم والتطبيق الحاليين للأجناس العامة المخصّصة في Go.</p>
+<h2 id="تضمين-وسائط-النوع-غير-مسموح-به-حاليا">تضمين وسائط النوع غير مسموح به حالياً</h2>
+<p>بسبب تعقيدات التصميم والتطبيق، حالياً (Go 1.25)، لا يُسمح بتضمين وسائط النوع في أنواع الواجهات ولا في أنواع البنى.</p>
+<p>مثلاً، تعريف النوع التالي غير قانوني.</p>
+<pre><code class="language-go"><span class="hljs-keyword">type</span> Derived[Base any] <span class="hljs-keyword">struct</span> {
+	Base <span class="hljs-comment">// خطأ</span>
+
+	x <span class="hljs-type">bool</span>
+}
+</code></pre>
+<p>يرجى الاطلاع على <a href="https://github.com/golang/go/issues/43621">هذه المسألة</a> لمعرفة الأسباب.</p>
+<h2 id="لا-تحسب-مجموعة-طرق-القيد-بالكامل-في-بعض-الحالات">لا تُحسب مجموعة طرق القيد بالكامل في بعض الحالات</h2>
+<p>تنص مواصفة Go على ما يلي:</p>
+<blockquote>
+<p>مجموعة طرق نوع الواجهة هي تقاطع مجموعات طرق كل نوع في مجموعة أنواع الواجهة.</p>
+</blockquote>
+<p>لكن حالياً (سلسلة أدوات Go 1.25)، تُحسب في مجموعات الطرق فقط الطرق المحدّدة صراحةً في أنواع الواجهات. مثلاً، في الشيفرة التالية، ينبغي أن تحتوي مجموعة طرق القيد على كل من <code>Foo</code> و<code>Bar</code>، وينبغي أن تُصرَّف الشيفرة دون مشاكل، لكنها لا تُصرَّف (اعتباراً من سلسلة أدوات Go 1.25).</p>
+<pre><code class="language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">type</span> S <span class="hljs-keyword">struct</span>{}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(S)</span></span> Bar() {}
+
+<span class="hljs-keyword">type</span> C <span class="hljs-keyword">interface</span> {
+	S
+	Foo()
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">foobar</span>[<span class="hljs-title">T</span> <span class="hljs-title">C</span>]<span class="hljs-params">(v T)</span></span> {
+	v.Foo() <span class="hljs-comment">// حسن</span>
+	v.Bar() <span class="hljs-comment">// v.Bar غير معرّفة</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {}
+</code></pre>
+<p>من المقرر <a href="https://github.com/golang/go/issues/51183">إزالة هذا القيد في إصدارات سلسلة أدوات Go المستقبلية</a>.</p>
+<h2 id="لا-توجد-طرق-لتحديد-مجموعة-حقول-لقيد">لا توجد طرق لتحديد مجموعة حقول لقيد</h2>
+<p>نعلم أن نوع الواجهة قد يحدّد مجموعة طرق. لكن حتى الآن (Go 1.25)، لا يمكنه تحديد مجموعة حقول (بنية).</p>
+<p>يوجد اقتراح بهذا الشأن: <a href="https://github.com/golang/go/issues/51259">https://github.com/golang/go/issues/51259</a>.</p>
+<p>قد يُرفع هذا القيد في إصدارات Go المستقبلية.</p>
+<h2 id="لا-يمكن-الوصول-إلى-حقول-قيم-وسائط-النوع">لا يمكن الوصول إلى حقول قيم وسائط النوع</h2>
+<p>حالياً (Go 1.25)، حتى لو كانت جميع الأنواع في مجموعة أنواع قيد ما بنى وتشترك في بعض الحقول الشائعة، فلا تزال الحقول الشائعة غير قابلة للاستخدام.</p>
+<p>مثلاً، تفشل جميع الدوال العامة في المثال التالي في التصريف.</p>
+<pre><code class="language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">type</span> S1 <span class="hljs-keyword">struct</span> {
+	X <span class="hljs-type">int</span>
+}
+
+<span class="hljs-keyword">type</span> S2 <span class="hljs-keyword">struct</span> {
+	X <span class="hljs-type">int</span> <span class="hljs-string">`json:X`</span>
+}
+
+<span class="hljs-keyword">type</span> S3 <span class="hljs-keyword">struct</span> {
+	X <span class="hljs-type">int</span>
+	Z <span class="hljs-type">bool</span>
+}
+
+<span class="hljs-keyword">type</span> S4 <span class="hljs-keyword">struct</span> {
+	S1
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">F12</span>[<span class="hljs-title">T</span> <span class="hljs-title">S1</span> | <span class="hljs-title">S2</span>]<span class="hljs-params">(v T)</span></span> {
+	_ = v.X <span class="hljs-comment">// خطأ: v.x غير معرّفة</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">F13</span>[<span class="hljs-title">T</span> <span class="hljs-title">S1</span> | <span class="hljs-title">S3</span>]<span class="hljs-params">(v T)</span></span> {
+	_ = v.X <span class="hljs-comment">// خطأ: v.x غير معرّفة</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">F14</span>[<span class="hljs-title">T</span> <span class="hljs-title">S1</span> | <span class="hljs-title">S4</span>]<span class="hljs-params">(v T)</span></span> {
+	_ = v.X <span class="hljs-comment">// خطأ: v.x غير معرّفة</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {}
+</code></pre>
+<p>وفي حالة خاصة، لا تُصرَّف الشيفرة التالية أيضاً.</p>
+<pre><code class="language-go"><span class="hljs-keyword">type</span> S <span class="hljs-keyword">struct</span>{x, y, z <span class="hljs-type">int</span>}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">mod</span>[<span class="hljs-title">T</span> <span class="hljs-title">S</span>]<span class="hljs-params">(v T)</span></span> {
+	_ = v.x <span class="hljs-comment">// خطأ: v.x غير معرّفة</span>
+}
+</code></pre>
+<p>يتمثل أحد الحلول المؤقتة (المطوّلة جداً) في تحديد/تعريف بعض طرق الجلب (getter) والتعيين (setter) للقيود والأنواع الملموسة المعنية.</p>
+<p>أُضيف هذا القيد (الموصوف في القسم الحالي) <a href="https://github.com/golang/go/issues/51576">قبل إصدار Go 1.18 بقليل</a>. وقد يُزال ابتداءً من إصدار Go مستقبلي.</p>
+<h2 id="لا-تدعم-كتل-الشيفرة-type-switch-على-قيم-وسائط-النوع-حاليا">لا تُدعم كتل الشيفرة <code>type-switch</code> على قيم وسائط النوع حالياً</h2>
+<p>ذُكر أن <a href="../../../article/generics/555-type-constraints-and-parameters#type-parameters-are-interfaces">وسيط النوع هو نوع واجهة من منظور دلالي</a>. ومن ناحية أخرى، لوسيط النوع ازدواجية موجة-جسيم. فهو في بعض الحالات يتصرّف كالأنواع الموجودة في مجموعة أنواعه.</p>
+<p>حتى الآن (Go 1.25)، لا يمكن تأكيد قيم وسائط النوع. وتفشل الدالتان التاليتان معاً في التصريف.</p>
+<pre><code class="language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">tab</span>[<span class="hljs-title">T</span> <span class="hljs-title">any</span>]<span class="hljs-params">(x T)</span></span> {
+	<span class="hljs-keyword">if</span> n, ok := x.(<span class="hljs-type">int</span>); ok { <span class="hljs-comment">// خطأ</span>
+		_ = n
+	}
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">kol</span>[<span class="hljs-title">T</span> <span class="hljs-title">any</span>]<span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> x T
+	<span class="hljs-keyword">switch</span> x.(<span class="hljs-keyword">type</span>) { <span class="hljs-comment">// خطأ</span>
+	<span class="hljs-keyword">case</span> <span class="hljs-type">int</span>:
+	<span class="hljs-keyword">case</span> []<span class="hljs-type">bool</span>:
+	<span class="hljs-keyword">default</span>:
+	}
+}
+</code></pre>
+<p>تُصرَّف النسختان المعدَّلتان التاليتان من الدالتين أعلاه دون مشاكل:</p>
+<pre><code class="language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">tab2</span>[<span class="hljs-title">T</span> <span class="hljs-title">any</span>]<span class="hljs-params">(x T)</span></span> {
+	<span class="hljs-keyword">if</span> n, ok := any(x).(<span class="hljs-type">int</span>); ok {
+		_ = n
+	}
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">kol2</span>[<span class="hljs-title">T</span> <span class="hljs-title">any</span>]<span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> x T
+	<span class="hljs-keyword">switch</span> any(x).(<span class="hljs-keyword">type</span>) {
+	<span class="hljs-keyword">case</span> <span class="hljs-type">int</span>:
+	<span class="hljs-keyword">case</span> []<span class="hljs-type">bool</span>:
+	<span class="hljs-keyword">default</span>:
+	}
+}
+</code></pre>
+<p>يوجد اقتراح لاستخدام كتل الشيفرة <code>type-switch</code> مباشرةً على وسائط النوع، هكذا:</p>
+<pre><code class="language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">kol3</span>[<span class="hljs-title">T</span> <span class="hljs-title">any</span>]<span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">switch</span> T {
+	<span class="hljs-keyword">case</span> <span class="hljs-type">int</span>:
+	<span class="hljs-keyword">case</span> []<span class="hljs-type">bool</span>:
+	<span class="hljs-keyword">default</span>:
+	}
+}
+</code></pre>
+<p>يرجى متابعة <a href="https://github.com/golang/go/issues/45380">هذه المسألة</a> لمعرفة تقدّم هذه المشكلة.</p>
+<h2 id="لا-تدعم-الطرق-العامة">لا تُدعم الطرق العامة</h2>
+<p>حالياً (Go 1.25)، وبسبب صعوبات التصميم والتطبيق، لا <a href="https://go.googlesource.com/proposal/+/refs/heads/master/design/43651-type-parameters.md#methods-may-not-take-additional-type-arguments">تُدعم</a> الطرق العامة (وليست طرق الأنواع العامة).</p>
+<p>مثلاً، الشيفرة التالية غير قانونية.</p>
+<pre><code class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;sync&quot;</span>
+
+<span class="hljs-keyword">type</span> Lock <span class="hljs-keyword">struct</span> {
+	mu sync.Mutex
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(l *Lock)</span></span> Inc[T ~<span class="hljs-type">uint32</span> | ~<span class="hljs-type">uint64</span>](x *T) {
+	l.Lock()
+	<span class="hljs-keyword">defer</span> l.Unlock()
+	*x++
+}
+</code></pre>
+<p>كم عدد الطرق الملموسة التي يملكها النوع <code>Lock</code>؟ لا نهائي! لأنه توجد أنواع uint32 وuint64 لا نهائية. وهذا يجلب صعوبات كبيرة لجعل الحزمة القياسية <code>reflect</code> تحافظ على التوافق العكسي.</p>
+<p>توجد <a href="https://github.com/golang/go/issues/49085">مسألة</a> بهذا الشأن.</p>
+<h2 id="لا-توجد-طرق-لإنشاء-قيد-يسمح-بإسنادات-تتضمن-أنواعا-ذات-أنواع-كامنة-غير-محددة">لا توجد طرق لإنشاء قيد يسمح بإسنادات تتضمّن أنواعاً ذات أنواع كامنة غير محدّدة</h2>
+<p>ولا توجد قيود مُعلنة مسبقاً مثل القيدين المفترضين <code>assignableTo</code> و<code>assignableFrom</code> التاليين.</p>
+<pre><code class="language-go"><span class="hljs-comment">// هذه الدوال لا تُصرَّف.</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">yex0</span>[<span class="hljs-title">Tx</span> <span class="hljs-title">assignableTo</span>[<span class="hljs-title">Ty</span>], <span class="hljs-title">Ty</span> <span class="hljs-title">assignableFrom</span>[<span class="hljs-title">Tx</span>]]<span class="hljs-params">(x Tx, y Ty)</span></span> {
+	y = x
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">yex1</span>[<span class="hljs-title">Tx</span> <span class="hljs-title">any</span>, <span class="hljs-title">Ty</span> <span class="hljs-title">assignableFrom</span>[<span class="hljs-title">Tx</span>]]<span class="hljs-params">(x Tx, y Ty)</span></span> {
+	y = x
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">yex2</span>[<span class="hljs-title">Tx</span> <span class="hljs-title">assignableTo</span>[<span class="hljs-title">Ty</span>], <span class="hljs-title">Ty</span> <span class="hljs-title">any</span>]<span class="hljs-params">(x Tx, y Ty)</span></span> {
+	y = x
+}
+</code></pre>
+<h2 id="لا-توجد-طرق-لإنشاء-قيد-يسمح-بتحويلات-تتضمن-أنواعا-ذات-أنواع-كامنة-غير-محددة">لا توجد طرق لإنشاء قيد يسمح بتحويلات تتضمّن أنواعاً ذات أنواع كامنة غير محدّدة</h2>
+<p>ولا توجد <a href="https://go.googlesource.com/proposal/+/refs/heads/master/design/43651-type-parameters.md#no-way-to-express-convertibility">قيود مُعلنة مسبقاً</a> مثل القيدين المفترضين <code>convertibleTo</code> و<code>convertibleFrom</code> التاليين.</p>
+<pre><code class="language-go"><span class="hljs-comment">// هذه الدالة لا تُصرَّف.</span>
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">x2y</span>[<span class="hljs-title">Tx</span> <span class="hljs-title">convertibleTo</span>[<span class="hljs-title">Ty</span>], <span class="hljs-title">Ty</span> <span class="hljs-title">convertibleFrom</span>[<span class="hljs-title">Tx</span>],</span>
+		<span class="hljs-comment">// معطى القيمة الثاني</span>
+		<span class="hljs-comment">// لأغراض استنتاج النوع.</span>
+		](xs []Tx, _ Ty) []Ty {
+	<span class="hljs-keyword">if</span> xs == <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
+	}
+	ys := <span class="hljs-built_in">make</span>([]Ty, <span class="hljs-built_in">len</span>(xs))
+	<span class="hljs-keyword">for</span> i := <span class="hljs-keyword">range</span> xs {
+		ys[i] = Ty(xs[i])
+	}
+	<span class="hljs-keyword">return</span> ys
+}
+
+<span class="hljs-keyword">var</span> bs = []<span class="hljs-type">byte</span>{<span class="hljs-number">61</span>, <span class="hljs-number">62</span>, <span class="hljs-number">63</span>, <span class="hljs-number">64</span>, <span class="hljs-number">65</span>, <span class="hljs-number">66</span>}
+<span class="hljs-keyword">var</span> ss = x2y(bs, <span class="hljs-string">&quot;&quot;</span>)
+<span class="hljs-keyword">var</span> is = x2y(bs, <span class="hljs-number">0</span>)
+<span class="hljs-keyword">var</span> fs = x2y(bs, <span class="hljs-number">.0</span>)
+</code></pre>
+<p>حالياً، يوجد تطبيق بديل غير أنيق:</p>
+<pre><code class="language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">x2y</span>[<span class="hljs-title">Tx</span> <span class="hljs-title">any</span>, <span class="hljs-title">Ty</span> <span class="hljs-title">any</span>]<span class="hljs-params">(xs []Tx, f <span class="hljs-keyword">func</span>(Tx)</span></span> Ty) []Ty {
+	<span class="hljs-keyword">if</span> xs == <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
+	}
+	ys := <span class="hljs-built_in">make</span>([]Ty, <span class="hljs-built_in">len</span>(xs))
+	<span class="hljs-keyword">for</span> i := <span class="hljs-keyword">range</span> xs {
+		ys[i] = f(xs[i])
+	}
+	<span class="hljs-keyword">return</span> ys
+}
+
+<span class="hljs-keyword">var</span> bs = []<span class="hljs-type">byte</span>{<span class="hljs-number">61</span>, <span class="hljs-number">62</span>, <span class="hljs-number">63</span>, <span class="hljs-number">64</span>, <span class="hljs-number">65</span>, <span class="hljs-number">66</span>}
+<span class="hljs-keyword">var</span> ss = x2y(bs, <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(x <span class="hljs-type">byte</span>)</span></span> <span class="hljs-type">string</span> {
+	<span class="hljs-keyword">return</span> <span class="hljs-type">string</span>(x)
+})
+<span class="hljs-keyword">var</span> is = x2y(bs, <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(x <span class="hljs-type">byte</span>)</span></span> <span class="hljs-type">int</span> {
+	<span class="hljs-keyword">return</span> <span class="hljs-type">int</span>(x)
+})
+<span class="hljs-keyword">var</span> fs = x2y(bs, <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(x <span class="hljs-type">byte</span>)</span></span> <span class="hljs-type">float64</span> {
+	<span class="hljs-keyword">return</span> <span class="hljs-type">float64</span>(x)
+})
+</code></pre>
+<p>يحتاج الحل البديل إلى دالة رد نداء، مما يجعل الشيفرة مطوّلة جداً وأقل كفاءة بكثير، مع أنني أعترف بأن له حالات استخدام أكثر.</p>
+<h2 id="لا-توجد-طرق-لإنشاء-قيد-لا-تحققه-إلا-أنواع-الواجهات-أو-الأنواع-غير-الواجهية">لا توجد طرق لإنشاء قيد لا تحققه إلا أنواع الواجهات أو الأنواع غير الواجهية</h2>
+<p>لا توجد طرق.</p>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/generics/777-operations-on-values-of-type-parameter-types"><span class="prev-next__label">السابق</span> <span class="prev-next__title">العمليات على قيم أنواع وسائط الأنواع</span></a><!--]--> <!--[0--><a class="next" href="../../../article/generics/100-updates"><span class="prev-next__label">التالي</span> <span class="prev-next__title">سجل تحديثات Go Generics 101</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

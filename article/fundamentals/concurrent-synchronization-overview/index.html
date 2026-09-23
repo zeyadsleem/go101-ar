@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="نظرة عامة على مزامنة التزامن — الكتاب الأساسي"/><!----><title>نظرة عامة على مزامنة التزامن | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#ما-هي-مزامنة-التزامن">ما هي مزامنة التزامن؟</a></li><li><a href="#ما-أساليب-المزامنة-التي-تدعمها-go">ما أساليب المزامنة التي تدعمها Go؟</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/fundamentals">الكتاب الأساسي</a></p> <h1>نظرة عامة على مزامنة التزامن</h1></div> <div class="article-content"><!----><p>سيشرح هذا المقال ما هي المزامنات ويسرد أساليب المزامنة التي تدعمها Go.</p>
+<h2 id="ما-هي-مزامنة-التزامن">ما هي مزامنة التزامن؟</h2>
+<p>مزامنة التزامن تعني كيفية التحكم في الحسابات المتزامنة (أي goroutines في Go)</p>
+<ul>
+<li>لتجنّب تسابقات البيانات بينها،</li>
+<li>لتجنّب استهلاكها موارد المعالج (CPU) عندما لا يكون لديها ما تفعله.</li>
+</ul>
+<h2 id="ما-أساليب-المزامنة-التي-تدعمها-go">ما أساليب المزامنة التي تدعمها Go؟</h2>
+<p>بيّن مقال <a href="../../../article/fundamentals/channel">القنوات في Go</a> أننا نستطيع استخدام القنوات للقيام بالمزامنة. وإلى جانب استخدام القنوات، تدعم Go أيضاً عدة أساليب مزامنة شائعة أخرى، مثل mutex والعمليات الذرية. يُرجى قراءة المقالات التالية لمعرفة كيفية القيام بالمزامنة بجميع أنواع الأساليب في Go:</p>
+<ul>
+<li><a href="../../../article/fundamentals/channel-use-cases">حالات استخدام القنوات</a></li>
+<li><a href="../../../article/fundamentals/channel-closing">كيفية إغلاق القنوات بسلاسة</a></li>
+<li><a href="../../../article/fundamentals/concurrent-synchronization-more">تقنيات مزامنة التزامن المقدَّمة في الحزمة القياسية <code>sync</code></a></li>
+<li><a href="../../../article/fundamentals/concurrent-atomic-operation">العمليات الذرية المقدَّمة في الحزمة القياسية <code>sync/atomic</code></a></li>
+</ul>
+<p>يمكننا أيضاً القيام بالمزامنة بالاستفادة من IO الشبكة والملفات. لكن هذه الأساليب غير فعّالة إطلاقاً داخل عملية برنامج واحدة. وعموماً، تُستخدم للمزامنة بين العمليات والمزامنة الموزّعة. ولن يتناول Go 101 هذه الأساليب.</p>
+<p>لفهم أساليب المزامنة هذه بشكل أفضل، يُوصى بمعرفة <a href="../../../article/fundamentals/memory-model">ضمانات ترتيب الذاكرة في Go</a>.</p>
+<p>لن تمنع تقنيات مزامنة البيانات في Go المبرمجين من <a href="../../../article/fundamentals/concurrent-common-mistakes">كتابة شيفرة متزامنة غير سليمة</a>. لكن هذه الأساليب يمكن أن تساعد المبرمجين على كتابة شيفرة متزامنة صحيحة بسهولة. كما أن الميزات الفريدة المتعلقة بالقنوات تجعل البرمجة المتزامنة مرنة وممتعة.</p>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/fundamentals/value-copy-cost"><span class="prev-next__label">السابق</span> <span class="prev-next__title">تكاليف نسخ القيم في Go</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/channel-use-cases"><span class="prev-next__label">التالي</span> <span class="prev-next__title">حالات استخدام القنوات</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

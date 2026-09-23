@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="كيف تحذف عناصر متتالية من شريحة بكفاءة مع الحفاظ على ترتيب العناصر؟ — أسئلة وأجوبة"/><!----><title>كيف تحذف عناصر متتالية من شريحة بكفاءة مع الحفاظ على ترتيب العناصر؟ | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#الطريقة-1-استخدام-الدالة-المضمنة-copy">الطريقة 1: استخدام الدالة المضمّنة copy</a></li><li><a href="#الطريقة-2-استخدام-الدالة-المضمنة-append">الطريقة 2: استخدام الدالة المضمّنة append</a></li><li><a href="#الطريقة-3-استخدام-دالة-slicesdelete-منذ-go-121">الطريقة 3: استخدام دالة slices.Delete (منذ Go 1.21)</a></li><li><a href="#بعض-الملاحظات">بعض الملاحظات</a></li><li><a href="#ملاحظة-1">ملاحظة 1</a></li><li><a href="#ملاحظة-2">ملاحظة 2</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/q-and-a">أسئلة وأجوبة</a></p> <h1>كيف تحذف عناصر متتالية من شريحة بكفاءة مع الحفاظ على ترتيب العناصر؟</h1></div> <div class="article-content"><!----><p>افترض:</p>
+<ol>
+<li>أن الشريحة المعنية هي <code>s</code> ونوعها <code>[]E</code>، حيث <code>E</code> هو نوع عنصر الشريحة.</li>
+<li>أننا نريد حذف العناصر في الشريحة الفرعية <code>s[from:to]</code> مع <code>from &lt;= to</code>.</li>
+</ol>
+<h2 id="الطريقة-1-استخدام-الدالة-المضمنة-copy">الطريقة 1: استخدام الدالة المضمّنة <code>copy</code></h2>
+<pre><code class="language-go">
+	s = s[:from + <span class="hljs-built_in">copy</span>(s[from:], s[to:])]
+</code></pre>
+<h2 id="الطريقة-2-استخدام-الدالة-المضمنة-append">الطريقة 2: استخدام الدالة المضمّنة <code>append</code></h2>
+<pre><code class="language-go">
+	s = <span class="hljs-built_in">append</span>(s[from:], s[to:]...)
+</code></pre>
+<h2 id="الطريقة-3-استخدام-دالة-slicesdelete-منذ-go-121">الطريقة 3: استخدام دالة <code>slices.Delete</code> (منذ Go 1.21)</h2>
+<pre><code class="language-go">
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;slices&quot;</span>
+
+	s = slices.Delete(s, from, to)
+</code></pre>
+<h2 id="بعض-الملاحظات">بعض الملاحظات</h2>
+<h2 id="ملاحظة-1">ملاحظة 1</h2>
+<p>هناك تفصيل ينبغي أن ننتبه له:</p>
+<ul>
+<li>عندما <code>from &lt; to</code>، تكون الطريقتان السابقتان متساويتين في الأداء.</li>
+<li>عندما <code>from == to</code>، <a href="https://github.com/golang/go/issues/57759">تكون الطريقة الأولى تقريباً عملية بلا تأثير، لكن الطريقة الثانية ليست كذلك</a>.</li>
+</ul>
+<p>لذا تُفضَّل الطريقة الأولى على الطريقة الثانية.</p>
+<p>لاحظ أنه في Go 1.21، كان تنفيذ دالة <code>slices.Delete</code> مطابقاً للطريقة 2. لذا كان أيضاً غير فعّال عندما <code>from == to</code>. منذ Go 1.22، <a href="https://github.com/golang/go/pull/63411/files">أُزيلت المشكلة</a>.</p>
+<p>(جُمع هذا التفصيل في كتاب <a href="../../../category/optimizations">Go Optimizations 101</a>.)</p>
+<h2 id="ملاحظة-2">ملاحظة 2</h2>
+<p>إذا كان من المهم محاولة تقصير عمر القيم الأخرى التي تشير إليها العناصر المحرَّرة (والتي تحتوي على مؤشرات)، فإننا نحتاج إلى فعل المزيد (في الطريقتين 1 و 2 معاً) عبر تفريغ العناصر المحرَّرة بإحدى الصيغتين التاليتين:</p>
+<p>الصيغة 1 (منذ Go 1.21):</p>
+<pre><code class="language-go">
+	<span class="hljs-comment">// قُدّمت الدالة المضمّنة &quot;clear&quot; في Go 1.21.</span>
+	clear(s[<span class="hljs-built_in">len</span>(s):<span class="hljs-built_in">len</span>(s)+to-from])
+</code></pre>
+<p>الصيغة 2 (افترض أن القيمة الحرفية الصفرية لـ <code>E</code> هي <code>zeroE</code>):</p>
+<pre><code class="language-go">
+	{
+		temp := s[<span class="hljs-built_in">len</span>(s):<span class="hljs-built_in">len</span>(s)+to-from]
+		<span class="hljs-keyword">for</span> i := <span class="hljs-keyword">range</span> temp {
+			temp[i] = zeroE
+		}
+	}
+</code></pre>
+<p>إذا استُخدمت سلسلة أدوات Go 1.21، فينبغي أن نفرّغ العناصر المحرَّرة بأنفسنا أيضاً بعد استدعاء دالة <code>slices.Delete</code> (بإحدى الصيغتين أعلاه). منذ Go 1.22، ستفرّغ دالة <code>slices.Delete</code> العناصر المحرَّرة تلقائياً.</p>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/q-and-a/create-slices"><span class="prev-next__label">السابق</span> <span class="prev-next__title">كيف تنشئ الشرائح؟</span></a><!--]--> <!--[0--><a class="next" href="../../../article/q-and-a/iterate-bytes-in-a-string"><span class="prev-next__label">التالي</span> <span class="prev-next__title">كيف تكرّر على عناصر البايتات في نص؟</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

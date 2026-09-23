@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="المزيد عن استدعاءات الدوال المؤجَّلة — الكتاب الأساسي"/><!----><title>المزيد عن استدعاءات الدوال المؤجَّلة | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#لا-يمكن-تأجيل-استدعاءات-كثير-من-الدوال-المدمجة-ذات-نتائج-الإرجاع">لا يمكن تأجيل استدعاءات كثير من الدوال المدمجة ذات نتائج الإرجاع</a></li><li><a href="#لحظة-تقييم-قيم-الدوال-المؤجلة">لحظة تقييم قيم الدوال المؤجَّلة</a></li><li><a href="#لحظة-تقييم-معطيات-المستقبل-في-استدعاءات-الطرق-المؤجلة">لحظة تقييم معطيات المستقبِل في استدعاءات الطرق المؤجَّلة</a></li><li><a href="#الاستدعاءات-المؤجلة-تجعل-الشيفرة-أنظف-وأقل-عرضة-للأخطاء">الاستدعاءات المؤجَّلة تجعل الشيفرة أنظف وأقل عرضة للأخطاء</a></li><li><a href="#خسائر-الأداء-الناتجة-عن-تأجيل-استدعاءات-الدوال">خسائر الأداء الناتجة عن تأجيل استدعاءات الدوال</a></li><li><a href="#نوع-من-تسرب-الموارد-بسبب-تأجيل-استدعاءات-الدوال">نوع من تسرّب الموارد بسبب تأجيل استدعاءات الدوال</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/fundamentals">الكتاب الأساسي</a></p> <h1>المزيد عن استدعاءات الدوال المؤجَّلة</h1></div> <div class="article-content"><!----><p>قُدّمت استدعاءات الدوال المؤجَّلة <a href="../../../article/fundamentals/control-flows-more#defer">سابقاً</a>. ونظراً لمحدودية المعرفة بـGo في ذلك الوقت، لم تتناول تلك المقالة بعض التفاصيل وحالات الاستخدام الإضافية لاستدعاءات الدوال المؤجَّلة. وستُتناول هذه التفاصيل وحالات الاستخدام في ما تبقّى من هذه المقالة.</p>
+<h2 id="لا-يمكن-تأجيل-استدعاءات-كثير-من-الدوال-المدمجة-ذات-نتائج-الإرجاع">لا يمكن تأجيل استدعاءات كثير من الدوال المدمجة ذات نتائج الإرجاع</h2>
+<p>في Go، يمكن إهمال جميع قيم نتائج استدعاء الدوال المخصّصة (أي حذفها). لكن بالنسبة إلى الدوال المدمجة ذات قوائم نتائج الإرجاع غير الفارغة، <a href="../../../article/fundamentals/exceptions#discard-return-results">يجب ألا تكون قيم نتائج استدعاءاتها مهملة</a>، باستثناء الاستدعاءات إلى الدالتين المدمجتين <code>copy</code> و<code>recover</code>. ومن جهة أخرى، تعلّمنا أنه يجب إهمال قيم نتائج استدعاء الدالة المؤجَّل، لذا لا يمكن تأجيل استدعاءات كثير من الدوال المدمجة.</p>
+<p>لحسن الحظ، نادراً ما نحتاج عملياً إلى تأجيل استدعاءات الدوال المدمجة (ذات قوائم نتائج الإرجاع غير الفارغة). وعلى حدّ علمي، قد يلزم أحياناً تأجيل الاستدعاءات إلى الدالة المدمجة <code>append</code> فقط. وفي هذه الحالة، يمكننا تأجيل استدعاء دالة مجهولة تغلّف استدعاء <code>append</code>.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	s := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-string">&quot;d&quot;</span>}
+	<span class="hljs-keyword">defer</span> fmt.Println(s) <span class="hljs-comment">// [a x y d]</span>
+	<span class="hljs-comment">// defer append(s[:1], &quot;x&quot;, &quot;y&quot;) // خطأ</span>
+	<span class="hljs-keyword">defer</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+		_ = <span class="hljs-built_in">append</span>(s[:<span class="hljs-number">1</span>], <span class="hljs-string">&quot;x&quot;</span>, <span class="hljs-string">&quot;y&quot;</span>)
+	}()
+}
+</code></pre>
+<h2 id="لحظة-تقييم-قيم-الدوال-المؤجلة">لحظة تقييم قيم الدوال المؤجَّلة</h2>
+<p>تُقيَّم الدالة المستدعاة (قيمتها) في استدعاء الدالة المؤجَّل عند دفع الاستدعاء إلى مكدس استدعاءات defer الخاص بالـgoroutine الحالية. على سبيل المثال، سيطبع البرنامج التالي <code>false</code>.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> f = <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">()</span></span> {
+		fmt.Println(<span class="hljs-literal">false</span>)
+	}
+	<span class="hljs-keyword">defer</span> f()
+	f = <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">()</span></span> {
+		fmt.Println(<span class="hljs-literal">true</span>)
+	}
+}
+</code></pre>
+<p>قد تكون الدالة المستدعاة في استدعاء الدالة المؤجَّل قيمة دالة nil. وفي هذه الحالة، سيحدث panic عند استدعاء الدالة nil، بدلاً من حدوثه عند دفع الاستدعاء إلى مكدس استدعاءات defer الخاص بالـgoroutine الحالية. مثال:</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">defer</span> fmt.Println(<span class="hljs-string">&quot;reachable 1&quot;</span>)
+	<span class="hljs-keyword">var</span> f <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> <span class="hljs-comment">// قيمة f هي nil افتراضياً</span>
+	<span class="hljs-keyword">defer</span> f()    <span class="hljs-comment">// panic هنا</span>
+	<span class="hljs-comment">// الأسطر التالية يمكن الوصول إليها أيضاً.</span>
+	fmt.Println(<span class="hljs-string">&quot;reachable 2&quot;</span>)
+	f = <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {} <span class="hljs-comment">// لا جدوى منه لتجنّب حدوث panic</span>
+}
+</code></pre>
+<h2 id="لحظة-تقييم-معطيات-المستقبل-في-استدعاءات-الطرق-المؤجلة">لحظة تقييم معطيات المستقبِل في استدعاءات الطرق المؤجَّلة</h2>
+<p>كما شُرح سابقاً، تُقيَّم معطيات استدعاء الدالة المؤجَّل <a href="../../../article/fundamentals/control-flows-more#argument-evaluation-moment">أيضاً عند</a> دفع الاستدعاء المؤجَّل إلى مكدس استدعاءات defer الخاص بالـgoroutine الحالية.</p>
+<p>معطيات مستقبِل الطرق ليست استثناءً من ذلك أيضاً. على سبيل المثال، يطبع البرنامج التالي <code>1342</code>.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">type</span> T <span class="hljs-type">int</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(t T)</span></span> M(n <span class="hljs-type">int</span>) T {
+  <span class="hljs-built_in">print</span>(n)
+  <span class="hljs-keyword">return</span> t
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">var</span> t T
+	<span class="hljs-comment">// &quot;t.M(1)&quot; هو معطى المستقبِل لاستدعاء</span>
+	<span class="hljs-comment">// الطريقة &quot;.M(2)&quot;، لذا يُقيَّم عند دفع</span>
+	<span class="hljs-comment">// الاستدعاء &quot;.M(2)&quot; إلى مكدس استدعاءات defer.</span>
+	<span class="hljs-keyword">defer</span> t.M(<span class="hljs-number">1</span>).M(<span class="hljs-number">2</span>)
+	t.M(<span class="hljs-number">3</span>).M(<span class="hljs-number">4</span>)
+}
+</code></pre>
+<h2 id="الاستدعاءات-المؤجلة-تجعل-الشيفرة-أنظف-وأقل-عرضة-للأخطاء">الاستدعاءات المؤجَّلة تجعل الشيفرة أنظف وأقل عرضة للأخطاء</h2>
+<p>مثال:</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;os&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">withoutDefers</span><span class="hljs-params">(filepath <span class="hljs-type">string</span>, head, body []<span class="hljs-type">byte</span>)</span></span> <span class="hljs-type">error</span> {
+	f, err := os.Open(filepath)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+
+	_, err = f.Seek(<span class="hljs-number">16</span>, <span class="hljs-number">0</span>)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		f.Close()
+		<span class="hljs-keyword">return</span> err
+	}
+
+	_, err = f.Write(head)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		f.Close()
+		<span class="hljs-keyword">return</span> err
+	}
+
+	_, err = f.Write(body)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		f.Close()
+		<span class="hljs-keyword">return</span> err
+	}
+
+	err = f.Sync()
+	f.Close()
+	<span class="hljs-keyword">return</span> err
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">withDefers</span><span class="hljs-params">(filepath <span class="hljs-type">string</span>, head, body []<span class="hljs-type">byte</span>)</span></span> <span class="hljs-type">error</span> {
+	f, err := os.Open(filepath)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+	<span class="hljs-keyword">defer</span> f.Close()
+
+	_, err = f.Seek(<span class="hljs-number">16</span>, <span class="hljs-number">0</span>)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+
+	_, err = f.Write(head)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+
+	_, err = f.Write(body)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+
+	<span class="hljs-keyword">return</span> f.Sync()
+}
+</code></pre>
+<p>أيّهما يبدو أنظف؟ من الواضح أن الذي يستخدم الاستدعاءات المؤجَّلة، وإن كان أنظف قليلاً فقط. وهو أقل عرضة للأخطاء أيضاً، لأن في الدالة التي لا تستخدم الاستدعاءات المؤجَّلة عدداً كبيراً جداً من استدعاءات <code>f.Close()</code>، ما يزيد احتمال نسيان أحدها.</p>
+<p>في ما يلي مثال آخر يُظهر أن الاستدعاءات المؤجَّلة يمكن أن تجعل الشيفرة أقل عرضة للأخطاء. إذا حدث panic في استدعاءات <code>doSomething</code> في المثال التالي، فستخرج الدالة <code>f2</code> دون تحرير قيمة <code>Mutex</code>. لذا فإن الدالة <code>f1</code> أقل عرضة للأخطاء.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">var</span> m sync.Mutex
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">f1</span><span class="hljs-params">()</span></span> {
+	m.Lock()
+	<span class="hljs-keyword">defer</span> m.Unlock()
+	doSomething()
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">f2</span><span class="hljs-params">()</span></span> {
+	m.Lock()
+	doSomething()
+	m.Unlock()
+}
+</code></pre>
+<h2 id="خسائر-الأداء-الناتجة-عن-تأجيل-استدعاءات-الدوال">خسائر الأداء الناتجة عن تأجيل استدعاءات الدوال</h2>
+<p>ليس استخدام استدعاءات الدوال المؤجَّلة جيداً دائماً. فبالنسبة إلى مصرِّف Go الرسمي، قبل الإصدار 1.13، كانت استدعاءات الدوال المؤجَّلة تسبّب بعض خسائر الأداء في وقت التشغيل. ومنذ سلسلة أدوات Go 1.13، حُسّنت كثير من حالات استخدام defer الشائعة تحسيناً كبيراً، بحيث لا نحتاج عموماً إلى الاهتمام بمشكلة خسائر الأداء الناتجة عن الاستدعاءات المؤجَّلة. الشكر لـDan Scales على التحسينات الرائعة التي أجراها.</p>
+<h2 id="نوع-من-تسرب-الموارد-بسبب-تأجيل-استدعاءات-الدوال">نوع من تسرّب الموارد بسبب تأجيل استدعاءات الدوال</h2>
+<p>قد يستهلك مكدس استدعاءات defer الضخم جداً ذاكرة كبيرة أيضاً، وقد لا تُحرَّر بعض الموارد في الوقت المناسب إذا تأخّرت بعض الاستدعاءات كثيراً.</p>
+<p>على سبيل المثال، إذا لزمت معالجة ملفات كثيرة في استدعاء للدالة التالية، فلن يُحرَّر عدد كبير من معالِجات الملفات قبل خروج الدالة.</p>
+<pre><code class="language-go">
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">writeManyFiles</span><span class="hljs-params">(files []File)</span></span> <span class="hljs-type">error</span> {
+	<span class="hljs-keyword">for</span> _, file := <span class="hljs-keyword">range</span> files {
+		f, err := os.Open(file.path)
+		<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+			<span class="hljs-keyword">return</span> err
+		}
+		<span class="hljs-keyword">defer</span> f.Close()
+
+		_, err = f.WriteString(file.content)
+		<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+			<span class="hljs-keyword">return</span> err
+		}
+
+		err = f.Sync()
+		<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+			<span class="hljs-keyword">return</span> err
+		}
+	}
+
+	<span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
+}
+</code></pre>
+<p>في مثل هذه الحالات، يمكننا استخدام دالة مجهولة لتغليف الاستدعاءات المؤجَّلة بحيث تُنفَّذ استدعاءات الدوال المؤجَّلة أبكر. على سبيل المثال، يمكن إعادة كتابة الدالة أعلاه وتحسينها كما يلي</p>
+<pre><code class="language-go">
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">writeManyFiles</span><span class="hljs-params">(files []File)</span></span> <span class="hljs-type">error</span> {
+	<span class="hljs-keyword">for</span> _, file := <span class="hljs-keyword">range</span> files {
+		<span class="hljs-keyword">if</span> err := <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> <span class="hljs-type">error</span> {
+			f, err := os.Open(file.path)
+			<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+				<span class="hljs-keyword">return</span> err
+			}
+			<span class="hljs-comment">// ستُستدعى الطريقة Close عند</span>
+			<span class="hljs-comment">// نهاية خطوة الحلقة الحالية.</span>
+			<span class="hljs-keyword">defer</span> f.Close()
+
+			_, err = f.WriteString(file.content)
+			<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+				<span class="hljs-keyword">return</span> err
+			}
+
+			<span class="hljs-keyword">return</span> f.Sync()
+		}(); err != <span class="hljs-literal">nil</span> {
+			<span class="hljs-keyword">return</span> err
+		}
+	}
+
+	<span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
+}
+</code></pre>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/fundamentals/line-break-rules"><span class="prev-next__label">السابق</span> <span class="prev-next__title">قواعد فواصل الأسطر في Go</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/panic-and-recover-use-cases"><span class="prev-next__label">التالي</span> <span class="prev-next__title">بعض حالات استخدام panic/recover</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

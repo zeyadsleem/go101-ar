@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="التعبيرات والجملات والجملات البسيطة — الكتاب الأساسي"/><!----><title>التعبيرات والجملات والجملات البسيطة | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#بعض-حالات-التعبيرات">بعض حالات التعبيرات</a></li><li><a href="#بعض-حالات-الجملات-البسيطة">بعض حالات الجملات البسيطة</a></li><li><a href="#بعض-حالات-الجملات-غير-البسيطة">بعض حالات الجملات غير البسيطة</a></li><li><a href="#أمثلة-على-التعبيرات-والجملات">أمثلة على التعبيرات والجملات</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/fundamentals">الكتاب الأساسي</a></p> <h1>التعبيرات والجملات والجملات البسيطة</h1></div> <div class="article-content"><!----><p>ستقدّم هذه المقالة التعبيرات والجملات في Go.</p>
+<p>ببساطة، يمثّل التعبير قيمة وتمثّل الجملة عملية. لكن في الواقع، قد تتكوّن بعض التعبيرات الخاصة من عدة قيم وتمثّلها، وقد تتكوّن بعض الجمل من عدة عمليات/جمل فرعية. وتبعًا للسياق، يمكن أيضًا النظر إلى بعض الجمل على أنها تعبيرات.</p>
+<p>الجملات البسيطة هي بعض الجملات الخاصة. في Go، يجب أن تكون بعض أجزاء جميع أنواع مسارات التحكم جملات بسيطة، ويجب أن تكون بعض الأجزاء تعبيرات. وسيُقدَّم مسار التحكم في مقال Go 101 التالي.</p>
+<p>لن تقدّم هذه المقالة تعريفات دقيقة للتعبيرات والجمل. فمن الصعب تحقيق ذلك. سترد هذه المقالة فقط بعض حالات التعبيرات والجمل. لن تُغطّى جميع أنواع التعبيرات والجمل في هذه المقالة، لكن ستُدرج جميع أنواع الجملات البسيطة.</p>
+<h2 id="بعض-حالات-التعبيرات">بعض حالات التعبيرات</h2>
+<p>معظم التعبيرات في Go هي تعبيرات أحادية القيمة. يمثّل كل منها قيمة واحدة. أما التعبيرات الأخرى فتمثّل قيمًا متعددة وتُسمّى تعبيرات متعددة القيم.</p>
+<p>في نطاق هذا المستند، عندما يُذكر تعبير فالمقصود أنه تعبير أحادي القيمة، ما لم يُنص على خلاف ذلك.</p>
+<p>القيم الحرفية والمتغيرات والثوابت المسمّاة كلها تعبيرات أحادية القيمة، وتُسمّى أيضًا تعبيرات أولية.</p>
+<p>العمليات (بدون أجزاء الإسناد) التي تستخدم المعاملات المقدَّمة في مقال <a href="../../../article/fundamentals/operators">المعاملات الشائعة</a> كلها تعبيرات أحادية القيمة.</p>
+<p>إذا أرجعت دالة نتيجة واحدة على الأقل، فإن استدعاءاتها (بدون أجزاء الإسناد) تكون تعبيرات. وبوجه خاص، إذا أرجعت دالة أكثر من نتيجة واحدة، فإن استدعاءاتها تُعدّ من التعبيرات متعددة القيم. أما استدعاءات الدوال التي لا تُرجع نتائج فليست تعبيرات.</p>
+<p>يمكن النظر إلى الطرق على أنها دوال خاصة. لذا تنطبق حالات الدوال المذكورة أعلاه أيضًا على الطرق. وستُشرح الطرق بالتفصيل في مقال <a href="../../../article/fundamentals/method">الطرق في Go</a> لاحقًا.</p>
+<p>في الواقع، سنتعلّم لاحقًا أن الدوال المخصّصة، بما فيها الطرق، كلها قيم دوال، لذا فهي أيضًا تعبيرات (أحادية القيمة). وسنتعلّم المزيد عن <a href="../../../article/fundamentals/function">أنواع الدوال وقيمها</a> لاحقًا.</p>
+<p>عمليات الاستقبال من القناة (بدون أجزاء الإسناد) هي أيضًا تعبيرات. وستُشرح عمليات القنوات في مقال <a href="../../../article/fundamentals/channel">القنوات في Go</a> لاحقًا.</p>
+<p>قد يكون لبعض التعبيرات في Go، بما فيها عمليات الاستقبال من القناة، نتائج اختيارية. ويمكن أن تظهر هذه التعبيرات كتعبيرات أحادية القيمة ومتعددة القيم معًا، وذلك حسب السياقات المختلفة. ويمكننا تعلّم هذه التعبيرات في مقالات Go 101 أخرى لاحقًا.</p>
+<h2 id="بعض-حالات-الجملات-البسيطة">بعض حالات الجملات البسيطة</h2>
+<p>هناك ستة أنواع من الجملات البسيطة.</p>
+<ol>
+<li>صيغ تعريف المتغيرات القصيرة</li>
+<li>إسنادات القيم المحضة (غير الممزوجة بتعريفات المتغيرات)، بما فيها عمليات <code>x op= y</code>.</li>
+<li>استدعاءات الدوال/الطرق وعمليات الاستقبال من القناة. وكما ذُكر في القسم السابق، يمكن استخدام هذه الجملات البسيطة أيضًا كتعبيرات.</li>
+<li>عمليات الإرسال إلى القناة.</li>
+<li>لا شيء (وتُعرف أيضًا بالجملات الفارغة). سنتعلّم بعض استخدامات الجملات الفارغة في المقال التالي.</li>
+<li><code>x++</code> و<code>x--</code>.</li>
+</ol>
+<p>مرة أخرى، ستُقدَّم عمليات الاستقبال والإرسال في القنوات في مقال <a href="../../../article/fundamentals/channel">القنوات في Go</a>.</p>
+<p>لاحظ أن <code>x++</code> و<code>x--</code> لا يمكن استخدامهما كتعبيرات. كما أن Go لا تدعم صيغتي الصياغة <code>++x</code> و<code>--x</code>.</p>
+<h2 id="بعض-حالات-الجملات-غير-البسيطة">بعض حالات الجملات غير البسيطة</h2>
+<p>قائمة غير كاملة بالجملات غير البسيطة:</p>
+<ul>
+<li>صيغ تعريف المتغيرات القياسية. نعم، تعريفات المتغيرات القصيرة جملات بسيطة، لكن التعريفات القياسية ليست كذلك.</li>
+<li>تعريفات الثوابت المسمّاة.</li>
+<li>تعريفات الأنواع المخصّصة.</li>
+<li>تعريفات استيراد الحزم.</li>
+<li>كتل الشيفرة الصريحة. تبدأ كتلة الشيفرة الصريحة بـ <code>{</code> وتنتهي بـ <code>}</code>. وقد تحتوي كتلة الشيفرة على العديد من الجملات الفرعية.</li>
+<li>تعريفات الدوال. قد يحتوي تعريف الدالة على العديد من الجملات الفرعية.</li>
+<li>مسارات التحكم وقفزات تنفيذ الشيفرة. يرجى قراءة <a href="../../../article/fundamentals/control-flows">المقال التالي</a> للتفاصيل.</li>
+<li>أسطر <code>return</code> في تعريفات الدوال.</li>
+<li>استدعاءات الدوال المؤجَّلة وإنشاء goroutine. سيُقدَّم الاثنان في <a href="../../../article/fundamentals/control-flows-more">المقال الذي يليه</a>.</li>
+</ul>
+<h2 id="أمثلة-على-التعبيرات-والجملات">أمثلة على التعبيرات والجملات</h2>
+<pre><code class="language-go">
+<span class="hljs-comment">// بعض الجملات غير البسيطة.</span>
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;time&quot;</span>
+<span class="hljs-keyword">var</span> a = <span class="hljs-number">123</span>
+<span class="hljs-keyword">const</span> B = <span class="hljs-string">&quot;Go&quot;</span>
+<span class="hljs-keyword">type</span> Choice <span class="hljs-type">bool</span>
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">f</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
+	<span class="hljs-keyword">for</span> a &lt; <span class="hljs-number">10</span> {
+		<span class="hljs-keyword">break</span>
+	}
+
+	<span class="hljs-comment">// هذه كتلة شيفرة صريحة.</span>
+	{
+		<span class="hljs-comment">// ...</span>
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-number">567</span>
+}
+
+<span class="hljs-comment">// بعض الجملات البسيطة:</span>
+c := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">bool</span>) <span class="hljs-comment">// ستُشرح القنوات لاحقًا</span>
+a = <span class="hljs-number">789</span>
+a += <span class="hljs-number">5</span>
+a = f() <span class="hljs-comment">// هنا تُستخدم f() كتعبير</span>
+a++
+a--
+c &lt;- <span class="hljs-literal">true</span> <span class="hljs-comment">// عملية إرسال إلى قناة</span>
+z := &lt;-c  <span class="hljs-comment">// عملية استقبال من قناة تُستخدم</span>
+          <span class="hljs-comment">// كقيمة مصدر في جملة إسناد.</span>
+
+<span class="hljs-comment">// بعض التعبيرات:</span>
+<span class="hljs-number">123</span>
+<span class="hljs-literal">true</span>
+B
+B + <span class="hljs-string">&quot; language&quot;</span>
+a - <span class="hljs-number">789</span>
+a &gt; <span class="hljs-number">0</span> <span class="hljs-comment">// قيمة منطقية غير محدّدة النوع</span>
+f     <span class="hljs-comment">// قيمة دالة من النوع &quot;func ()&quot;</span>
+
+<span class="hljs-comment">// يمكن استخدام ما يلي كليهما</span>
+<span class="hljs-comment">// كجملات بسيطة وتعبيرات.</span>
+f()
+&lt;-c <span class="hljs-comment">// عملية استقبال من قناة</span>
+</code></pre>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/fundamentals/packages-and-imports"><span class="prev-next__label">السابق</span> <span class="prev-next__title">حزم الشيفرة واستيرادات الحزم</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/control-flows"><span class="prev-next__label">التالي</span> <span class="prev-next__title">تدفّقات التحكم الأساسية</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

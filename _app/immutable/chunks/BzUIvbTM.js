@@ -1,0 +1,3 @@
+const s="json-unmarshal-bug",a="bugs",n="دالة json.Unmarshal لا تطابق مفاتيح الكائنات بدقة عندما ينبغي لها ذلك",o=[],t=`<p>يرجى قراءة <a href="/article/details-and-tips/json-unmarshal-is-case-insensitive">التفاصيل</a> المجمّعة في <a href="/category/details-and-tips">Go Details &amp; Tips 101</a>.</p>
+<p>إلى جانب هذا الخطأ، توجد عدة مزالق في التنفيذ الحالي (v1) لحزمة <code>encoding/json</code>. وقد يُزال هذا الخطأ وتلك المزالق في <a href="https://github.com/golang/go/discussions/63397">التنفيذ v2</a>.</p>
+`,e={slug:s,group:a,title:n,headings:o,html:t};export{e as default,a as group,o as headings,t as html,s as slug,n as title};

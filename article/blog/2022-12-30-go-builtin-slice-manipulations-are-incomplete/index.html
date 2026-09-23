@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="عمليات معالجة الشرائح المدمجة في Go غير مكتملة — مدونة"/><!----><title>عمليات معالجة الشرائح المدمجة في Go غير مكتملة | Go 101 بالعربية</title>
+		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><li><a href="#غياب-طريقة-عالية-الأداء-لدمج-3-شرائح-أو-أكثر">غياب طريقة عالية الأداء لدمج 3 شرائح أو أكثر</a></li><li><a href="#غياب-طريقة-نظيفة-لتقليم-الشرائح">غياب طريقة نظيفة لتقليم الشرائح</a></li><li><a href="#غياب-طريقة-آمنة-للكشف-عن-تداخل-العناصر-بين-شريحتين">غياب طريقة آمنة للكشف عن تداخل العناصر بين شريحتين</a></li><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/blog">مدونة</a></p> <h1>عمليات معالجة الشرائح المدمجة في Go غير مكتملة</h1></div> <div class="article-content"><!----><h2 id="غياب-طريقة-عالية-الأداء-لدمج-3-شرائح-أو-أكثر">غياب طريقة عالية الأداء لدمج 3 شرائح أو أكثر</h2>
+<p>في Go، هناك ثلاث دوال مدمجة لمعالجة الشرائح:</p>
+<ol>
+<li>تُستخدم دالة <code>make</code> لإنشاء شريحة بطول وسعة محددين، وتُضبط جميع العناصر على القيم الصفرية. 1. تُستخدم دالة <code>copy</code> لنسخ بعض العناصر من شريحة إلى أخرى إذا كان للشريحتين نوع العنصر نفسه. 1. تُستخدم دالة <code>append</code> لإلحاق بعض العناصر بشريحة أساسية وينتج عن ذلك شريحة جديدة. وقد تتشارك الشريحة الأساسية جميع عناصرها مع الشريحة الجديدة أو لا، حسب ما إذا كانت سعة الشريحة الأساسية كبيرة بما يكفي لاستيعاب جميع العناصر الملحقة.</li>
+</ol>
+<p>عندما لا تكون سعة الشريحة الأساسية في استدعاء دالة <code>append</code> كبيرة بما يكفي، يمكن اعتبار الاستدعاء طريقة لدمج شريحتين. ولأن الطريقة مدمجة، فهي عالية الأداء.</p>
+<p>ومع ذلك، لا توجد طريقة عالية الأداء لدمج 3 شرائح أو أكثر. وقد يكون التنفيذ التالي الطريقة الأكثر أداءً لإنجاز المهمة:</p>
+<pre><code class="language-go">
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">merge</span>[<span class="hljs-title">S</span> ~[]<span class="hljs-title">E</span>, <span class="hljs-title">E</span> <span class="hljs-title">any</span>]<span class="hljs-params">(ss ...S)</span></span> S {
+	<span class="hljs-keyword">var</span> n, allNils, k = <span class="hljs-number">0</span>, <span class="hljs-literal">true</span>, <span class="hljs-number">-1</span>
+	<span class="hljs-keyword">for</span> i := <span class="hljs-keyword">range</span> ss {
+		<span class="hljs-keyword">if</span> m := <span class="hljs-built_in">len</span>(ss[i]); n != <span class="hljs-number">0</span> {
+			n += m
+			<span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">0</span> {
+				<span class="hljs-built_in">panic</span>(<span class="hljs-string">&quot;sum of lengths is too large&quot;</span>)
+			}
+		} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> m &gt; <span class="hljs-number">0</span> {
+			n = m
+			allNils = <span class="hljs-literal">false</span>
+			k = i
+		} <span class="hljs-keyword">else</span> {
+			allNils = allNils &amp;&amp; ss[i] == <span class="hljs-literal">nil</span>
+		}
+	}
+	<span class="hljs-keyword">if</span> allNils {
+		<span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
+	}
+	<span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span> {
+		<span class="hljs-keyword">return</span> S{}
+	}
+
+	<span class="hljs-comment">// استفد من هذا التحسين:</span>
+	<span class="hljs-comment">// https://github.com/golang/go/commit/6ed4661807b219781d1aa452b7f210e21ad1974b</span>
+	s := ss[k]
+	r := <span class="hljs-built_in">make</span>(S, n)
+	<span class="hljs-built_in">copy</span>(r, s)
+	r = r[:<span class="hljs-built_in">len</span>(s)]
+	ss = ss[k+<span class="hljs-number">1</span>:]
+
+	<span class="hljs-keyword">for</span> _, s := <span class="hljs-keyword">range</span> ss {
+		r = <span class="hljs-built_in">append</span>(r, s...)
+	}
+	<span class="hljs-keyword">return</span> r
+}
+</code></pre>
+<p>عموماً، سيُصفِّر استدعاء <code>make</code> العناصر المخصَّصة أثناء تنفيذه، وهو أمر غير ضروري في حالة الاستخدام هذه تحديداً. ويبذل التنفيذ قصارى جهده لتصفير أقل عدد ممكن من العناصر داخل استدعاء <code>make</code>؛ فباستخدام التحسين المذكور لا يُصفِّر العناصر في <code>r[:len(ss[0])]</code>، لكنه لا يزال يفشل في ذلك بالنسبة للعناصر المتبقية (تلك الموجودة في <code>r[len(ss[0]):]</code>).</p>
+<p>لو كانت دالة <code>merge</code> مدمجة، لأمكنها تجنب جميع عمليات تصفير العناصر غير الضرورية.</p>
+<h2 id="غياب-طريقة-نظيفة-لتقليم-الشرائح">غياب طريقة نظيفة لتقليم الشرائح</h2>
+<p>كما ذُكر أعلاه، سيعيد استدعاء دالة <code>append</code> استخدام المصفوفة الكامنة (backing array) الخاصة بمعطى الشريحة الأول (نسميه هنا <code>base</code>) من أجل الشريحة الناتجة إذا كانت سعة <code>base</code> كبيرة بما يكفي لاستيعاب جميع العناصر الملحقة. وفي بعض الحالات، نريد منع استدعاء <code>append</code> من تعديل العناصر في <code>base[len(base):]</code>، ونحقق ذلك بتقليم سعة <code>base</code> لتساوي طوله:</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">var</span> x, y, z T
+
+	... = <span class="hljs-built_in">append</span>(base[:<span class="hljs-built_in">len</span>(base):<span class="hljs-built_in">len</span>(base)], x, y, z)
+</code></pre>
+<p>لا شيء يستحق الشكوى منه، إلا أنه مطوّل بعض الشيء، خصوصاً عندما يكون تعبير <code>base</code> مطوّلاً، مثل</p>
+<pre><code class="language-go">
+	... = <span class="hljs-built_in">append</span>(aValue.Field.Slice[:<span class="hljs-built_in">len</span>(aValue.Field.Slice):<span class="hljs-built_in">len</span>(aValue.Field.Slice)], x, y, z)
+</code></pre>
+<p>إذا كان تعبير <code>base</code> استدعاء دالة، فيجب تخزين نتيجة الاستدعاء في متغير وسيط مؤقت:</p>
+<pre><code class="language-go">
+	base := aFunctionCall()
+	... = <span class="hljs-built_in">append</span>(base[:<span class="hljs-built_in">len</span>(base):<span class="hljs-built_in">len</span>(base)], x, y, z)
+</code></pre>
+<p>يمكننا استخدام دالة <code>Clip</code> في حزمة <code>golang.org/x/exp/slices</code>، لكن هذه الطريقة ليست نظيفة بما يكفي بعد.</p>
+<pre><code class="language-go">
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;golang.org/x/exp/slices&quot;</span>
+
+	... = <span class="hljs-built_in">append</span>(slices.Clip((base), x, y, z)
+
+	... = <span class="hljs-built_in">append</span>(slices.Clip(aValue.Field.Slice), x, y, z)
+
+	... = <span class="hljs-built_in">append</span>(slices.Clip(aFunctionCall()), x, y, z)
+</code></pre>
+<p>أفضّل شخصياً <a href="https://github.com/golang/go/issues/25638">هذا المقترح</a>، لكنه رُفض:</p>
+<pre><code class="language-go">
+aSlice[ : n : ]  <span class="hljs-comment">// &lt;=&gt; aSlice[ : n : n]</span>
+aSlice[m : n : ] <span class="hljs-comment">// &lt;=&gt; aSlice[m : n : n]</span>
+sSlice[ : : ]    <span class="hljs-comment">// &lt;=&gt; aSlice[ : len(aSlice) : len(aSlice)]</span>
+aSlice[m : : ]   <span class="hljs-comment">// &lt;=&gt; aSlice[m : len(aSlice) : len(aSlice)]</span>
+</code></pre>
+<p>لو اعتُمد المقترح، لأمكننا ببساطة كتابة الشيفرة هكذا</p>
+<pre><code class="language-go">
+	... = <span class="hljs-built_in">append</span>(base[::], x, y, z)
+
+	... = <span class="hljs-built_in">append</span>(aValue.Field.Slice[::], x, y, z)
+
+	... = <span class="hljs-built_in">append</span>(aFunctionCall()[::], x, y, z)
+</code></pre>
+<p>وهو أنظف بكثير.</p>
+<h2 id="غياب-طريقة-آمنة-للكشف-عن-تداخل-العناصر-بين-شريحتين">غياب طريقة آمنة للكشف عن تداخل العناصر بين شريحتين</h2>
+<p>تمنع هذه الحقيقة حزم Go المخصصة من تقديم تنفيذات مثالية لبعض عمليات معالجة الشرائح.</p>
+<p>بعض الحزم القياسية تستخدم (وقد استخدمت سابقاً) طرقاً غير آمنة للقيام بالمهمة. على سبيل المثال:</p>
+<ul>
+<li><a href="https://github.com/golang/go/blob/13529cc5f443ef4e242da3716daa0032aa8d34f2/src/slices/slices.go#L466-L479">https://github.com/golang/go/blob/13529cc5f443ef4e242da3716daa0032aa8d34f2/src/slices/slices.go#L466-L479</a></li>
+<li><a href="https://github.com/golang/crypto/blob/eec23a3978ad/internal/subtle/aliasing.go#L13-L19">https://github.com/golang/crypto/blob/eec23a3978ad/internal/subtle/aliasing.go#L13-L19</a></li>
+</ul>
+<p>هذه الاستخدامات غير الآمنة لا تتبع فعلياً أي <a href="https://pkg.go.dev/unsafe#Pointer">أنماط استخدام صالحة لـ unsafe</a>، لذا فهي تنفيذات سيئة وخطيرة.</p>
+<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/blog/2022-11-18-constant-string-elements-are-not-constants"><span class="prev-next__label">السابق</span> <span class="prev-next__title">من المؤسف أن عناصر البايت في نصوص Go الثابتة ليست ثوابت. ومن حسن الحظ ذلك</span></a><!--]--> <!--[0--><a class="next" href="../../../article/blog/2024-03-01-for-loop-semantic-changes-in-go-1.22"><span class="prev-next__label">التالي</span> <span class="prev-next__title">تغييرات دلالات حلقة for في Go 1.22: كن على دراية بالأثر</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_eccil9 = {
+						base: new URL("../../..", location).pathname.slice(0, -1),
+						assets: "/go101-ar"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
+						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
