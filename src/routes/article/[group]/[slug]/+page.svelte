@@ -1,9 +1,20 @@
 <script>
   import { articlePath, groupPath } from '$lib/content.js';
   import { withBase } from '$lib/html.js';
+  import quizMap from '$lib/quiz-map.json';
 
   let { data } = $props();
   const { group, article, content, prev, next } = $derived(data);
+
+  // quiz container is rendered by the page itself, so it is part of the app and
+  // nothing has to be injected after hydration
+  const quizFile = $derived.by(() => {
+    const key = `/article/${group.key}/${article.slug}/`;
+    const file = quizMap.quizzes?.[key];
+    if (!file) return null;
+    // the page lives three levels below the site root, next to /quiz/
+    return '../../../quiz/' + file;
+  });
 
   let activeId = $state('');
 
@@ -61,6 +72,10 @@
       <div class="article-content">
         {@html withBase(content?.html) || ''}
       </div>
+
+      {#if quizFile}
+        <div class="aq-embed" data-quiz={quizFile}></div>
+      {/if}
 
       <div class="prev-next">
         {#if prev}

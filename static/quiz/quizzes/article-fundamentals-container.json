@@ -1,0 +1,37 @@
+{
+  "id": "article/fundamentals/container",
+  "title": "أنواع الحاويات",
+  "version": 1,
+  "questions": [
+    {
+      "id": "container-compare",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي المقارنات التالية تُصرَّف بنجاح؟",
+      "options": [
+        "`m == m` حيث `m` خريطة",
+        "`s == s` حيث `s` شريحة",
+        "`m == nil`",
+        "`m == map[string]int{}`"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "الخرائط والشرائح غير قابلة للمقارنة، لكن يمكن مقارنتها بـ`nil` المجرّد للتحقق من كونها قيمة صفرية. المقارنة `nil == map[string]int{}` نتيجتها false لا خطأ تصريف."
+    },
+    {
+      "id": "slice-key",
+      "type": "true-false",
+      "difficulty": 1,
+      "prompt": "يمكن استخدام قيمة شريحة كمفتاح في خريطة.",
+      "options": [
+        "صحيح",
+        "خطأ"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الشرائح والخرائط أنواع غير قابلة للمقارنة، فلا تصلح مفاتيح للخرائط."
+    }
+  ]
+}
