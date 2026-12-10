@@ -1,0 +1,55 @@
+{
+  "id": "article/fundamentals/basic-types-and-value-literals",
+  "title": "الأنواع الأساسية والقيم الحرفية",
+  "version": 1,
+  "questions": [
+    {
+      "id": "types-count",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كم عدد الأنواع الأساسية المدمجة التي يعدّها المقال في Go؟",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "يعدّ المقال 17 نوعًا أساسيًا مدمجًا، منها 15 نوعًا عدديًا (أعداد صحيحة وعشرية ومركّبة)، إضافة إلى `bool` و`string`."
+    },
+    {
+      "id": "byte-alias",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "`byte` اسم مستعار مدمج لأي نوع؟",
+      "options": [
+        "`int8`",
+        "`uint8`",
+        "`int32`",
+        "`rune`"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "`byte` اسم مستعار لـ `uint8`، و`rune` اسم مستعار لـ `int32`."
+    },
+    {
+      "id": "int8-max",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما أكبر قيمة يمكن أن يحملها النوع `int8`؟",
+      "options": [
+        "127",
+        "255",
+        "-128",
+        "32767"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "قيمة `int8` تشغل 8 بتات، وأكبرها 2<sup>7</sup>-1 أي 127، وأصغرها -128. أما 255 فهي أكبر قيمة لـ `uint8`."
+    }
+  ]
+}

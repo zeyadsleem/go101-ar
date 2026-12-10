@@ -1,0 +1,8 @@
+{
+  "host": ".article-content",
+  "quizzes": {
+    "/article/fundamentals/basic-types-and-value-literals/": "quizzes/article-fundamentals-basic-types-and-value-literals.json",
+    "/article/fundamentals/control-flows/": "quizzes/article-fundamentals-control-flows.json",
+    "/article/fundamentals/container/": "quizzes/article-fundamentals-container.json"
+  }
+}

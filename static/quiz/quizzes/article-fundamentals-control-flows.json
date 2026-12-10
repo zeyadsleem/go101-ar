@@ -1,0 +1,42 @@
+{
+  "id": "article/fundamentals/control-flows",
+  "title": "تدفّقات التحكم",
+  "version": 1,
+  "questions": [
+    {
+      "id": "control-blocks",
+      "type": "multiple-select",
+      "difficulty": 1,
+      "prompt": "ما كتل تدفّق التحكم الأساسية الثلاث التي يعدّها المقال؟",
+      "options": [
+        "`if-else`",
+        "`for`",
+        "`switch-case`",
+        "`goto`",
+        "`do-while`"
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": "المقال يعدّ ثلاث كتل أساسية: `if-else` و`for` و`switch-case`. أما `goto` فهي جملة قفز، و`do-while` ليست في Go."
+    },
+    {
+      "id": "for-range-int",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "منذ أي إصدار من Go يمكن استخدام `for-range` للتنقل عبر الأعداد الصحيحة؟",
+      "options": [
+        "1.18",
+        "1.20",
+        "1.22",
+        "1.23"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "المقال ينبّه إلى أن التنقل عبر الأعداد الصحيحة بـ`for-range` مدعوم فقط منذ Go 1.22."
+    }
+  ]
+}
