@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/panic-and-recover-more-newer",
+  "title": "شرح آلية panic/recover بالتفصيل",
+  "version": 1,
+  "questions": [
+    {
+      "id": "pmn-order",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "بأي ترتيب تُنفَّذ النداءات المؤجلة في طور الخروج؟",
+      "options": [
+        "بترتيب الدفع العكسي",
+        "بترتيب الدفع نفسه",
+        "بترتيب أبجدي",
+        "بشكل عشوائي"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«في طور الخروج، تُنفَّذ نداءات الدوال المؤجلة التي دُفعت إلى مكدس نداءات defer أثناء تنفيذ نداء الدالة (بترتيب الدفع العكسي)»."
+    },
+    {
+      "id": "pmn-goexit",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي دالة تُدخل نداء الدالة في طور خروجه دون panic؟",
+      "options": [
+        "`runtime.Goexit`",
+        "`os.Exit`",
+        "`log.Fatal`",
+        "`recover`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«قد يدخل نداء دالة في طور خروجه... بثلاث طرق: 1. بعد أن يعود النداء بشكل طبيعي. 2. عندما تحدث حالة panic في النداء. 3. بعد استدعاء الدالة runtime.Goexit وخروجها تماماً في النداء»."
+    }
+  ]
+}

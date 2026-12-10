@@ -1,0 +1,39 @@
+{
+  "id": "article/apps-and-libs/gotv",
+  "title": "GoTV",
+  "version": 1,
+  "questions": [
+    {
+      "id": "gotv-what",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا يعني اسم GoTV، وما وظيفته؟",
+      "options": [
+        "اختصار Go Toolchain Version، وهو أداة لإدارة تثبيتات متعددة من إصدارات سلسلة أدوات Go",
+        "اختصار Go Test Version، أداة لاختبار الشيفرة",
+        "أداة لتحويل الأنواع",
+        "أداة لقياس الأداء"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«GoTV أداة تُستخدم لإدارة واستخدام تثبيتات متعددة متعايشة لإصدارات سلسلة أدوات Go الرسمية بتناغم ويُسر. والاسم اختصار لعبارة Go Toolchain Version»."
+    },
+    {
+      "id": "gotv-use",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما صيغة معظم أوامر `gotv`؟",
+      "options": [
+        "`gotv ToolchainVersion [go-arguments...]`",
+        "`gotv install Version`",
+        "`gotv --version`",
+        "`gotv run file.go`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«معظم أوامر gotv بالصيغة التالية: gotv ToolchainVersion [go-arguments...]»."
+    }
+  ]
+}

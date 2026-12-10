@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/reflect-1",
+  "title": "reflect 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "reflect-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nimport \"reflect\"\n\ntype I interface {\n\tfoo()\n\tBar()\n}\n\ntype T struct {}\n\nfunc (T) foo() {}\nfunc (T) Bar() {}\n\nfunc main() {\n\tvar t T\n\tvar i I = t\n\tvar x = reflect.ValueOf(t)\n\tvar y = reflect.ValueOf(&i).Elem()\n\tprintln(x.NumMethod(), y.NumMethod())\n}\n```",
+      "options": [
+        "1 1",
+        "1 2",
+        "2 1",
+        "2 2"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الإجابة: 1 2\n\nالنقطة الأساسية:\n\n- تعدّ طريقة `reflect.Value.NumMethod` الطرق غير المصدَّرة (unexported) لأنواع/قيم الواجهات، لكنها تعدّ الطرق المصدَّرة (exported) فقط لأنواع/قيم غير الواجهات."
+    }
+  ]
+}

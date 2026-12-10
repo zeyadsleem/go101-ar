@@ -1,0 +1,39 @@
+{
+  "id": "article/bugs/go-version-in-mod-file-not-work",
+  "title": "سطر التوجيه go 1.mn في ملف go.mod لا يعمل مع بعض إصدارات سلسلة أدوات Go لبعض ملفات مصدر Go التي تحتوي توجيهات التعليق //line ...",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bug-mod-two",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الطريقتان الشائعتان لتحديد إصدار Go لملف مصدر؟",
+      "options": [
+        "تعليق `//go:build go1.mn` أو توجيه `go 1.mn` في `go.mod`",
+        "`go.work` أو `go.sum`",
+        "`GOPATH` أو `GOBIN`",
+        "`//line` أو `//go:generate`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«هناك طريقتان شائعتان للقيام بذلك. الطريقة الأولى هي إضافة تعليق //go:build go1.mn في بداية ملف مصدر Go... والطريقة الأخرى هي إضافة توجيه go 1.mn في ملف go.mod الخاص بالوحدة»."
+    },
+    {
+      "id": "bug-mod-line",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "مع أي نوع من الملفات يظهر الخطأ في هذه الصفحة؟",
+      "options": [
+        "مع ملفات مصدر Go التي تحتوي توجيهات التعليق `//line`",
+        "مع ملفات الاختبار",
+        "مع ملفات `.s`",
+        "مع ملفات `go.sum`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "عنوان الصفحة: «سطر التوجيه go 1.mn في ملف go.mod لا يعمل مع بعض إصدارات سلسلة أدوات Go لبعض ملفات مصدر Go التي تحتوي توجيهات التعليق //line ...»."
+    }
+  ]
+}

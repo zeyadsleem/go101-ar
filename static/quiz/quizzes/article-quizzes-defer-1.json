@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/defer-1",
+  "title": "defer 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "defer-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\ntype Foo struct {\n\tv int\n}\n\nfunc MakeFoo(n *int) Foo {\n\tprint(*n)\n\treturn Foo{}\n}\n\nfunc (Foo) Bar(n *int) {\n\tprint(*n)\n}\n\nfunc main() {\n\tvar x = 1\n\tvar p = &x\n\tdefer MakeFoo(p).Bar(p) // السطر 19\n\tx = 2\n\tp = new(int) // السطر 21\n\tMakeFoo(p)\n}\n```",
+      "options": [
+        "100",
+        "102",
+        "022",
+        "011"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الإجابة: 102\n\nالنقاط الأساسية:\n\n- عند دفع استدعاء دالة إلى قائمة الاستدعاءات المؤجَّلة، تُقيَّم قيمة الدالة المُستدعاة وجميع المعطيات. وستُستخدم القيم المُقيَّمة عند تنفيذ الاستدعاء لاحقاً في مرحلة خروج دالة المستدعي.\n- لذا، عند السطر 19، عند دفع الاستدعاء المؤجَّل `Bar` إلى قائمة الاستدعاءات المؤجَّلة، تُقيَّم معطياته `MakeFoo(p)` (كمعطى المستقبِل) و`p`. وعند تقييم `MakeFoo(p)` تُطبع القيمة `1`.\n- لا يؤثر التعديل اللاحق عند السطر 21 على نتائج التقييم عند السطر 19، ما يعني أن المعطى المُمرَّر إلى استدعاء الدالة `Bar` لا يزال مؤشراً إلى المتغير `x`.\n\nاختبار مشابه:\n\n```go\n\npackage main\n\ntype T int\n\nfunc (t T) M(n int) T {\n\tprint(n)\n\treturn t\n}\n\nfunc main() {\n\tvar t T\n\tdefer t.M(1).M(2)\n\tt.M(3).M(4)\n}\n```\n\nيطبع برنامج الاختبار أعلاه `1342`."
+    }
+  ]
+}

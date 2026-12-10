@@ -1,0 +1,39 @@
+{
+  "id": "article/details-and-tips/0.0-acknowledgements",
+  "title": "شكر وتقدير",
+  "version": 1,
+  "questions": [
+    {
+      "id": "dt-ack-gopher",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "لمن الشكر على تصميم شخصية gopher الكرتونية؟",
+      "options": [
+        "Renee French",
+        "Olexandr Shalakhin",
+        "Tapir",
+        "Rob Pike"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«وشكراً إلى Renee French على تصميم شخصية gopher الكرتونية الجميلة»."
+    },
+    {
+      "id": "dt-ack-cover",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "على ماذا شكر المؤلف Olexandr Shalakhin؟",
+      "options": [
+        "على الإذن باستخدام أحد تصاميم أيقونة gopher في صورة الغلاف",
+        "على ترجمة الكتاب",
+        "على كتابة المقدمة",
+        "على تطوير Go"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«شكراً إلى Olexandr Shalakhin على الإذن باستخدام أحد تصاميم أيقونة gopher الرائعة في صورة الغلاف»."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/string",
+  "title": "النصوص في Go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "str-struct",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كيف تُعرَّف البنية الداخلية للنص عند المصرِّف القياسي؟",
+      "options": [
+        "غلاف لتسلسل من `byte` مع حقل طول `len int`",
+        "مصفوفة من `rune`",
+        "قائمة مرتبطة من البايتات",
+        "مؤشر إلى نص UTF-16"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«تُعرَّف البنية الداخلية لأي نوع نصي كما يلي: type _string struct { elements *byte; len int }... النص في الواقع غلاف لتسلسل من byte»."
+    },
+    {
+      "id": "str-zero",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما القيمة الصفرية لأنواع النصوص؟",
+      "options": [
+        "نص فارغ يمكن تمثيله بـ `\"\"`",
+        "`nil`",
+        "`0`",
+        "مسافة واحدة"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«القيم الصفرية لأنواع النصوص هي نصوص فارغة، ويمكن تمثيلها في القيمة الحرفية بـ \"\" أو ``»."
+    }
+  ]
+}

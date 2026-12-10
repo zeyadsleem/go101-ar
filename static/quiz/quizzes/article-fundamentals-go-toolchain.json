@@ -1,0 +1,55 @@
+{
+  "id": "article/fundamentals/go-toolchain",
+  "title": "سلسلة أدوات Go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tool-path",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما متغير البيئة الذي يجب أن يضم المجلد الفرعي `bin` لسلسلة الأدوات؟",
+      "options": [
+        "`PATH`",
+        "`GOPATH`",
+        "`GOBIN`",
+        "`GOROOT`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يجب وضع المسار إلى المجلد الفرعي bin الواقع في مسار جذر تثبيت سلسلة أدوات Go ضمن متغير البيئة PATH لتنفيذ الأدوات (عبر أمر go)»."
+    },
+    {
+      "id": "tool-modules",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "منذ أي إصدار فُعّلت الوحدات (modules) افتراضياً؟",
+      "options": [
+        "1.16، بعد أن قُدِّمت تجريبياً في 1.11",
+        "1.11",
+        "1.18",
+        "1.13"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«قُدِّمت هذه الميزة تجريبياً في الإصدار 1.11 وفُعِّلت افتراضياً منذ الإصدار 1.16»."
+    },
+    {
+      "id": "tool-gopath",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما القيمة الافتراضية لـ `GOPATH`؟",
+      "options": [
+        "المسار إلى مجلد `go` تحت المجلد الرئيسي للمستخدم الحالي",
+        "`/usr/local/go`",
+        "مجلد المشروع الحالي",
+        "`$GOROOT`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«هناك متغير بيئة، GOPATH... قيمته الافتراضية هي المسار إلى مجلد go تحت المجلد الرئيسي للمستخدم الحالي»."
+    }
+  ]
+}

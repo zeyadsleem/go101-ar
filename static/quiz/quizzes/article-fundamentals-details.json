@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/details",
+  "title": "تفاصيل Go 101",
+  "version": 1,
+  "questions": [
+    {
+      "id": "det-default",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أين يمكن وضع فرع `default` في كتلتي `switch` و`select`؟",
+      "options": [
+        "قبل جميع فروع `case` أو بعدها أو بينها",
+        "في النهاية فقط",
+        "في البداية فقط",
+        "لا يمكن وضعه إلا في switch"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يمكن وضع فرع default في كتلتي switch وselect قبل جميع فروع case أو بعد جميع فروع case أو بين فروع case»."
+    },
+    {
+      "id": "det-dup",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "هل يمكن تكرار تعبيرات الحالات في `switch`؟",
+      "options": [
+        "لا يمكن تكرار تعبيرات الحالات الثابتة العددية، لكن يمكن تكرار التعبيرات المنطقية",
+        "لا يمكن تكرار أي تعبير",
+        "يمكن تكرار أي تعبير",
+        "يمكن تكرار العددية فقط"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«لا يمكن تكرار تعبيرات الحالات الثابتة العددية في كتلة switch، لكن يمكن تكرار التعبيرات المنطقية»."
+    }
+  ]
+}

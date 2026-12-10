@@ -1,0 +1,21 @@
+{
+  "id": "article/quizzes/scope-1",
+  "title": "النطاق 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "scope-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc f(n int) (r int) {\n\ta, r := n-1, n+1\n\tif a+a == r {\n\t\tc, r := n, n*n\n\t\tr = r - c\n\t}\n\treturn r\n}\n\nfunc main() {\n\tprintln(f(3))\n}\n```",
+      "options": [
+        "4",
+        "6"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "الإجابة: 4\n\nشغّله على [Go play](https://go.dev/play/p/YimtmACsxOP).\n\nالنقطة الأساسية:\n\n- المتغير `r` المعرَّف في الكتلة الداخلية ليس إعادة تعريف للمتغير (نتيجة الإرجاع) المعرَّف في الكتلة العليا للدالة. إنه متغير معرَّف جديد تماماً. لذا لا تُعدَّل نتيجة الإرجاع في الكتلة الداخلية."
+    }
+  ]
+}

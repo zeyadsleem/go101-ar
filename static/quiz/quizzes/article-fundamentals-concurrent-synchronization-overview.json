@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/concurrent-synchronization-overview",
+  "title": "نظرة عامة على مزامنة التزامن",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cs-what",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا تعني مزامنة التزامن؟",
+      "options": [
+        "التحكم في الحسابات المتزامنة لتجنّب تسابقات البيانات وتجنّب استهلاك المعالج بلا عمل",
+        "إيقاف كل الـ goroutines",
+        "ترتيب الحقول في البنى",
+        "ضغط الذاكرة"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«مزامنة التزامن تعني كيفية التحكم في الحسابات المتزامنة (أي goroutines في Go) - لتجنّب تسابقات البيانات بينها، - لتجنّب استهلاكها موارد المعالج (CPU) عندما لا يكون لديها ما تفعله»."
+    },
+    {
+      "id": "cs-methods",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي أساليب مزامنة تدعمها Go غير القنوات؟",
+      "options": [
+        "mutex والعمليات الذرية",
+        "الـ goroutines فقط",
+        "الـ interfaces",
+        "الـ defer"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«وإلى جانب استخدام القنوات، تدعم Go أيضاً عدة أساليب مزامنة شائعة أخرى، مثل mutex والعمليات الذرية»."
+    }
+  ]
+}

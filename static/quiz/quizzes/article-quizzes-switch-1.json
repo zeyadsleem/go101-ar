@@ -1,0 +1,21 @@
+{
+  "id": "article/quizzes/switch-1",
+  "title": "العبارة switch 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "switch-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc f() bool {\n\treturn false\n}\n\nfunc main() {\n\tswitch f() //\n\t{\n\tcase true:\n\t\tprintln(1)\n\tcase false:\n\t\tprintln(0)\n\t}\n}\n```",
+      "options": [
+        "0",
+        "1"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الإجابة: 1\n\nشغّله على [Go play](https://go.dev/play/p/vfpqxb6FY2L).\n\nالنقاط الأساسية:\n\n- ستدرج المصرِّفات [الفواصل المنقوطة تلقائياً](/article/fundamentals/line-break-rules) لشيفرة Go أثناء التصريف.\n- تعبير switch الافتراضي هو `true` (من النوع المدمج `bool`).\n\nالتفاصيل الصغيرة المذكورة أعلاه هي اثنان فقط من نحو 100 تفصيل جُمعت في كتاب [Go Details & Tips 101](/category/details-and-tips)."
+    }
+  ]
+}

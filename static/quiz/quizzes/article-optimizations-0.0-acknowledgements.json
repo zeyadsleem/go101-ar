@@ -1,0 +1,39 @@
+{
+  "id": "article/optimizations/0.0-acknowledgements",
+  "title": "شكر وتقدير",
+  "version": 1,
+  "questions": [
+    {
+      "id": "oa-people",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "بمن يخصّ المؤلف الشكر على مساعدته في فهم تطبيقَي المصرِّف ووقت التشغيل؟",
+      "options": [
+        "Keith Randall وIan Lance Taylor وAxel Wagner وغيرهم",
+        "Renee French وOlexandr Shalakhin",
+        "Tapir وRob Pike",
+        "المترجمون فقط"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«وأخصّ بالشكر الأشخاص التالين الذين ساعدوني في فهم بعض التفاصيل في التطبيقين القياسيين الرسميين للمصرِّف ووقت التشغيل: Keith Randall، وIan Lance Taylor، وAxel Wagner...»."
+    },
+    {
+      "id": "oa-cover",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "لمن الشكر على تصميم أيقونة gopher المستخدمة كصورة الغلاف؟",
+      "options": [
+        "Olexandr Shalakhin",
+        "Renee French",
+        "Keith Randall",
+        "Ian Lance Taylor"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«الشكر لـ Olexandr Shalakhin على إذنه باستخدام أحد تصاميم أيقونة gopher الرائعة كصورة الغلاف. والشكر لـ Renee French على تصميم شخصية gopher الكرتونية الجميلة»."
+    }
+  ]
+}

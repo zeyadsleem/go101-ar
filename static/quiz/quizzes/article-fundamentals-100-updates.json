@@ -1,0 +1,55 @@
+{
+  "id": "article/fundamentals/100-updates",
+  "title": "سجل تحديثات Go (الأساسيات) 101",
+  "version": 1,
+  "questions": [
+    {
+      "id": "up-123",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا أضاف تحديث v1.23.a إلى مقالات الأساسيات؟",
+      "options": [
+        "قسم المرور على الدوال (Range Over Functions)",
+        "دالة `clear` المدمجة",
+        "تحويلات الشريحة إلى مصفوفة",
+        "حلقات `for range Integer`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## v1.23.a (2024/Oct/16) - إضافة قسم المرور على الدوال (Range Over Functions)»."
+    },
+    {
+      "id": "up-122",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا قدّمت Go 1.22 في الحلقات؟",
+      "options": [
+        "حلقات `for range Integer` وغيّرت دلالات كتل شيفرة حلقات for",
+        "دالة `clear`",
+        "تحويلات الشريحة إلى مصفوفة",
+        "`panic(nil)` غير nil"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## v1.22.a (2024/Mar/18) - قدّمت Go 1.22 حلقات for range Integer وغيّرت دلالات كتل شيفرة حلقات for»."
+    },
+    {
+      "id": "up-121",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "منذ أي إصدار يُنتج الاستدعاء `panic(nil)` حالة panic غير nil في وقت التشغيل؟",
+      "options": [
+        "Go 1.21",
+        "Go 1.20",
+        "Go 1.22",
+        "Go 1.23"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«منذ Go 1.21، سيُنتج الاستدعاء panic(nil) حالة panic جديدة غير nil في وقت التشغيل»."
+    }
+  ]
+}

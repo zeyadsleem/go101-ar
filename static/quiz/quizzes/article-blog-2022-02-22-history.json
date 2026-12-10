@@ -1,0 +1,39 @@
+{
+  "id": "article/blog/2022-02-22-history",
+  "title": "سجلات تحديثات كتب Go 101",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bh-what",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا تجمع هذه الصفحة؟",
+      "options": [
+        "روابط سجلات التحديثات لكتب Go 101 الأربعة",
+        "قائمة أخطاء Go",
+        "دروس فيديو",
+        "مكتبات خارجية"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "الصفحة عنوانها «سجلات تحديثات كتب Go 101» وتضم روابط «سجل التحديثات» لكل كتاب من كتب Go 101."
+    },
+    {
+      "id": "bh-books",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي الكتب تظهر في القائمة؟",
+      "options": [
+        "Go (Fundamentals) 101 وGo Generics 101 وGo Optimizations 101 وGo Details & Tips 101",
+        "Go 101 وGo by Example فقط",
+        "Go Generics 101 وحده",
+        "Go Optimizations 101 وGoTV"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«سجل التحديثات لكتاب Go (Fundamentals) 101... Go Generics 101... Go Optimizations 101... Go Details & Tips 101»."
+    }
+  ]
+}

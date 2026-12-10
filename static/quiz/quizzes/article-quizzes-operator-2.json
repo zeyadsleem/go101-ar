@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/operator-2",
+  "title": "معامل 2",
+  "version": 1,
+  "questions": [
+    {
+      "id": "operator-2",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc main() {\n\tcount := 0\n\tfor i := range [256]struct{}{} {\n\t\tif n := byte(i); n == -n {\n\t\t\tcount++\n\t\t}\n\t}\n\tprintln(count)\n}\n```",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "الإجابة: 2\n\nالنقاط الأساسية:\n\n- في Go، بالنسبة إلى قيمة `x` من نوع `byte` (أي `uint8`) غير ثابتة وغير صفرية، يتجاوز `-x` نطاق النوع `byte` ويُلَفّ على هيئة `(-x + 256) % 256`.\n- بالنسبة إلى متغير `x` من النوع `byte`، لا يحدث `x == -x` إلا عندما تكون `x` تساوي `0` أو `128`."
+    }
+  ]
+}

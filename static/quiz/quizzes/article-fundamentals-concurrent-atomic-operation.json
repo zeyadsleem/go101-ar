@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/concurrent-atomic-operation",
+  "title": "العمليات الذرية الموفَّرة في الحزمة القياسية sync/atomic",
+  "version": 1,
+  "questions": [
+    {
+      "id": "at-prim",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كيف يصف المقال العمليات الذرية؟",
+      "options": [
+        "أكثر بدائيةً من تقنيات التزامن الأخرى، فهي بلا أقفال وتُنفَّذ عادةً على مستوى العتاد",
+        "أبطأ من الأقفال",
+        "تعمل على القنوات فقط",
+        "تحتاج إلى mutex داخلياً"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«العمليات الذرية (atomic operations) أكثر بدائيةً من تقنيات التزامن الأخرى. فهي بلا أقفال، وتُنفَّذ عادةً مباشرةً على مستوى العتاد»."
+    },
+    {
+      "id": "at-types",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "قبل Go 1.19، على أي أنواع تعمل الدوال الذرية الخمس؟",
+      "options": [
+        "`int32` و`int64` و`uint32` و`uint64` و`uintptr`",
+        "أي نوع عددي",
+        "النصوص فقط",
+        "الواجهات"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«قبل Go 1.19- توفّر الحزمة القياسية sync/atomic الدوال الذرية الخمس التالية لنوع صحيح T، حيث يجب أن يكون T أحد الأنواع int32 وint64 وuint32 وuint64 وuintptr»."
+    }
+  ]
+}

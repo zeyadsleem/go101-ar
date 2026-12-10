@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/panic-and-recover-use-cases",
+  "title": "بعض حالات استخدام panic/recover",
+  "version": 1,
+  "questions": [
+    {
+      "id": "pr-case",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما أشهر حالة استخدام لـ panic/recover؟",
+      "options": [
+        "تجنّب انهيار البرامج بسبب الـ panics، وتُستخدم كثيراً في البرامج المتزامنة وخاصة العميل-الخادم",
+        "قياس الأداء",
+        "قراءة الملفات",
+        "تعريف الأنواع"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«حالة الاستخدام 1: تجنّب انهيار البرامج بسبب الـ panics. ينبغي أن تكون هذه أشهر حالة استخدام لـ panic/recover. وتُستخدم هذه الحالة كثيراً في البرامج المتزامنة، وخاصة برامج العميل-الخادم»."
+    },
+    {
+      "id": "pr-handler",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كيف يستعيد معالج العميل في المثال من الـ panic؟",
+      "options": [
+        "بدالة مؤجلة تفحص `recover()` ثم تغلق الاتصال",
+        "بـ `os.Exit`",
+        "بإعادة تشغيل الخادم",
+        "بتجاهل الخطأ"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "المثال يعرض `defer func() { if v := recover(); v != nil { log.Println(\"capture a panic:\", v) ... } c.Close() }()`، أي استرداد في دالة مؤجلة ثم إغلاق الاتصال."
+    }
+  ]
+}

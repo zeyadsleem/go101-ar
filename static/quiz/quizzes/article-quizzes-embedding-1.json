@@ -1,0 +1,27 @@
+{
+  "id": "article/quizzes/embedding-1",
+  "title": "التضمين 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "embedding-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\ntype A struct {\n\tg int\n}\n\nfunc (A) m() int {\n\treturn 1\n}\n\ntype B int\n\nfunc (B) g() {}\n\nfunc (B) f() {}\n\ntype C struct{\n\tA\n\tB\n}\n\nfunc (C) m() int {\n\treturn 9\n}\n\nfunc main() {\n\tvar c interface{} = C{}\n\t_, bf := c.(interface{f()})\n\t_, bg := c.(interface{g()})\n\ti := c.(interface{m() int})\n\tprintln(bf, bg, i.m())\n}\n```",
+      "options": [
+        "false false 9",
+        "false true 9",
+        "true false 9",
+        "true true 9",
+        "false false 1",
+        "false true 1",
+        "true false 1",
+        "true true 1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "الإجابة: true false 9\n\nالنقاط الأساسية:\n\n- يتعارض الحقل `C.A.g` والطريقة `C.B.g`، لذا لا يُرقَّى أي منهما.\n- تُرقَّى الطريقة `C.B.f` باسم `C.f`.\n- تتجاوز الطريقة `C.m` الطريقة `C.A.m`.\n\nيرجى قراءة [تضمين الأنواع](/article/fundamentals/type-embedding) لمزيد من الشرح التفصيلي."
+    }
+  ]
+}

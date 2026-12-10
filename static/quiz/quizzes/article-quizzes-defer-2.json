@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/defer-2",
+  "title": "defer 2",
+  "version": 1,
+  "questions": [
+    {
+      "id": "defer-2",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc bar() (r int) {\n\tdefer func() {\n\t\tr += 4\n\t\tif recover() != nil {\n\t\t\tr += 8\n\t\t}\n\t}()\n\n\tvar f func()\n\tdefer f()\n\tf = func() {\n\t\tr += 2\n\t}\n\n\treturn 1\n}\n\nfunc main() {\n\tprintln(bar())\n}\n```",
+      "options": [
+        "1",
+        "7",
+        "12",
+        "13"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "الإجابة: 13\n\nالنقاط الأساسية:\n\n- السطر 12: عند دفع الاستدعاء `f()` إلى قائمة الاستدعاءات المؤجَّلة، تُقيَّم `f` على أنها nil. واستدعاء دالة nil يُنتج panic. لكن الـ panic لا يحدث في وقت الدفع، بل سيحدث في وقت التنفيذ لاحقاً خلال مرحلة الخروج من استدعاء الدالة `bar()`.\n- السطر 13-15: ليس للإسناد إلى `f` أي أثر على نتيجة التنفيذ. بعبارة أخرى، هذا الإسناد عديم الفائدة فعلياً.\n- السطر 4-9: يمكن للاستدعاء المؤجَّل أن يعدّل نتيجة الإرجاع المُسمَّاة للدالة الحاوية له (هنا الدالة `bar`)."
+    }
+  ]
+}

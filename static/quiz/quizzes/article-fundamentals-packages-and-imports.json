@@ -1,0 +1,55 @@
+{
+  "id": "article/fundamentals/packages-and-imports",
+  "title": "حزم الشيفرة واستيرادات الحزم",
+  "version": 1,
+  "questions": [
+    {
+      "id": "pkg-main",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أين يجب أن توضع دالة الدخول `main`؟",
+      "options": [
+        "في حزمة اسمها `main`",
+        "في أي حزمة",
+        "في حزمة `builtin`",
+        "في ملف باسم main.go فقط"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يجب أن توضع دالة الدخول main لأي برنامج في حزمة اسمها main»."
+    },
+    {
+      "id": "pkg-qualified",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما المعرّف المؤهَّل (qualified identifier)؟",
+      "options": [
+        "صيغة `aImportName.AnExportedIdentifier` مثل `fmt.Println`",
+        "اسم الحزمة وحده",
+        "اسم الدالة غير المؤهَّل",
+        "اسم ملف المصدر"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«وتسمى الصيغة aImportName.AnExportedIdentifier معرّفًا مؤهَّلًا»."
+    },
+    {
+      "id": "pkg-exported",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي عناصر حزمة يمكن استخدامها بعد استيرادها؟",
+      "options": [
+        "عناصر الشيفرة المصدَّرة فقط",
+        "كل العناصر",
+        "العناصر غير المصدَّرة فقط",
+        "لا شيء قبل التصريف"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يرجى الملاحظة أن عناصر الشيفرة المصدَّرة فقط في حزمة ما يمكن استخدامها في الملف المصدري الذي يستورد تلك الحزمة»."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "article/details-and-tips/100-updates",
+  "title": "سجل تحديثات Go Details & Tips 101",
+  "version": 1,
+  "questions": [
+    {
+      "id": "dtu-123",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا أُضيف في تحديث v1.23.a بخصوص الحزم القياسية؟",
+      "options": [
+        "ملاحظة عن دالة `N` في الحزمة `math/rand/v2` التي أُدخلت في Go 1.22",
+        "دالة `clear` المدمجة",
+        "حلقات `for range Integer`",
+        "نتائج `unsafe.Sizeof` ليست ثوابت"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## v1.23.a (2024/Oct/16) - فصل \"ما يتعلق بالحزم القياسية وحزم المستخدم\": - إضافة \"دالة N في الحزمة القياسية math/rand/v2 التي أُدخلت في Go 1.22...\"»."
+    },
+    {
+      "id": "dtu-121",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الذي ذُكر في تحديث v1.21.a عن دوال `unsafe`؟",
+      "options": [
+        "أن نتائج تقييم نداءات الدوال `unsafe.Alignof` و`unsafe.Offsetof` و`unsafe.Sizeof` ليست ثوابت",
+        "أنها أصبحت ثوابت",
+        "أنها أُزيلت من Go",
+        "أنها تعمل على النصوص فقط"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## v1.21.a (2023/OCT/11) - فصل \"ما يتعلق بالصياغة والدلالات\": - ذكر أن نتائج تقييم نداءات الدوال unsafe.Alignof وunsafe.Offsetof وunsafe.Sizeof ليست ثوابت»."
+    }
+  ]
+}

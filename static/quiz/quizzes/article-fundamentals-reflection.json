@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/reflection",
+  "title": "الانعكاس في Go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "refl-types",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما النوعان المستخدمان لفحص قيم Go عبر الانعكاس؟",
+      "options": [
+        "`reflect.Type` و`reflect.Value`",
+        "`reflect.Kind` و`reflect.Field`",
+        "`interface{}` و`any`",
+        "`fmt.Stringer` و`error`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يمكننا فحص قيم Go من خلال قيم النوعين Type وValue المعرَّفين في الحزمة القياسية reflect»."
+    },
+    {
+      "id": "refl-users",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي حزمتين من المكتبة القياسية تعتمدان كثيراً على الانعكاس كما يذكر المقال؟",
+      "options": [
+        "`fmt` و`encoding`",
+        "`os` و`io`",
+        "`net` و`http`",
+        "`sync` و`atomic`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«وتعتمد العديد من حزم الشيفرة القياسية، مثل حزمتَي fmt وencoding، اعتمادًا كبيرًا على وظائف الانعكاس»."
+    }
+  ]
+}

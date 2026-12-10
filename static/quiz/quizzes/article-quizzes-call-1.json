@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/call-1",
+  "title": "استدعاء دالة 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "call-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ما سلوك البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc f(vs ...interface{}) {\n\tprint(len(vs))\n}\n\nfunc main() {\n\tf()\n\tf(nil)\n\tf(nil...)\n}\n```",
+      "options": [
+        "يطبع: 0 0 0.",
+        "يطبع: 0 1 0.",
+        "يطبع: 0 1 1.",
+        "يفشل في التصريف."
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الإجابة: يطبع `0 1 0`.\n\nالنقاط الأساسية:\n\n- تُعامَل القيمة `nil` في `f(nil...)` كشريحة nil (من النوع `[]interface{}`).\n- تُعامَل القيمة `nil` في `f(nil)` كعنصر داخل شريحة. فالاستدعاء `f(nil)` مكافئ لـ `f([]interface{}{nil}...)`.\n- الاستدعاء `f()` مكافئ لـ `f(nil...)`."
+    }
+  ]
+}

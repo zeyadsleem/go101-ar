@@ -1,0 +1,55 @@
+{
+  "id": "article/fundamentals/constants-and-variables",
+  "title": "الثوابت والمتغيرات",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cv-untyped",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما القيمة غير المنمَّطة الوحيدة التي ليس لها نوع افتراضي؟",
+      "options": [
+        "`nil`",
+        "`0`",
+        "`\"\"`",
+        "`false`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«والقيمة nil المُعرَّفة مسبقًا هي القيمة غير المنمَّطة الوحيدة التي ليس لها نوع افتراضي»."
+    },
+    {
+      "id": "cv-default",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما النوع الافتراضي للنص الحرفي والقيمة الحرفية الصحيحة؟",
+      "options": [
+        "`string` و`int`",
+        "`rune` و`int32`",
+        "`string` و`int64`",
+        "`float64` و`int`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«النوع الافتراضي للنص الحرفي هو string. ... النوع الافتراضي للقيمة الحرفية الصحيحة هو int»."
+    },
+    {
+      "id": "cv-conv",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما صيغة التحويل الصريح لقيمة؟",
+      "options": [
+        "`T(v)`",
+        "`convert(T, v)`",
+        "`v.(T)`",
+        "`T<v>`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يمكننا استخدام الصيغة T(v) لتحويل قيمة v إلى النوع الذي يشير إليه T»."
+    }
+  ]
+}

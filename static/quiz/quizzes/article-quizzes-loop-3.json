@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/loop-3",
+  "title": "حلقة 3",
+  "version": 1,
+  "questions": [
+    {
+      "id": "loop-3",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\ntype Book struct {\n\tPages int\n}\n\nfunc f() int {\n\tvar books = []Book{{555}}\n\tfor _, book := range books {\n\t\tbook.Pages = 999\n\t}\n\treturn books[0].Pages\n}\n\nfunc g() int {\n\tvar books = []*Book{{555}}\n\tfor _, book := range books {\n\t\tbook.Pages = 999\n\t}\n\treturn books[0].Pages\n}\n\nfunc main() {\n\tprintln(f(), g())\n}\n```",
+      "options": [
+        "999 999",
+        "555 999",
+        "999 555",
+        "555 555"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الإجابة: 555 999\n\nالنقاط الأساسية:\n\n- في الحلقة، يُنسخ كل عنصر من عناصر الحاوية إلى متغير التكرار الثاني، وتعديل متغير التكرار لا يغيّر قيم عناصر الحاوية.\n- قيمة البنية تملك حقولها. وعند نسخ قيمة بنية، تُنسخ جميع حقولها أيضًا.\n- المؤشر إلى قيمة بنية لا يملك حقول قيمة البنية. إنه يشير إلى قيمة البنية فقط، أي إنه يشير إلى حقول قيمة البنية فقط. وعند نسخ مؤشر، لا تُنسخ القيم التي يشير إليها المؤشر. وبعد النسخ، تشير نسخة المؤشر إلى القيم نفسها التي يشير إليها المؤشر الأصلي."
+    }
+  ]
+}
