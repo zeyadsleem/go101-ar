@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/panic-recover-2",
+  "title": "panic/recover 2",
+  "version": 1,
+  "questions": [
+    {
+      "id": "panic-recover-2",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc main() {\n\tdefer func() {\n\t\tprintln(recover().(int))\n\t}()\n\tdefer func() {\n\t\tdefer func() {\n\t\t\trecover()\n\t\t}()\n\t\tdefer recover()\n\t\tpanic(3)\n\t}()\n\tdefer func() {\n\t\tdefer func() {\n\t\t\tdefer func() {\n\t\t\t\trecover()\n\t\t\t}()\n\t\t}()\n\t\tdefer recover()\n\t\tpanic(2)\n\t}()\n\tpanic(1)\n}\n```",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "<nil>"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الإجابة: 2\n\nالنقاط الأساسية:\n\n- باستثناء نداءي `recover` في السطرين 9 و5، فإن النداءات الأخرى كلها بلا تأثير.\n- نداء `recover` في السطر 9 يستردّ حالة panic `3`.\n- نداء `recover` في السطر 5 يستردّ حالة panic `2`.\n- حالة panic `1` لا تُستردّ أبدًا، لكنها تُكبَت بفعل حالة panic `2`.\n\nيُرجى قراءة [شرح آلية panic/recover بالتفصيل](/article/fundamentals/panic-and-recover-more) للتفاصيل."
+    }
+  ]
+}

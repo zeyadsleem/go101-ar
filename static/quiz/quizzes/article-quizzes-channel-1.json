@@ -1,0 +1,22 @@
+{
+  "id": "article/quizzes/channel-1",
+  "title": "قناة 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "channel-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc main() {\n\tc := make(chan int, 1)\n\tfor done := false; !done; {\n\t\tselect {\n\t\tdefault:\n\t\t\tprint(1)\n\t\t\tdone = true\n\t\tcase <-c:\n\t\t\tprint(2)\n\t\t\tc = nil\n\t\tcase c <- 1:\n\t\t\tprint(3)\n\t\t}\n\t}\n}\n```",
+      "options": [
+        "321",
+        "21",
+        "1"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "الإجابة: 321\n\nالنقاط الأساسية:\n\n- في الخطوة الأولى من الحلقة، تكون العملية `c <- 1` وحدها غير حاجبة. لذا يُختار فرع `case` الأخير.\n- في الخطوة الثانية من الحلقة، تكون العملية `<-c` وحدها غير حاجبة. لذا يُختار فرع `case` الأول.\n- في الخطوة الثالثة من الحلقة، تكون عمليتا القناة كلتاهما حاجبتين. لذا يُختار فرع `default`."
+    }
+  ]
+}

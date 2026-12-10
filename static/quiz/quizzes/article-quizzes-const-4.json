@@ -1,0 +1,22 @@
+{
+  "id": "article/quizzes/const-4",
+  "title": "ثابت 4",
+  "version": 1,
+  "questions": [
+    {
+      "id": "const-4",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ما سلوك البرنامج التالي؟\n\n```go\n\npackage main\n\nimport \"unsafe\"\n\nconst S = \"go\" // S[1]-S[0] == 8\n\nfunc main() {\n\tvar x *[8][8]byte\n\tprintln(unsafe.Sizeof((*x)[S[1]-S[0]][S[1]-S[0]]))\n}\n```",
+      "options": [
+        "يطبع 1.",
+        "يُصاب بـ panic في وقت التشغيل.",
+        "يفشل في التصريف."
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "الإجابة: يطبع 1.\n\nالنقاط الأساسية:\n\n- بالنسبة إلى نص ثابت `S`، تُعامَل عبارة `S[i]` دائماً كقيمة غير ثابتة (يرجى قراءة مقال [النصوص في Go](/article/fundamentals/string) أو كتاب [تفاصيل ونصائح Go](/category/details-and-tips)). لذا يُصرَّف البرنامج.\n- تُقيَّم استدعاءات `unsafe.Sizeof` في وقت التصريف. ولا تُستخدم في عمليات التقييم سوى معلومات النوع الخاصة بالمعطيات. ولا تُقيَّم التعبيرات `*x` و`S[1]-S[0]` وغيرها أبداً في وقت التشغيل. لذا لن يحدث أي panic من نوع \"index out of range\"."
+    }
+  ]
+}

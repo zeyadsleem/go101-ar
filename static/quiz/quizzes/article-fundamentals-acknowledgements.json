@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/acknowledgements",
+  "title": "شكر وتقدير",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ack-special",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "من الذي يوجّه إليه المؤلف شكراً خاصاً؟",
+      "options": [
+        "Ian Lance Taylor",
+        "Russ Cox",
+        "Rob Pike",
+        "Brad Fitzpatrick"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«أود أن أوجه شكراً خاصاً إلى Ian Lance Taylor. فقد تكرم Ian بالإجابة عن أسئلتي الكثيرة المملة في مجموعة go-nuts ومتتبع قضايا مشروع Go»."
+    },
+    {
+      "id": "ack-martin",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "على ماذا شكر المؤلف Martin Möhrmann؟",
+      "options": [
+        "على تنبيهه إلى خطأ في أحد مقالاته عن Go على reddit",
+        "على ترجمة الكتاب",
+        "على كتابة المقدمة",
+        "على تصميم الغلاف"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«أشكر Martin Möhrmann على تنبيهه إلى خطأ في أحد مقالاتي عن Go على reddit»."
+    }
+  ]
+}

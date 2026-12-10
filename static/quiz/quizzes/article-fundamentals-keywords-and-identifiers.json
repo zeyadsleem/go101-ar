@@ -1,0 +1,55 @@
+{
+  "id": "article/fundamentals/keywords-and-identifiers",
+  "title": "الكلمات المفتاحية والمعرّفات في Go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "kw-count",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كم كلمة مفتاحية تمتلكها Go حتى الآن (Go 1.25)؟",
+      "options": [
+        "25",
+        "30",
+        "18",
+        "32"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«حتى الآن (Go 1.25)، لا تمتلك Go سوى 25 كلمة مفتاحية»."
+    },
+    {
+      "id": "kw-ident",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما شروط المعرّف (identifier)؟",
+      "options": [
+        "أن يتكوّن من حروف وأرقام Unicode و`_`، وأن يبدأ بحرف Unicode أو `_`، وألا يكون كلمة مفتاحية",
+        "أن يبدأ برقم",
+        "أن يتكوّن من حروف ASCII فقط",
+        "أن يبدأ بحرف كبير دائماً"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«المعرّف هو رمز يجب أن يتكوّن من حروف Unicode وأرقام Unicode و_ (الشرطة السفلية)، وأن يبدأ بحرف Unicode أو _. ... لا يمكن استخدام الكلمات المفتاحية كمعرّفات»."
+    },
+    {
+      "id": "kw-exported",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما المعرّف المصدَّر (exported identifier)؟",
+      "options": [
+        "الذي يبدأ بحرف Unicode كبير، ويعني «عام» في لغات أخرى",
+        "الذي يبدأ بشرطة سفلية",
+        "الذي يحتوي رقماً",
+        "أي معرّف داخل حزمة main"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يُسمّى المعرّف الذي يبدأ بحرف Unicode كبير معرّفًا مُصدَّرًا (exported identifier). ويمكن تفسير كلمة «مُصدَّر» بأنها عام (public) في العديد من اللغات الأخرى»."
+    }
+  ]
+}

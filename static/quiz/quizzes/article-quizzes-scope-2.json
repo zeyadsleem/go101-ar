@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/scope-2",
+  "title": "النطاق 2",
+  "version": 1,
+  "questions": [
+    {
+      "id": "scope-2",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nvar f = func(x int) {}\n\nfunc Bar() {\n\tf := func(x int) {\n\t\tif x >= 0 {\n\t\t\tprint(x)\n\t\t\tf(x - 1)\n\t\t}\n\t}\n\tf(2)\n}\n\nfunc Foo() {\n\tf = func(x int) {\n\t\tif x >= 0 {\n\t\t\tprint(x)\n\t\t\tf(x - 1)\n\t\t}\n\t}\n\tf(2)\n}\n\nfunc main() {\n\tBar()\n\tprint(\" | \")\n\tFoo()\n}\n```",
+      "options": [
+        "2 | 2",
+        "2 | 210",
+        "210 | 2",
+        "210 | 210"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "الإجابة: 2 | 210\n\nشغّله على [Go play](https://go.dev/play/p/eOaoWXNUKJ2).\n\nالنقاط الأساسية:\n\n- في الدالة `Bar`، المتغير `f` الثاني (ذاك الموجود في الاستدعاء `f(x - 1)`) هو المتغير `f` على مستوى الحزمة.\n- في الدالة `Foo`، جميع المتغيرات `f` الثلاثة هي المتغير `f` على مستوى الحزمة.\n\nيُرجى قراءة [كتل الشيفرة ونطاقات المعرّفات](/article/fundamentals/blocks-and-scopes) للحصول على شروحات أكثر تفصيلاً."
+    }
+  ]
+}
