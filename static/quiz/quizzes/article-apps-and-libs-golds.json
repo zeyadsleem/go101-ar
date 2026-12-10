@@ -1,0 +1,39 @@
+{
+  "id": "article/apps-and-libs/golds",
+  "title": "Golds",
+  "version": 1,
+  "questions": [
+    {
+      "id": "golds-what",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما Golds؟",
+      "options": [
+        "خادم تجريبي لتوثيق Go المحلي، ومولِّد توثيق Go، وقارئ شيفرة Go",
+        "أداة لإدارة إصدارات سلسلة الأدوات",
+        "مكتبة ترميز",
+        "حزمة اختبارات"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«Golds خادم تجريبي لتوثيق Go المحلي، ومولِّد توثيق Go، وقارئ شيفرة Go»."
+    },
+    {
+      "id": "golds-install",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "بأي أمر تُثبّت Golds؟",
+      "options": [
+        "`go install go101.org/golds@latest`",
+        "`go get go101.org/gotv`",
+        "`go install go101.org/gotv@latest`",
+        "`go build golds`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«نفّذ go install go101.org/golds@latest لتثبيت Golds»."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "article/q-and-a/make-dirty-byte-slices",
+  "title": "كيف تنشئ شريحة بايتات بشكل غير نظيف (دون تصفير عناصر بايتاتها)؟",
+  "version": 1,
+  "questions": [
+    {
+      "id": "dirty-when",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "منذ أي إصدار أصبح ممكناً إنشاء شريحة بايتات دون تصفير عناصرها؟",
+      "options": [
+        "Go 1.21",
+        "Go 1.18",
+        "Go 1.20",
+        "Go 1.22"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«قبل Go 1.21، لا توجد طريقة لتحقيق ذلك، حتى بالطرق unsafe. منذ Go 1.21، يستدعي تنفيذ strings.Builder.Grow دالة داخلية bytealg.MakeNoZero بدلاً من الدالة المضمّنة make»."
+    },
+    {
+      "id": "dirty-how",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الذي تعتمد عليه الدالة `MakeDirtyByteSlice` في المثال؟",
+      "options": [
+        "`strings.Builder` مع `Grow` ثم `unsafe.StringData` و`unsafe.Slice`",
+        "`make` وحدها",
+        "`append` على شريحة nil",
+        "`reflect.New`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "المثال يستخدم `b.Grow(n)` ثم `unsafe.StringData(b.String())` ثم `unsafe.Slice(p, n)`، مع التنبيه إلى أن تحقيق الوظيفة يتطلب دوال `unsafe`."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "article/blog/2025-03-15-some-facts-about-iterators",
+  "title": "بعض الحقائق عن مكرِّرات Go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bi-when",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "متى قدّمت Go المكرِّرات؟",
+      "options": [
+        "Go 1.23",
+        "Go 1.18",
+        "Go 1.22",
+        "Go 1.25"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«قدّمت Go 1.23 المكرِّرات (iterators)»."
+    },
+    {
+      "id": "bi-yield",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا يذكر المقال عن استدعاء `yield` بعد أن يعيد `false`؟",
+      "options": [
+        "لا تستدعِ دالة رد النداء yield مرة أخرى إذا أعاد أي استدعاء للدالة القيمة false من قبل",
+        "يمكن استدعاؤها بلا حد",
+        "يجب استدعاؤها مرتين",
+        "يُمنع استدعاؤها من داخل حلقة"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "من محتويات المقال: «لا تستدعِ دالة رد النداء yield مرة أخرى إذا أعاد أي استدعاء للدالة القيمة false من قبل»."
+    }
+  ]
+}

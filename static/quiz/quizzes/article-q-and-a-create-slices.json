@@ -1,0 +1,39 @@
+{
+  "id": "article/q-and-a/create-slices",
+  "title": "كيف تنشئ الشرائح؟",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cr-lit",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الطول والسعة عند إنشاء شريحة بالقيمة الحرفية المركّبة `S{}`؟",
+      "options": [
+        "كلاهما صفر",
+        "كلاهما 1",
+        "الطول صفر والسعة 1",
+        "غير محددين"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«الطريقة 1 (استخدام القيم الحرفية المركّبة): var aSlice = S{} // الطول والسعة كلاهما صفر»."
+    },
+    {
+      "id": "cr-make",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "في `make(S, initialLength)` بسعة محذوفة، ما السعة؟",
+      "options": [
+        "تساوي الطول `initialLength`",
+        "صفر",
+        "غير محددة",
+        "ضعف الطول"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«var aSlice = make(S, initialLength) // السعة == initialLength»."
+    }
+  ]
+}

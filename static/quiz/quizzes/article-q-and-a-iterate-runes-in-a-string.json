@@ -1,0 +1,39 @@
+{
+  "id": "article/q-and-a/iterate-runes-in-a-string",
+  "title": "كيف تكرّر على الـ runes في نص؟",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ir-range",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كيف تحصل على الـ runes في نص بأبسط طريقة؟",
+      "options": [
+        "بـ `for i, rune := range aString`",
+        "بـ `for i := 0; i < len(aString); i++`",
+        "بـ `aString[i]` فقط",
+        "بـ `strings.Split`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«ما عليك سوى استخدام for-range على نص للحصول على الـ runes (نقاط شيفرة Unicode) في النص»."
+    },
+    {
+      "id": "ir-size",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كم بايتاً قد يتكوّن منها الـ rune، وما الطريقة الأكثر سلاسة لمعرفة حجمه؟",
+      "options": [
+        "من 1 إلى 4 بايتات، والأكثر سلاسة استخدام `utf8.DecodeRuneInString`",
+        "بايت واحد دائماً، وتُعرف بـ `len`",
+        "من 1 إلى 8 بايتات، وتُعرف بـ `unsafe.Sizeof`",
+        "4 بايتات دائماً، وتُعرف بالفهرس"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«قد يتكوّن الـ rune من 1-4 بايتات (تسمى طول الـ rune) في ترميز UTF-8... الطريقة التالية أكثر سلاسة فيما يخص أحجام الـ runes» ثم `utf8.DecodeRuneInString`."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "article/q-and-a/delete-contiguous-slice-elements",
+  "title": "كيف تحذف عناصر متتالية من شريحة بكفاءة مع الحفاظ على ترتيب العناصر؟",
+  "version": 1,
+  "questions": [
+    {
+      "id": "del-copy",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الطريقة الأولى لحذف عناصر متتالية مع الحفاظ على الترتيب؟",
+      "options": [
+        "`s = s[:from + copy(s[from:], s[to:])]`",
+        "`s = append(s[:from], s[to:])`",
+        "`s = slices.Delete(s, to, from)`",
+        "حلقة تحذف عنصراً عنصراً"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## الطريقة 1: استخدام الدالة المضمّنة copy: s = s[:from + copy(s[from:], s[to:])]»."
+    },
+    {
+      "id": "del-equal",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا تُفضَّل عندما يكون `from == to`؟",
+      "options": [
+        "الطريقة الأولى (`copy`)، لأنها تقريباً عملية بلا تأثير بخلاف الطريقة الثانية",
+        "الطريقة الثانية (`append`)",
+        "`slices.Delete` دائماً",
+        "لا فرق بين الطرق"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«عندما from == to، تكون الطريقة الأولى تقريباً عملية بلا تأثير، لكن الطريقة الثانية ليست كذلك. لذا تُفضَّل الطريقة الأولى على الطريقة الثانية»."
+    },
+    {
+      "id": "del-slices",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "منذ أي إصدار أُضيفت `slices.Delete`، ومتى أُزيلت مشكلتها مع `from == to`؟",
+      "options": [
+        "أُضيفت منذ Go 1.21، وأُزيلت المشكلة منذ Go 1.22",
+        "أُضيفت منذ 1.18",
+        "أُضيفت منذ 1.22",
+        "أُضيفت منذ 1.24"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## الطريقة 3: استخدام دالة slices.Delete (منذ Go 1.21)... في Go 1.21، كان تنفيذ دالة slices.Delete مطابقاً للطريقة 2... منذ Go 1.22، أُزيلت المشكلة»."
+    }
+  ]
+}

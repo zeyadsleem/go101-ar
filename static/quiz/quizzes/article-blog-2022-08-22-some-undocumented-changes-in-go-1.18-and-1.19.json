@@ -1,0 +1,39 @@
+{
+  "id": "article/blog/2022-08-22-some-undocumented-changes-in-go-1.18-and-1.19",
+  "title": "بعض التغييرات غير الموثّقة في Go 1.18 و1.19",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bu-what",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما موضوع المقال؟",
+      "options": [
+        "تغييرات غائبة عن ملاحظات إصداري Go 1.18 و1.19",
+        "إعادة كتابة المصرِّف",
+        "مكتبة قياسية جديدة",
+        "أدوات بناء الواجهات"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«لكن تغيب أحياناً بعض التغييرات عن ملاحظات الإصدار. تسرد هذه المقالة عدة تغييرات غائبة عن ملاحظات إصداري Go 1.18 و1.19»."
+    },
+    {
+      "id": "bu-tool",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الأداة المستخدمة لعرض هذه التغييرات، وكيف تُنصَّب؟",
+      "options": [
+        "GoTV، وتُنصَّب بـ `go install go101.org/gotv@latest`",
+        "Golds، وتُنصَّب بـ `go install go101.org/golds@latest`",
+        "nstd",
+        "tmd.go"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«نستخدم GoTV لعرض التغييرات غير المذكورة في هذه المقالة... يمكنك تنصيب GoTV بتشغيل go install go101.org/gotv@latest»."
+    }
+  ]
+}

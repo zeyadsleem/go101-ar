@@ -1,0 +1,39 @@
+{
+  "id": "article/optimizations/100-updates",
+  "title": "سجل تحديثات Go Optimizations 101",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ou-124",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الذي عُدّل في تحديث v1.24.a؟",
+      "options": [
+        "فصل إزالة فحص الحدود وبعض العتبات في فصل المكدس وتحليل الهروب وفق go1.24rc1",
+        "إضافة دالة `clear`",
+        "حلقات `for range Integer`",
+        "دالة `N` في `math/rand/v2`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## v1.24.a (2024/Dec/16) - عُدّل فصل «إزالة فحص الحدود (Bound Check Elimination)» وفق سلسلة أدوات Go الإصدار go1.24rc1. - في فصل «المكدس وتحليل الهروب (Stack and Escape Analysis)»، عُدّلت بعض العتبات وفق سلسلة أدوات Go الإصدار go1.24rc1»."
+    },
+    {
+      "id": "ou-121",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا أُشير في تحديث v1.21.a بخصوص الخرائط؟",
+      "options": [
+        "أن Go 1.21 أضافت دالة مدمجة جديدة `clear`",
+        "أن الخرائط صارت تتقلّص",
+        "أن `cap` صارت تنطبق على الخرائط",
+        "أن الخرائط لم تعد جداول تجزئة"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«في قسم «حذف مدخلات الخريطة» (Clear map entries) من فصل «الخرائط» (Maps)، أُشير إلى أن Go 1.21 أضافت دالة مدمجة جديدة clear»."
+    }
+  ]
+}
