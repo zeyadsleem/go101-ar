@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Reem+Kufi:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -19,23 +19,26 @@
         } catch (e) {}
       })();
     </script>
-    <link href="../../../_app/immutable/entry/start.BiMh0V7l.js" rel="modulepreload">
+    <!-- اختبارات قصيرة بعد كل مقال: quiz/arabic-quiz.css و quiz/arabic-quiz.js -->
+    <link rel="stylesheet" href="../../../quiz/arabic-quiz.css" />
+    <script src="../../../quiz/arabic-quiz.js" defer></script>
+    <link href="../../../_app/immutable/entry/start.DLIQ6DyJ.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DwJLPUgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Bg-pYBlW.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
-		<link href="../../../_app/immutable/entry/app.ARL75YtX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.CUgqvhMX.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/0.ySHiFDXM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.B9iG35Fz.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DeKU4T57.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CZWZ62Nt.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/3CY4JDFJ.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/4.KSXXz_JX.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/BFNzGW_V.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/amrcd6MX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.IMrem205.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/C-hBODB4.js" rel="modulepreload">
 		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="شكر وتقدير — الكتاب الأساسي"/><!----><title>شكر وتقدير | Go 101 بالعربية</title>
 		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
   </head>
@@ -51,11 +54,11 @@
 <p>الشكر لمؤلفي <a href="https://getbootstrap.com/docs/3.3/">إطار عمل Bootstrap</a>، و<a href="https://jquery.com">مكتبة jQuery</a>، وحزم JavaScript <a href="https://github.com/google/code-prettify">code prettify</a> و<a href="https://prismjs.com/">prism syntax highlighting</a>، على دعمهم موقع go101.org. والشكر لمؤلفي مشروعي <a href="https://github.com/bmaupin/go-epub">go-epub</a> و<a href="https://calibre-ebook.com/">calibre</a> على بناء كتب Go 101 الإلكترونية.</p>
 <p>أشكر Adam Chalkley على اقتراح جيد في صناعة الكتب الإلكترونية.</p>
 <p>شكر خاص إلى <a href="https://reneefrench.blogspot.com">Renee French</a> وRob Pike. الصورة النابضة بالحياة المستخدمة في أغلفة النسختين الرقمية والورقية من هذا الكتاب منسوخة من <a href="https://talks.golang.org/2012/waza.slide#19">إحدى شرائح Rob</a>. وRenee هي مؤلفة تمائم gopher الأيقونية الرائعة المستخدمة في الصورة.</p>
-<!----></div> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/fundamentals/101-about"><span class="prev-next__label">السابق</span> <span class="prev-next__title">عن Go 101</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/introduction"><span class="prev-next__label">التالي</span> <span class="prev-next__title">مقدمة إلى Go</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+<!----></div> <!--[-1--><!--]--> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/fundamentals/101-about"><span class="prev-next__label">السابق</span> <span class="prev-next__title">عن Go 101</span></a><!--]--> <!--[0--><a class="next" href="../../../article/fundamentals/introduction"><span class="prev-next__label">التالي</span> <span class="prev-next__title">مقدمة إلى Go</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_eccil9 = {
+					__sveltekit_1p546gh = {
 						base: new URL("../../..", location).pathname.slice(0, -1),
 						assets: "/go101-ar"
 					};
@@ -63,8 +66,8 @@
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../../../_app/immutable/entry/start.BiMh0V7l.js"),
-						import("../../../_app/immutable/entry/app.ARL75YtX.js")
+						import("../../../_app/immutable/entry/start.DLIQ6DyJ.js"),
+						import("../../../_app/immutable/entry/app.CUgqvhMX.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 4],
