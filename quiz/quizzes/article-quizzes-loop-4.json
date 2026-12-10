@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/loop-4",
+  "title": "حلقة 4",
+  "version": 1,
+  "questions": [
+    {
+      "id": "loop-4",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nfunc main() {\n\ti, s := 9, []int{}\n\n\tfor i = range s {}\n\tprint(i)\n\n\tfor i = 0; i < len(s); i++ {}\n\tprint(i)\n\n\ts = append(s, 1, 2, 3, 4, 5)\n\n\tfor i = range s {}\n\tprint(i)\n\n\tfor i = 0; i < len(s); i++ {}\n\tprintln(i)\n}\n```",
+      "options": [
+        "0055",
+        "9055",
+        "9045",
+        "0045"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "الإجابة: 9045\n\nالنقطة الأساسية:\n\n- لا تضبط حلقة `for-range` أبدًا متغير التكرار الأول على فهرس غير صالح."
+    }
+  ]
+}

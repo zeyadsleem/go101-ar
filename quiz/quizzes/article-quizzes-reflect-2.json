@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/reflect-2",
+  "title": "reflect 2",
+  "version": 1,
+  "questions": [
+    {
+      "id": "reflect-2",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nimport \"reflect\"\n\ntype T struct{\n  A int\n  b int\n}\n\nfunc (T) M() {}\nfunc (T) m() {}\n\nfunc main() {\n\tv := reflect.ValueOf(T{})\n\tprintln(v.NumField(), v.NumMethod())\n}\n```",
+      "options": [
+        "1 1",
+        "1 2",
+        "2 1",
+        "2 2"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "الإجابة: 2 1\n\nالنقطة الأساسية:\n\n- تعدّ طريقة `reflect.Value.NumMethod` الطرق المصدَّرة فقط لأنواع/قيم غير الواجهات.\n- تعدّ طريقة `reflect.Value.NumField` الحقول المصدَّرة وغير المصدَّرة معًا."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/type-embedding",
+  "title": "تضمين الأنواع",
+  "version": 1,
+  "questions": [
+    {
+      "id": "emb-what",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كيف يبدو تضمين الأنواع (type embedding) في تعريف الحقل؟",
+      "options": [
+        "حقل بنية يتكوّن من نوع حقل فقط بلا اسم",
+        "حقل باسم ونوع",
+        "حقل بوسم فقط",
+        "حقل مجهول النوع"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«في الواقع، يمكن أحياناً أن يتكوّن حقل بنية من نوع حقل فقط. تُسمّى طريقة تعريف حقول البنية تضمين الأنواع (type embedding)»."
+    },
+    {
+      "id": "emb-name",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما اسم الحقل المضمَّن؟",
+      "options": [
+        "اسم النوع غير المؤهَّل، مثل `string` أو `Header`",
+        "اسم الحزمة",
+        "اسم المتغير المعرَّف بعده",
+        "لا اسم له إطلاقاً"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«ويعمل اسم النوع غير المؤهَّل (unqualified) لحقل مضمَّن كاسم للحقل. على سبيل المثال، أسماء الحقول المضمَّنة الستة في الأمثلة أعلاه هي string وerror وint وP وM وHeader»."
+    }
+  ]
+}

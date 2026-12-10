@@ -1,0 +1,39 @@
+{
+  "id": "article/q-and-a/take-string-byte-addresses",
+  "title": "كيف تأخذ عناوين البايتات في نص؟",
+  "version": 1,
+  "questions": [
+    {
+      "id": "addr-direct",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا يحدث عند محاولة `&aString[i]`؟",
+      "options": [
+        "يُبلّغ المصرِّف عن خطأ، لأن بايتات النص غير قابلة لأخذ العنوان",
+        "يعمل بشكل طبيعي",
+        "يعيد مؤشراً إلى النص كله",
+        "يعيد عنوان الحرف الأخير"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«نعلم جميعاً أن بايتات النص غير قابلة لأخذ العنوان، لذا ستُبلّغ مصرِّفات Go عن التعبيرات المشابهة لـ &aString[i]»، والمثال يعلّق: `//var p = &s[4] // خطأ`."
+    },
+    {
+      "id": "addr-api",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الطريقتان المذكورتان لأخذ عناوين بايتات النص؟",
+      "options": [
+        "`unsafe.StringData` (قبل 1.22 ومنذ 1.20)، و`reflect.Value.UnsafePointer` (منذ 1.23)",
+        "`&s[i]` و`unsafe.Pointer`",
+        "`strings.Builder` و`copy`",
+        "`utf8.DecodeRuneInString` و`range`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«## استخدام unsafe.StringData: قبل Go 1.22 (ومنذ 1.20)، كانت الطريقة الوحيدة لأخذ عناوين بايتات النص هي عبر الطريقة unsafe»، و«منذ Go 1.23، أصبحت طريقة reflect.Value.UnsafePointer تدعم قيم النصوص»."
+    }
+  ]
+}

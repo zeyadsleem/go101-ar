@@ -1,0 +1,39 @@
+{
+  "id": "article/details-and-tips/0.1-introduction",
+  "title": "حول Go Details & Tips 101",
+  "version": 1,
+  "questions": [
+    {
+      "id": "dt-intro-author",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "من مؤلف هذا الكتاب؟",
+      "options": [
+        "Tapir، وهو مؤلف كتاب Go 101 أيضاً",
+        "Renee French",
+        "Rob Pike",
+        "Ian Lance Taylor"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«Tapir هو مؤلف هذا الكتاب. وقد كتب أيضاً كتاب Go 101»."
+    },
+    {
+      "id": "dt-intro-tool",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي أداة استُخدمت لإدارة تثبيت إصدارات متعددة من سلسلة أدوات Go أثناء كتابة الكتاب؟",
+      "options": [
+        "GoTV",
+        "gvm",
+        "asdf",
+        "goenv"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«أثناء كتابة هذا الكتاب، استُخدمت الأداة GoTV لإدارة عمليات تثبيت إصدارات متعددة من سلسلة أدوات Go وفحص فروق السلوك بين إصدارات سلسلة أدوات Go»."
+    }
+  ]
+}

@@ -22,34 +22,34 @@
     <!-- اختبارات قصيرة بعد كل مقال: quiz/arabic-quiz.css و quiz/arabic-quiz.js -->
     <link rel="stylesheet" href="../../../quiz/arabic-quiz.css" />
     <script src="../../../quiz/arabic-quiz.js" defer></script>
-    <link href="../../../_app/immutable/entry/start.DLIQ6DyJ.js" rel="modulepreload">
+    <link href="../../../_app/immutable/entry/start.CuFxK4OG.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/Nb4YBBcI.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/Bg-pYBlW.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/C4epILag.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
-		<link href="../../../_app/immutable/entry/app.CUgqvhMX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app._crfZCpH.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BEYxwf0E.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/cC0gxFaz.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/B-mAaINP.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/CE5nkbVr.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/0.B9iG35Fz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.DPi10LgN.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BP3WbJnk.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CZWZ62Nt.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CXbAFf6E.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BgXVUFYL.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/amrcd6MX.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/4.IMrem205.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/C-hBODB4.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/ClLH1xAG.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/4.DD93ioCY.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DnZxY_H4.js" rel="modulepreload">
 		<!--12qhfyh--><meta name="description" content="الترجمة العربية الكاملة لكتاب Go 101 ومقالاته: أساسيات لغة Go وتفاصيلها وتحسيناتها."/><!----><!--1j0kpyr--><meta name="description" content="دالة json.Unmarshal لا تطابق مفاتيح الكائنات بدقة عندما ينبغي لها ذلك — علل ومشكلات"/><!----><title>دالة json.Unmarshal لا تطابق مفاتيح الكائنات بدقة عندما ينبغي لها ذلك | Go 101 بالعربية</title>
 		<link href="../../../_app/immutable/assets/0.B3uQ2mNQ.css" rel="stylesheet">
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents"><!--[--><!--[0--><!--[--><div class="app"><a class="skip-link" href="#main">الانتقال إلى المحتوى</a> <header class="site-header"><div class="container site-header__inner"><a class="logo" href="../../../"><span class="logo__title">Go 101</span> <span class="logo__subtitle">النسخة العربية</span></a> <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false"><span></span><span></span><span></span></button> <nav class="site-nav"><!--[--><a href="../../../">الرئيسية</a><a href="../../../category/fundamentals">الكتاب</a><a href="../../../about">عن الموقع</a><a href="../../../search">البحث</a><!--]--> <button class="theme-toggle" aria-label="تبديل السمة">☾</button></nav></div></header> <main id="main"><!--[--><div class="container"><div class="article-layout"><aside class="toc"><p class="toc__title">في هذه الصفحة</p> <ul><!--[--><!--]--></ul></aside> <article class="article"><div class="article__header"><p class="article__group"><a href="../../../category/bugs">علل ومشكلات</a></p> <h1>دالة json.Unmarshal لا تطابق مفاتيح الكائنات بدقة عندما ينبغي لها ذلك</h1></div> <div class="article-content"><!----><p>يرجى قراءة <a href="../../../article/details-and-tips/json-unmarshal-is-case-insensitive">التفاصيل</a> المجمّعة في <a href="../../../category/details-and-tips">Go Details &amp; Tips 101</a>.</p>
 <p>إلى جانب هذا الخطأ، توجد عدة مزالق في التنفيذ الحالي (v1) لحزمة <code>encoding/json</code>. وقد يُزال هذا الخطأ وتلك المزالق في <a href="https://github.com/golang/go/discussions/63397">التنفيذ v2</a>.</p>
-<!----></div> <!--[-1--><!--]--> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/bugs/go-version-in-mod-file-not-work"><span class="prev-next__label">السابق</span> <span class="prev-next__title">سطر التوجيه go 1.mn في ملف go.mod لا يعمل مع بعض إصدارات سلسلة أدوات Go لبعض ملفات مصدر Go التي تحتوي توجيهات التعليق //line ...</span></a><!--]--> <!--[0--><a class="next" href="../../../article/bugs/package-level-variable-initialization-order-bugs"><span class="prev-next__label">التالي</span> <span class="prev-next__title">بعض أخطاء ترتيب تهيئة المتغيرات على مستوى الحزمة المعروفة في إصدارات معيّنة من سلسلة أدوات Go</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+<!----></div> <!--[0--><div class="aq-embed" data-quiz="../../../quiz/quizzes/article-bugs-json-unmarshal-bug.json"></div><!--]--> <div class="prev-next"><!--[0--><a class="prev" href="../../../article/bugs/go-version-in-mod-file-not-work"><span class="prev-next__label">السابق</span> <span class="prev-next__title">سطر التوجيه go 1.mn في ملف go.mod لا يعمل مع بعض إصدارات سلسلة أدوات Go لبعض ملفات مصدر Go التي تحتوي توجيهات التعليق //line ...</span></a><!--]--> <!--[0--><a class="next" href="../../../article/bugs/package-level-variable-initialization-order-bugs"><span class="prev-next__label">التالي</span> <span class="prev-next__title">بعض أخطاء ترتيب تهيئة المتغيرات على مستوى الحزمة المعروفة في إصدارات معيّنة من سلسلة أدوات Go</span></a><!--]--></div></article></div></div><!--]--><!----></main> <footer class="site-footer"><div class="container site-footer__inner"><div><p class="site-footer__title">Go 101 — النسخة العربية</p> <p class="site-footer__text"><a target="_blank" rel="noopener noreferrer" href="https://go101.org">Go 101</a> من تأليف <a target="_blank" rel="noopener noreferrer" href="https://x.com/TapirLiu">@TapirLiu</a>. ادعم الكتاب بلعب <a target="_blank" rel="noopener noreferrer" href="https://www.tapirgames.com">ألعاب Tapir</a>.</p> <p class="site-footer__text">هذه ترجمة عربية غير رسمية، والمحتوى الأصلي متاح على <a target="_blank" rel="noopener noreferrer" href="https://go101.org/">go101.org</a> ومستودعه على <a target="_blank" rel="noopener noreferrer" href="https://github.com/go101/go101">GitHub</a>.</p></div> <nav class="site-footer__links"><a href="../../../">الرئيسية</a> <a href="../../../about">عن الموقع</a> <a href="../../../search">البحث</a></nav></div></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_1p546gh = {
+					__sveltekit_1ddlhul = {
 						base: new URL("../../..", location).pathname.slice(0, -1),
 						assets: "/go101-ar"
 					};
@@ -57,8 +57,8 @@
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../../../_app/immutable/entry/start.DLIQ6DyJ.js"),
-						import("../../../_app/immutable/entry/app.CUgqvhMX.js")
+						import("../../../_app/immutable/entry/start.CuFxK4OG.js"),
+						import("../../../_app/immutable/entry/app._crfZCpH.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 4],

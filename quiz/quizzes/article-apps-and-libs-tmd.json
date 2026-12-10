@@ -1,0 +1,39 @@
+{
+  "id": "article/apps-and-libs/tmd",
+  "title": "tmd.go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tmd-what",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما tmd.go؟",
+      "options": [
+        "مكتبة Go للغة ترميز TapirMD المستخدمة لإنشاء محتوى الويب",
+        "أداة لإدارة إصدارات Go",
+        "حزمة اختبارات",
+        "مولّد توثيق"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«tmd.go مكتبة Go للغة ترميز TapirMD، المستخدمة لإنشاء محتوى الويب. مسار وحدة المكتبة هو go101.org/tmd.go»."
+    },
+    {
+      "id": "tmd-module",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما مسار وحدة `tmd.go`؟",
+      "options": [
+        "`go101.org/tmd.go`",
+        "`go101.org/golds`",
+        "`go101.org/nstd`",
+        "`go101.org/gotv`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«مسار وحدة المكتبة هو go101.org/tmd.go»."
+    }
+  ]
+}

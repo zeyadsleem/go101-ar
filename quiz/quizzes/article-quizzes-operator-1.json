@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/operator-1",
+  "title": "معامل 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "operator-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nvar x, y = true, false\n\nfunc o(b bool) bool {\n\tprint(b)\n\treturn !b\n}\n\nfunc main() {\n\t_ = x || o(x)\n\t_ = y && o(y)\n}\n```",
+      "options": [
+        "true",
+        "false",
+        "truefalse",
+        "(لا يطبع شيئًا)"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "الإجابة: (لا يطبع شيئًا)\n\nالنقاط الأساسية:\n\n- عند تقييم `a || b`، يُقيَّم التعبير `a` أولًا، ولن يُقيَّم التعبير `b` إلا إذا قُيِّم `a` على أنه `false`.\n- عند تقييم `a && b`، يُقيَّم التعبير `a` أولًا، ولن يُقيَّم التعبير `b` إلا إذا قُيِّم `a` على أنه `true`."
+    }
+  ]
+}

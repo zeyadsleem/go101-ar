@@ -1,0 +1,39 @@
+{
+  "id": "article/fundamentals/type-system-overview",
+  "title": "نظرة عامة على نظام الأنواع في Go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ts-count",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "كم نوعاً أساسياً مدمجاً في Go كما يذكر المقال؟",
+      "options": [
+        "17",
+        "12",
+        "25",
+        "8"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«الأنواع الأساسية المدمجة السبعة عشر هي أنواع مُعلنة مسبقاً»."
+    },
+    {
+      "id": "ts-alias",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما `byte` و`rune`؟",
+      "options": [
+        "اسمان مستعاران مدمجان لـ `uint8` و`int32` على الترتيب",
+        "نوعان مستقلان تماماً",
+        "أسماء لأنواع النصوص",
+        "أسماء لأنواع الحاويات"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«لاحظ أن byte اسم مستعار مدمج لـ uint8، وأن rune اسم مستعار مدمج لـ int32»."
+    }
+  ]
+}

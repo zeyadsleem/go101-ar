@@ -1,0 +1,23 @@
+{
+  "id": "article/quizzes/nil-1",
+  "title": "nil 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "nil-1",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا يطبع البرنامج التالي؟\n\n```go\n\npackage main\n\nvar x = *new(*int)\nvar y *int = nil\n\nfunc f() interface{} {\n\treturn y\n}\n\nfunc main() {\n\tif f() == nil {\n\t\tif x == nil {\n\t\t\tprintln(\"A\")\n\t\t} else {\n\t\t\tprintln(\"B\")\n\t\t}\n\t} else {\n\t\tif x == nil {\n\t\t\tprintln(\"C\")\n\t\t} else {\n\t\t\tprintln(\"D\")\n\t\t}\n\t}\n}\n```",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "الإجابة: C\n\nالنقاط الأساسية:\n\n- قيمة الواجهة التي تحمل قيمة ديناميكية غير واجهة تساوي nil ليست واجهة nil. لذا فإن الدالة `f` تُرجع دائمًا قيمة واجهة غير nil.\n- استدعاء الدالة المضمّنة `new` يُرجع دائمًا مؤشرًا يشير إلى قيمة صفرية. وهذا يعني أن إلغاء الإشارة إلى المؤشر ينتج قيمة صفرية. والقيمة الصفرية للنوع `*int` هي nil."
+    }
+  ]
+}

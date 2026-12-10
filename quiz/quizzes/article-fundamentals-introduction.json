@@ -1,0 +1,55 @@
+{
+  "id": "article/fundamentals/introduction",
+  "title": "مقدمة إلى Go",
+  "version": 1,
+  "questions": [
+    {
+      "id": "intro-csp",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "على أي نموذج تقوم القنوات (channels) في Go كما يذكر المقال؟",
+      "options": [
+        "نموذج CSP",
+        "نموذج الممثلين (actors)",
+        "نموذج الذاكرة المشتركة",
+        "نموذج الخرائط المتوازية"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«القنوات (channels) (المبنية على نموذج CSP) وآليات select لإجراء عمليات مزامنة بين goroutines»."
+    },
+    {
+      "id": "intro-versions",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "منذ أي إصدار أُضيفت الأجناس العامة والمكرِّرات المخصصة؟",
+      "options": [
+        "الأجناس العامة منذ 1.18 والمكرِّرات المخصصة منذ 1.23",
+        "كلتاهما منذ 1.18",
+        "كلتاهما منذ 1.23",
+        "الأجناس منذ 1.11 والمكرِّرات منذ 1.18"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«الأجناس العامة المخصصة (custom generics) (منذ Go 1.18)» و«المكرِّرات المخصصة (custom iterators) (منذ Go 1.23)»."
+    },
+    {
+      "id": "intro-gophers",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا يُسمّى مبرمجو Go؟",
+      "options": [
+        "gophers",
+        "gophers فقط في الولايات المتحدة",
+        "goers",
+        "golangers"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«غالباً ما يُسمّى مبرمجو Go بـ gophers»."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "article/details-and-tips/json-unmarshal-is-case-insensitive",
+  "title": "دالة json.Unmarshal تقبل مطابقة مفاتيح الكائنات دون حساسية لحالة الأحرف",
+  "version": 1,
+  "questions": [
+    {
+      "id": "json-case",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا تطبع الشيفرة في المثال، ولماذا؟",
+      "options": [
+        "`bar`، لأن `json.Unmarshal` تقبل مطابقة المفاتيح دون حساسية لحالة الأحرف فيأخذ المفتاح الأخير `html`",
+        "`foo`، لأن المطابقة تامة",
+        "خطأً في فك التشفير",
+        "نصاً فارغاً"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«مثلاً، تطبع الشيفرة التالية bar بدلاً من foo»، والتعليق في الشيفرة `fmt.Println(t.HTML) // bar`."
+    },
+    {
+      "id": "json-doc",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ماذا ينص توثيق `json.Unmarshal` بشأن حالة الأحرف؟",
+      "options": [
+        "تفضيل المطابقة التامة لكنها تقبل أيضاً مطابقة غير حساسة لحالة الأحرف",
+        "رفض أي مطابقة غير تامة",
+        "المطابقة غير الحساسة فقط",
+        "لا يذكر شيئاً عن ذلك"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«ينص توثيق دالة json.Unmarshal على \"تفضيل المطابقة التامة لكنها تقبل أيضاً مطابقة غير حساسة لحالة الأحرف\"»."
+    }
+  ]
+}
